@@ -184,6 +184,9 @@
 .cg-due { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
 .cg-due .k { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
 .cg-due .amt { font-family: var(--font-mono); direction: ltr; font-size: 20px; font-weight: 800; }
+.pm-split { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+.pm-split .pm b { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; color: var(--text); font-weight: 800; margin-inline-start: 3px; }
+.pm-split .pm.zero { opacity: .45; } .pm-split .pm.un b { color: var(--warn, #b45309); }
 .cg-arrow { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent-dark); background: var(--surface); color: var(--accent-dark); display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
 .cg-arrow:hover { background: var(--accent-hover); }
 .cg-arrow svg { width: 16px; height: 16px; transition: transform .25s; }
@@ -1273,6 +1276,15 @@ window.addEventListener('resize', () => applyAllW());
 
 const CHEV = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' };
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+// 🆕 تقسيم المطلوب توريده (نقدي/انستاباي/محفظة) — عرض فقط، من `session.methods` (قروش). جلسة من غير تقسيم (بوسطة/قديمة) = «غير مصنّف».
+const PM_LABELS = [['cash', 'نقدي'], ['instapay', 'انستاباي'], ['wallet', 'محفظة']];
+function pmSplit(open) {
+  if (!open.length || !open.some(s => s.methods)) return '';
+  const tot = { cash: 0, instapay: 0, wallet: 0 }; let un = 0;
+  for (const s of open) { if (s.methods) for (const k in tot) tot[k] += s.methods[k] || 0; else un += s.expectedPiastres; }
+  const chip = (lbl, pi, cls = '') => `<span class="pm ${pi === 0 ? 'zero' : ''} ${cls}">${lbl}<b>${fmtNum((pi / 100).toFixed(2))}</b></span>`;
+  return `<div class="pm-split" title="تقسيم المطلوب توريده حسب طريقة الدفع (عرض فقط)">${PM_LABELS.map(([k, l]) => chip(l, tot[k])).join('')}${un ? chip('غير مصنّف', un, 'un') : ''}</div>`;
+}
 const selCg = new Set();    // مناديب محدّدين (يوم واحد بس) — بالاسم
 function courierCard(vi, gi, courier, list, pendingScope) {
   const key = cgKey(vi, gi);
@@ -1294,7 +1306,7 @@ function courierCard(vi, gi, courier, list, pendingScope) {
   return `<div class="cg ${allOk ? 'all-ok' : ''} ${closed ? 'closed' : ''}" data-cg="${vi}-${gi}">
     <div class="cg-head" data-head="${vi}-${gi}">
       <div class="cg-id">${pick}<span class="av">${esc(initials(courier))}</span><div><div class="cg-name">${esc(courier)}</div><div class="cg-meta">${allN} أوردر · ${list.length} جلسة</div></div></div>
-      <div class="cg-due"><span class="k">${open.length ? 'المطلوب توريده' : 'إجمالي المسجّل'}</span><span class="amt ${amtClass(totalPi)}">${fmtNum((totalPi / 100).toFixed(2))}</span></div>
+      <div class="cg-due"><span class="k">${open.length ? 'المطلوب توريده' : 'إجمالي المسجّل'}</span><span class="amt ${amtClass(totalPi)}">${fmtNum((totalPi / 100).toFixed(2))}</span>${pmSplit(open)}</div>
       ${box}
       <button type="button" class="cg-arrow" onclick="toggleCourier(${vi},${gi})" aria-expanded="${!closed}" aria-label="${esc(courier)}: طيّ أو فتح" title="طيّ / فتح">${CHEV.up}</button>
     </div>

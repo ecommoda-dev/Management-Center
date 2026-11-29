@@ -28,6 +28,7 @@ const XS = [{ orderId: '9001', orderName: '#61774', courier: 'Abo Yassin', amoun
 const ins = DB.raw.prepare(`INSERT INTO logs (timestamp, tool, type, employee, order_id, order_name, extra) VALUES (?, 'cod_payment', ?, 'Fady_Mostafa', ?, ?, ?)`);
 for (const [oid, nm, cc, type] of [['1', '#63798', 2800, 'payment'], ['2', '#63800', 22200, 'payment'], ['3', '#61954', -525, 'refund']])
   ins.run(ts, type, oid, nm, JSON.stringify({ result: 'success', batchId: 'aaaaaaaa-1111', courier: 'Abo Yassin', courierCollect: cc, extraShipping: XS, extraShippingTotal: '75.00',
+    sessionPaymentMethods: { cash: '20400.00', instapay: '1000.00', wallet: '3000.00' },
     batchExpected: { orders: 3, collect: '24475.00', extraShippingTotal: '75.00', net: '24400.00' }, preRegistered: false, hasReturn: type === 'refund' }));
 
 const errors = []; let failures = 0;
@@ -60,6 +61,7 @@ check('مندوب واحد وجدول واحد (من غير تأكيد منفص�
 check('المتوقع = 24,400 (بعد خصم الشحن الإضافي)', (await page.locator('.cg-due .amt').innerText()).includes('24,400'));
 check('الجدول مفتوح تلقائي ومفيش صف «بانتظار التسجيل» فوقه', await page.locator('.sess-dt').isVisible() && await page.locator('.cg-sec').count() === 0);
 check('الحالة «لم يتم التسجيل» على كل الصفوف', (await page.locator('.sess-dt tbody .badge-warn:text("لم يتم التسجيل")').count()) === 4);
+check('تقسيم المطلوب توريده: نقدي 20,400 · انستاباي 1,000 · محفظة 3,000', await page.locator('.cg-due .pm-split').innerText().then(t => ['نقدي', '20,400', 'انستاباي', '1,000', 'محفظة', '3,000'].every(x => t.includes(x))));
 check('خانة المبلغ المستلم فاضية وزرار التأكيد مقفول', (await page.inputValue('#camt-0-0')) === '' && await page.locator('#ccbtn-0-0').isDisabled());
 check('صف الشحن الإضافي ظاهر بملاحظة حمراء', (await page.locator('tr.xs').innerText()).includes('Extra Shipping') && await page.locator('tr.xs .note-red').count() === 1);
 check('مفيش أي تأكيد لكل جلسة لوحدها', await page.locator('[id^="amt-"], [id^="cbtn-"]').count() === 0);
