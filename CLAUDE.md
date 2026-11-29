@@ -34,6 +34,7 @@ sessionStorage   : mgmt_session · mgmt_last_activity · mgmt_home_fold   (local
 | `Products-Cost-Check.html` | فحص تكلفة المنتجات (تابين) | `products-cost-check-worker` | `2.6.0` | M (1200) |
 
 ⚠️ الـ `min` مستقلة تمامًا عن بعض وعن `TOOL_VERSION`، ومايترفعش إلا لما الهب **يعتمد فعلاً** على حاجة جديدة في الـ Worker (Standards #29).
+⚠️ تقسيم «المطلوب توريده» (نقدي/انستاباي/محفظة) في تأكيد التوريد محتاج Worker `1.11.0` (من غيره التقسيم ما بيظهرش بس والباقي شغّال).
 ⚠️ إغلاق الجلسة الناقصة يدويًا في الخزنة (`ack_incomplete`) محتاج Worker `1.7.0` — الباقي شغّال على `1.4.3`.
 
 ## البنية — وإيه المشترك

@@ -134,13 +134,14 @@
 .conf-side .bar-row { gap: 6px; }
 .conf-side .bar-row:empty { display: none; }
 @media (max-width: 1000px) { .conf-layout { display: block; } .conf-side { position: static; max-height: none; margin-bottom: 12px; } }
-.stepper { display: flex; align-items: stretch; height: 40px; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.stepper button { border: 0; background: transparent; width: 38px; display: grid; place-items: center; cursor: pointer; color: var(--text-secondary); padding: 0; font-family: inherit; }
-.stepper button:hover:not(:disabled) { background: var(--accent-light); color: var(--accent-dark); }
-.stepper button:disabled { opacity: .4; cursor: not-allowed; }
-.stepper svg { width: 16px; height: 16px; }
-.stepper .inp { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0; border-inline: 1px solid var(--border); text-align: center; font-weight: 800; font-size: 13px; background: transparent; box-shadow: none; padding: 0 6px; }
-.stepper .today { width: auto; padding: 0 12px; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+.stepper { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; align-items: stretch; height: 44px; }
+.stepper button { border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--surface); width: 40px; display: grid; place-items: center; cursor: pointer; color: var(--accent-dark); padding: 0; font-family: inherit; transition: background .15s, transform .1s, box-shadow .15s; }
+.stepper button:hover:not(:disabled) { background: var(--accent-light); box-shadow: 0 2px 6px rgba(37,99,235,.18); }
+.stepper button:active:not(:disabled) { transform: scale(.94); }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper svg { width: 18px; height: 18px; }
+.stepper .inp { width: 100%; min-width: 0; height: auto; border: 1.5px solid var(--border-strong); border-radius: 12px; text-align: center; font-weight: 800; font-size: 14px; background: var(--surface-2); box-shadow: none; padding: 0 8px; cursor: pointer; }
+.stepper .inp:hover { border-color: var(--accent); }
 .reg { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .reg + .reg { border-top: 1px solid var(--border); padding-top: 12px; }
 .reg-info { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -184,6 +185,20 @@
 .cg-due { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
 .cg-due .k { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
 .cg-due .amt { font-family: var(--font-mono); direction: ltr; font-size: 20px; font-weight: 800; }
+.day-due { display: flex; flex-direction: column; align-items: flex-end; }
+.pm-split { display: flex; gap: 6px; margin-top: 8px; width: 100%; }
+.pm-split .pm { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px 5px; border: 1px solid var(--border); border-top: 3px solid var(--pm-c, var(--border-strong)); border-radius: 9px; background: var(--surface); }
+.pm-split .pm i { white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 700; color: var(--text-secondary); line-height: 1.2; }
+.pm-split .pm b { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; color: var(--text); font-size: 14px; font-weight: 800; line-height: 1.2; }
+.pm-split .pm-h { display: flex; align-items: center; gap: 5px; }
+.pm-split .pm-ico { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--pm-c) 14%, var(--surface)); color: var(--pm-c); }
+.pm-split .pm-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pm-split .pm.cash { --pm-c: var(--green); } .pm-split .pm.instapay { --pm-c: var(--purple); } .pm-split .pm.wallet { --pm-c: var(--orange); }
+.pm-split .pm.zero { opacity: .5; }
+.pm-split .pm.un { --pm-c: #b45309; border-style: dashed; border-top-style: solid; } .pm-split .pm.un b { color: #b45309; }
+.cg-due .pm-split { width: auto; } .cg-due .pm-split .pm { flex: 0 0 auto; min-width: 70px; }
+.reg .pm-split .pm { padding-inline: 4px; } .reg .pm-split .pm b { font-size: 13px; }
+.day-due .pm-split { width: auto; justify-content: flex-end; } .day-due .pm-split .pm { flex: 0 0 auto; min-width: 72px; padding-inline: 8px; }
 .cg-arrow { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent-dark); background: var(--surface); color: var(--accent-dark); display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
 .cg-arrow:hover { background: var(--accent-hover); }
 .cg-arrow svg { width: 16px; height: 16px; transition: transform .25s; }
@@ -397,7 +412,6 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
         <button type="button" id="dayPrev" onclick="shiftDay(-1)" title="اليوم السابق" aria-label="اليوم السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         <input type="date" class="inp" id="dayInput" aria-label="اليوم (بتوقيت القاهرة)" onchange="onDayInput()" onclick="openPicker(this)" />
         <button type="button" id="dayNext" onclick="shiftDay(1)" title="اليوم التالي" aria-label="اليوم التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button type="button" class="today" id="dayToday" onclick="goToday()">اليوم</button>
       </div>
       <div class="bar-row" id="dayTally"></div>
       <div id="confReg"></div>
@@ -1028,7 +1042,6 @@ function initDayInput() {
   document.getElementById('dayNext').disabled = dayDate >= cairoDateStr();
 }
 function shiftDay(n) { const d = addDays(dayDate, n); if (d < MIN_DATE || d > cairoDateStr() || isUpdating) return; dayDate = d; selCg.clear(); loadDay(); }
-function goToday() { if (isUpdating) return; dayDate = cairoDateStr(); selCg.clear(); loadDay(); }
 function onDayInput() {
   const i = document.getElementById('dayInput'), v = i.value;
   if (isUpdating || !v || v < MIN_DATE || v > cairoDateStr()) { i.value = dayDate; if (v) showToast(`الأيام المسموحة من ${dmy(MIN_DATE)} لحد النهاردة`, 'warning'); return; }
@@ -1273,6 +1286,22 @@ window.addEventListener('resize', () => applyAllW());
 
 const CHEV = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' };
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+// 🆕 تقسيم المطلوب توريده (نقدي/انستاباي/محفظة) — عرض فقط، من `session.methods` (قروش). جلسة من غير تقسيم (بوسطة/قديمة) = «غير مصنّف».
+const PM_LABELS = [['cash', 'نقدي'], ['instapay', 'انستاباي'], ['wallet', 'محفظة']];   // مربعات ملوّنة (cash/instapay/wallet)
+// نفس أيقونات «طريقة الدفع» في COD-Payment-Center (PAY_ICON) — لو اتغيّرت هناك تتغيّر هنا
+const PM_ICON = {
+  cash:     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>',
+  instapay: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12.8 8.2 10.4 12.2h3.2L11.2 16.2"/></svg>',
+  wallet:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H18v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.1"/></svg>',
+  un:       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7M12 17v.01"/></svg>',
+};
+function pmSplit(open) {
+  if (!open.length || !open.some(s => s.methods)) return '';
+  const tot = { cash: 0, instapay: 0, wallet: 0 }; let un = 0;
+  for (const s of open) { if (s.methods) for (const k in tot) tot[k] += s.methods[k] || 0; else un += s.expectedPiastres; }
+  const chip = (lbl, pi, cls = '') => `<div class="pm ${cls || 'un'} ${pi === 0 ? 'zero' : ''}"><span class="pm-h"><span class="pm-ico">${PM_ICON[cls || 'un']}</span><i>${lbl}</i></span><b>${fmtNum((pi / 100).toFixed(2))}</b></div>`;
+  return `<div class="pm-split" title="تقسيم المطلوب توريده حسب طريقة الدفع (عرض فقط)">${PM_LABELS.map(([k, l]) => chip(l, tot[k], k)).join('')}${un ? chip('غير مصنّف', un, 'un') : ''}</div>`;
+}
 const selCg = new Set();    // مناديب محدّدين (يوم واحد بس) — بالاسم
 function courierCard(vi, gi, courier, list, pendingScope) {
   const key = cgKey(vi, gi);
@@ -1294,7 +1323,7 @@ function courierCard(vi, gi, courier, list, pendingScope) {
   return `<div class="cg ${allOk ? 'all-ok' : ''} ${closed ? 'closed' : ''}" data-cg="${vi}-${gi}">
     <div class="cg-head" data-head="${vi}-${gi}">
       <div class="cg-id">${pick}<span class="av">${esc(initials(courier))}</span><div><div class="cg-name">${esc(courier)}</div><div class="cg-meta">${allN} أوردر · ${list.length} جلسة</div></div></div>
-      <div class="cg-due"><span class="k">${open.length ? 'المطلوب توريده' : 'إجمالي المسجّل'}</span><span class="amt ${amtClass(totalPi)}">${fmtNum((totalPi / 100).toFixed(2))}</span></div>
+      <div class="cg-due"><span class="k">${open.length ? 'المطلوب توريده' : 'إجمالي المسجّل'}</span><span class="amt ${amtClass(totalPi)}">${fmtNum((totalPi / 100).toFixed(2))}</span>${pmSplit(open)}</div>
       ${box}
       <button type="button" class="cg-arrow" onclick="toggleCourier(${vi},${gi})" aria-expanded="${!closed}" aria-label="${esc(courier)}: طيّ أو فتح" title="طيّ / فتح">${CHEV.up}</button>
     </div>
@@ -1312,7 +1341,7 @@ function dayBar(vi) {
     <span class="inw"><input type="text" class="inp lockable" id="damt-${vi}" inputmode="decimal" autocomplete="off" aria-label="إجمالي المبلغ المستلم لليوم" oninput="onDayAmtInput(${vi})" onkeydown="if(event.key==='Enter'){event.preventDefault();if(!document.getElementById('dbtn-${vi}').disabled)startDayConfirm(${vi})}" /><i class="cur">ج.م</i><i class="ok-ic" aria-hidden="true">✓</i></span>
     <button class="btn btn-primary lockable" id="dbtn-${vi}" data-dis="1" disabled onclick="startDayConfirm(${vi})">تسجيل توريد اليوم بالكامل</button>
     <span class="grow" id="dhint-${vi}" style="font-size:12.5px;font-weight:700;color:var(--text-secondary)"></span>
-    <span class="sp" style="flex:1"></span><span class="amt ${amtClass(totalPi)}" style="font-family:var(--font-mono);font-weight:800;direction:ltr">${fmtNum((totalPi / 100).toFixed(2))}</span></div>`;
+    <span class="sp" style="flex:1"></span><span class="day-due"><span class="amt ${amtClass(totalPi)}" style="font-family:var(--font-mono);font-weight:800;direction:ltr">${fmtNum((totalPi / 100).toFixed(2))}</span>${pmSplit(open)}</span></div>`;
 }
 
 function renderViews() {
@@ -1397,14 +1426,14 @@ function renderConfReg(preserve) {
   if (!open.length) html = '<div class="note-box green">✓ كل جلسات اليوم اتسجّلت — مفيش حاجة متبقية للتوريد.</div>';
   else {
     const tot = open.reduce((t, s) => t + s.expectedPiastres, 0);
-    html = `<div class="reg"><div class="reg-info"><span class="reg-t">توريد اليوم بالكامل</span><span class="reg-s">${og.length} مناديب · ${open.length} جلسة</span></div><div class="reg-amt">${fmtNum((tot / 100).toFixed(2))}<small>ج.م</small></div>
+    html = `<div class="reg"><div class="reg-info"><span class="reg-t">توريد اليوم بالكامل</span><span class="reg-s">${og.length} مناديب · ${open.length} جلسة</span></div><div class="reg-amt">${fmtNum((tot / 100).toFixed(2))}<small>ج.م</small></div>${pmSplit(open)}
       <div class="entry"><div class="entry-row"><span class="inw"><input type="text" class="inp lockable" id="damt-0" inputmode="decimal" autocomplete="off" aria-label="إجمالي المبلغ المستلم لليوم" oninput="onDayAmtInput(0)" onkeydown="if(event.key==='Enter'){event.preventDefault();if(!document.getElementById('dbtn-0').disabled)startDayConfirm(0)}" /><i class="cur">ج.م</i><i class="ok-ic" aria-hidden="true">✓</i></span>
       <button class="btn btn-primary lockable" id="dbtn-0" data-dis="1" disabled onclick="startDayConfirm(0)">تسجيل توريد اليوم بالكامل</button></div><div class="hint" id="dhint-0" hidden></div></div></div>`;
     // «توريد المحدّدين» بيظهر بس لو المحدّد أقل من كل المناديب المعلّقين — لو حددت الكل فهو نفس رقم اليوم بالكامل
     const sg = og.filter(([n]) => selCg.has(n));
     if (sg.length && sg.length < og.length) {
       const so = selOpenSessions(), spi = so.reduce((t, s) => t + s.expectedPiastres, 0);
-      html += `<div class="reg selreg"><div class="reg-info"><span class="reg-t">توريد المحدّدين فقط</span><span class="reg-s">${sg.length} ${sg.length === 1 ? 'مندوب' : 'مناديب'}</span><button type="button" class="linkbtn lockable" onclick="clearSel()">مسح التحديد</button></div><div class="reg-amt">${fmtNum((spi / 100).toFixed(2))}<small>ج.م</small></div>
+      html += `<div class="reg selreg"><div class="reg-info"><span class="reg-t">توريد المحدّدين فقط</span><span class="reg-s">${sg.length} ${sg.length === 1 ? 'مندوب' : 'مناديب'}</span><button type="button" class="linkbtn lockable" onclick="clearSel()">مسح التحديد</button></div><div class="reg-amt">${fmtNum((spi / 100).toFixed(2))}<small>ج.م</small></div>${pmSplit(so)}
       <div class="entry"><div class="entry-row"><span class="inw"><input type="text" class="inp lockable" id="samt" inputmode="decimal" autocomplete="off" aria-label="إجمالي المبلغ المستلم من المناديب المحدّدين" oninput="onSelAmtInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();if(!document.getElementById('sbtn').disabled)startSelConfirm()}" /><i class="cur">ج.م</i><i class="ok-ic" aria-hidden="true">✓</i></span>
       <button class="btn btn-primary lockable" id="sbtn" data-dis="1" disabled onclick="startSelConfirm()">تسجيل توريد المحدّدين</button></div><div class="hint" id="shint" hidden></div></div></div>`;
     }
