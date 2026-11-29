@@ -134,13 +134,14 @@
 .conf-side .bar-row { gap: 6px; }
 .conf-side .bar-row:empty { display: none; }
 @media (max-width: 1000px) { .conf-layout { display: block; } .conf-side { position: static; max-height: none; margin-bottom: 12px; } }
-.stepper { display: flex; align-items: stretch; height: 40px; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.stepper button { border: 0; background: transparent; width: 38px; display: grid; place-items: center; cursor: pointer; color: var(--text-secondary); padding: 0; font-family: inherit; }
-.stepper button:hover:not(:disabled) { background: var(--accent-light); color: var(--accent-dark); }
-.stepper button:disabled { opacity: .4; cursor: not-allowed; }
-.stepper svg { width: 16px; height: 16px; }
-.stepper .inp { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0; border-inline: 1px solid var(--border); text-align: center; font-weight: 800; font-size: 13px; background: transparent; box-shadow: none; padding: 0 6px; }
-.stepper .today { width: auto; padding: 0 12px; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+.stepper { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; align-items: stretch; height: 44px; }
+.stepper button { border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--surface); width: 40px; display: grid; place-items: center; cursor: pointer; color: var(--accent-dark); padding: 0; font-family: inherit; transition: background .15s, transform .1s, box-shadow .15s; }
+.stepper button:hover:not(:disabled) { background: var(--accent-light); box-shadow: 0 2px 6px rgba(37,99,235,.18); }
+.stepper button:active:not(:disabled) { transform: scale(.94); }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper svg { width: 18px; height: 18px; }
+.stepper .inp { width: 100%; min-width: 0; height: auto; border: 1.5px solid var(--border-strong); border-radius: 12px; text-align: center; font-weight: 800; font-size: 14px; background: var(--surface-2); box-shadow: none; padding: 0 8px; cursor: pointer; }
+.stepper .inp:hover { border-color: var(--accent); }
 .reg { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .reg + .reg { border-top: 1px solid var(--border); padding-top: 12px; }
 .reg-info { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -185,10 +186,16 @@
 .cg-due .k { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
 .cg-due .amt { font-family: var(--font-mono); direction: ltr; font-size: 20px; font-weight: 800; }
 .day-due { display: flex; flex-direction: column; align-items: flex-end; }
-.pm-split { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
-.pm-split .pm b { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; color: var(--text); font-weight: 800; margin-inline-start: 6px; }
-.pm-split .pm { display: inline-flex; gap: 6px; align-items: baseline; }
-.pm-split .pm.zero { opacity: .45; } .pm-split .pm.un b { color: var(--warn, #b45309); }
+.pm-split { display: flex; gap: 6px; margin-top: 8px; width: 100%; }
+.pm-split .pm { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px 5px; border: 1px solid var(--border); border-top: 3px solid var(--pm-c, var(--border-strong)); border-radius: 9px; background: var(--surface); }
+.pm-split .pm i { white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 700; color: var(--text-secondary); line-height: 1.2; }
+.pm-split .pm b { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; color: var(--text); font-size: 14px; font-weight: 800; line-height: 1.2; }
+.pm-split .pm.cash { --pm-c: #16a34a; } .pm-split .pm.instapay { --pm-c: #7c3aed; } .pm-split .pm.wallet { --pm-c: #0891b2; }
+.pm-split .pm.zero { opacity: .5; }
+.pm-split .pm.un { --pm-c: #d97706; border-style: dashed; border-top-style: solid; } .pm-split .pm.un b { color: #b45309; }
+.cg-due .pm-split { width: auto; } .cg-due .pm-split .pm { flex: 0 0 auto; min-width: 70px; }
+.reg .pm-split .pm { padding-inline: 4px; } .reg .pm-split .pm b { font-size: 13px; }
+.day-due .pm-split { width: auto; justify-content: flex-end; } .day-due .pm-split .pm { flex: 0 0 auto; min-width: 72px; padding-inline: 8px; }
 .cg-arrow { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent-dark); background: var(--surface); color: var(--accent-dark); display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
 .cg-arrow:hover { background: var(--accent-hover); }
 .cg-arrow svg { width: 16px; height: 16px; transition: transform .25s; }
@@ -402,7 +409,6 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
         <button type="button" id="dayPrev" onclick="shiftDay(-1)" title="اليوم السابق" aria-label="اليوم السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         <input type="date" class="inp" id="dayInput" aria-label="اليوم (بتوقيت القاهرة)" onchange="onDayInput()" onclick="openPicker(this)" />
         <button type="button" id="dayNext" onclick="shiftDay(1)" title="اليوم التالي" aria-label="اليوم التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button type="button" class="today" id="dayToday" onclick="goToday()">اليوم</button>
       </div>
       <div class="bar-row" id="dayTally"></div>
       <div id="confReg"></div>
@@ -1033,7 +1039,6 @@ function initDayInput() {
   document.getElementById('dayNext').disabled = dayDate >= cairoDateStr();
 }
 function shiftDay(n) { const d = addDays(dayDate, n); if (d < MIN_DATE || d > cairoDateStr() || isUpdating) return; dayDate = d; selCg.clear(); loadDay(); }
-function goToday() { if (isUpdating) return; dayDate = cairoDateStr(); selCg.clear(); loadDay(); }
 function onDayInput() {
   const i = document.getElementById('dayInput'), v = i.value;
   if (isUpdating || !v || v < MIN_DATE || v > cairoDateStr()) { i.value = dayDate; if (v) showToast(`الأيام المسموحة من ${dmy(MIN_DATE)} لحد النهاردة`, 'warning'); return; }
@@ -1279,13 +1284,13 @@ window.addEventListener('resize', () => applyAllW());
 const CHEV = { up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>', down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' };
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
 // 🆕 تقسيم المطلوب توريده (نقدي/انستاباي/محفظة) — عرض فقط، من `session.methods` (قروش). جلسة من غير تقسيم (بوسطة/قديمة) = «غير مصنّف».
-const PM_LABELS = [['cash', 'نقدي'], ['instapay', 'انستاباي'], ['wallet', 'محفظة']];
+const PM_LABELS = [['cash', 'نقدي'], ['instapay', 'انستاباي'], ['wallet', 'محفظة']];   // مربعات ملوّنة (cash/instapay/wallet)
 function pmSplit(open) {
   if (!open.length || !open.some(s => s.methods)) return '';
   const tot = { cash: 0, instapay: 0, wallet: 0 }; let un = 0;
   for (const s of open) { if (s.methods) for (const k in tot) tot[k] += s.methods[k] || 0; else un += s.expectedPiastres; }
-  const chip = (lbl, pi, cls = '') => `<span class="pm ${pi === 0 ? 'zero' : ''} ${cls}">${lbl}<b>${fmtNum((pi / 100).toFixed(2))}</b></span>`;
-  return `<div class="pm-split" title="تقسيم المطلوب توريده حسب طريقة الدفع (عرض فقط)">${PM_LABELS.map(([k, l]) => chip(l, tot[k])).join('')}${un ? chip('غير مصنّف', un, 'un') : ''}</div>`;
+  const chip = (lbl, pi, cls = '') => `<div class="pm ${cls} ${pi === 0 ? 'zero' : ''}"><i>${lbl}</i><b>${fmtNum((pi / 100).toFixed(2))}</b></div>`;
+  return `<div class="pm-split" title="تقسيم المطلوب توريده حسب طريقة الدفع (عرض فقط)">${PM_LABELS.map(([k, l]) => chip(l, tot[k], k)).join('')}${un ? chip('غير مصنّف', un, 'un') : ''}</div>`;
 }
 const selCg = new Set();    // مناديب محدّدين (يوم واحد بس) — بالاسم
 function courierCard(vi, gi, courier, list, pendingScope) {
