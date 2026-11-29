@@ -91,6 +91,6 @@ const ECO_HUB = {
     if (typeof window !== 'undefined' && typeof window.shellIsBusy === 'function' && window.shellIsBusy()) return true;   // Treasury-Ledger (confirm/settle/reverse)
     return false;
   },
-  secretNote:  "السر المشترك لمجموعة <code>management_ops</code> — <b>قيمة واحدة لكل Workers مركز الإدارة</b>، ومستقلة عن سرّي محطتَي الشحن والمخزن",
+  secretNote:  "",   // فاضي عن قصد — `.settings-static:empty` مخفي في hub.css (طلب أحمد)
   workersNote: "management-center-worker (الدخول) · products-cost-check-worker · treasury-ledger-worker",
 };

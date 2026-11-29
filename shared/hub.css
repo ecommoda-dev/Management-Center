@@ -8,3 +8,6 @@
   /* قيم افتراضية محايدة — نفس أسلوب `--age` في core.css (فحص css-check بيطلبها) */
   --sc: var(--border-strong); --sc-l: var(--surface-2); --sc-b: var(--border-strong); --i: 0; --ev: var(--sc); --s: 36px;
 }
+
+/* سطر ملاحظة السر في الإعدادات فاضي في الهب ده — مايبانش كصندوق فاضي */
+.settings-static:empty{display:none}
