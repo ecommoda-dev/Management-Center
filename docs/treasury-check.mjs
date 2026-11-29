@@ -109,6 +109,7 @@ check('التأكيد الصح: الملخص ظاهر (تحذير المرآة �
 check('الدفتر: 4 حركات مجموعها 24400', DB.raw.prepare('SELECT COUNT(*) n, SUM(amount_piastres) s FROM treasury_ledger').get().s === 2440000);
 await page.click('#summaryOverlay .eco-modal-ftr .btn-primary');
 await page.waitForSelector('.cg.all-ok');
+check('بعد تسجيل اليوم كله: إجمالي المسجّل + التقسيم ظاهرين في الشريط الجانبي وبطاقة المندوب', await page.locator('#confReg .pm-split').innerText().then(t => ['20,400', '1,000', '3,000'].every(x => t.includes(x))) && (await page.locator('.cg-due .pm-split').innerText()).includes('20,400'));
 check('المندوب كله اتسجّل: مفيش خانة مبلغ وقسم «تم تسجيله» بحالة خضرا (والكارت اتطوى لوحده)', await page.locator('#camt-0-0').count() === 0 && (await page.locator('.cg-sec.done').textContent()).includes('تم تسجيله') && await page.locator('.cg.closed').count() === 1 && await page.locator('.sess-dt .badge-success:text("تم التسجيل")').count() === 4);
 // v1.8.0 — الصف كله بيطوي/يفتح، والضغط على الخانة ما بيطويش
 await page.click('.cg-head .cg-meta'); check('الضغط على أي مكان في الصف بيفتح الكارت', await page.locator('.cg.closed').count() === 0);
