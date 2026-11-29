@@ -17,7 +17,7 @@
 ```
 الواجهة          : https://ecommoda-dev.github.io/Management-Center/
 Worker الدخول    : https://management-center-worker.ecommoda-dev.workers.dev
-tool في D1       : management_center           ← login · logout بس (🔴 لسه لازم يتسجّل في ecommoda-constants §7)
+tool في D1       : management_center           ← login · logout بس (متسجّل في ecommoda-constants §7)
 مجموعة السر      : management_ops              ← 🔴 مستقلة عن delivery_cod_ops و warehouse_ops · ٣ Workers
 localStorage     : management_ops_worker_secret
 sessionStorage   : mgmt_session · mgmt_last_activity · mgmt_home_fold   (localStorage: mgmt_home_order)
@@ -62,13 +62,11 @@ sessionStorage   : mgmt_session · mgmt_last_activity · mgmt_home_fold   (local
 - ⚠️ `Treasury-Ledger.html`: `formatDateForExport` بتاعة الخزنة (تاريخ + وقت) اتسمّت `tlExportDateTime` عشان ماتصطدمش بدالة الـ core (تاريخ بس).
 - حارس الدفعة: الأداتين بيعرّفوا `let isUpdating` والـ `ECO_HUB.isBusy` بيقراه بالاسم — الخروج التلقائي واليدوي موقوفين أثناء كتابة.
 
-## 🔴 قبل ما الهب يشتغل فعلاً — خطوات يدوية (خارج الكود)
+## ✅ خطوات النشر اليدوية — اتعملت (تأكيد أحمد 29-11-2026)
 
-1. **إنشاء Worker `management-center-worker`** من الريبو ده (Workers Builds · `main`) + `Build watch paths` = chip لـ`index.js` وchip **منفصل** لـ`wrangler.toml` (الشرح في `wrangler.toml`).
-2. **الأسرار:** `WORKER_SECRET` = قيمة جديدة لمجموعة **`management_ops`** على الـ Workers التلاتة (`management-center-worker` · `treasury-ledger-worker` · `products-cost-check-worker`) → **Promote** على كل واحد. ⛔ قبل كده كل نداء من الصفحتين `401` (والرسالة بتسمّي الأداة، و🩺 فحص النظام بيقول مين رافض). ⚠️ والتدوير بيقفل الواجهات المستقلة القديمة لحد ما الموظف يلزق السر الجديد فيها كمان.
-3. **تسجيل في `ecommoda-constants`:** `tool = management_center` (`login` · `logout`) في §7 **قبل أول استخدام** (Rule 7) + مجموعة `management_ops` وأعضاؤها التلاتة في `references/secret-groups.md` (قاعدة ٢) — عضو غير مسجّل = إجراء التدوير بيتكسر بصمت. ⚠️ **ما اتعملش** (مفيش وصول للمهارة هنا).
-4. **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / (root) للريبو ده.
-5. الأجهزة اللي هتفتح المركز: لصق السر الجديد في ⚙️ الإعدادات **مرة واحدة**.
+Worker `management-center-worker` + `Build watch paths` · تدوير `WORKER_SECRET` لمجموعة `management_ops` على الـ Workers التلاتة + Promote · تسجيل `management_center` والمجموعة في `ecommoda-constants` · GitHub Pages على `main`.
+⚠️ الأجهزة اللي هتفتح المركز: لصق السر الجديد في ⚙️ الإعدادات **مرة واحدة**، والتدوير بيقفل الواجهات المستقلة القديمة لحد ما يتلزق لها السر الجديد.
+⚠️ **ما اتجرّبش على Workers/شوبيفاي/D1 حقيقيين** — أول دخول حقيقي هو الاختبار الفعلي (🩺 فحص النظام من الإعدادات بيقول أنهي Worker رافض).
 
 ## الفحوصات
 
@@ -93,7 +91,6 @@ type : login · logout      ← بس. الهب مابيكتبش أي فعل تش
 
 ## مسائل مفتوحة
 
-- 🔴 الخطوات اليدوية فوق (Worker · أسرار · تسجيل constants · Pages).
 - 🟡 **مفيش طوابير ولا عدّادات في الرئيسية** — كروت أدوات بس. لو اتطلب عدّاد (مثلاً جلسات خزنة معلّقة أو منتجات بتكلفة فاضية)، يتضاف `queues` في `home-config.js` + endpoint `queue_summary` رخيص في Worker الأداة، وكاشه في `ECO_HUB.clearKeys`.
 - 🟡 **الريبوهين المستقلين (`Treasury-Ledger` · `Products-Cost-Check`) لسه فيهم واجهتهم** — نسختين من نفس الواجهة على الهوا لحد ما يتقرر يتحوّلوا Worker وبس (درس R1: بيفترقوا مع أول تعديل). القرار لأحمد.
 - 🟡 الجدولين في الأداتين على معيار قديم (فلاتر فوق الجدول مش في رأس العمود · بلا سحب عرض الأعمدة) — مؤجل في ريبوهم أصلاً (`Products-Cost-Check/CLAUDE.md`).
