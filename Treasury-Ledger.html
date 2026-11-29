@@ -143,6 +143,7 @@
 .stepper .inp { width: 100%; min-width: 0; height: auto; border: 1.5px solid var(--border-strong); border-radius: 12px; text-align: center; font-weight: 800; font-size: 14px; background: var(--surface-2); box-shadow: none; padding: 0 8px; cursor: pointer; }
 .stepper .inp:hover { border-color: var(--accent); }
 .reg { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.note-box + .reg { margin-top: 12px; }
 .reg + .reg { border-top: 1px solid var(--border); padding-top: 12px; }
 .reg-info { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .reg-t { font-size: 13.5px; font-weight: 800; } .reg-s { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
@@ -1323,7 +1324,7 @@ function courierCard(vi, gi, courier, list, pendingScope) {
   return `<div class="cg ${allOk ? 'all-ok' : ''} ${closed ? 'closed' : ''}" data-cg="${vi}-${gi}">
     <div class="cg-head" data-head="${vi}-${gi}">
       <div class="cg-id">${pick}<span class="av">${esc(initials(courier))}</span><div><div class="cg-name">${esc(courier)}</div><div class="cg-meta">${allN} أوردر · ${list.length} جلسة</div></div></div>
-      <div class="cg-due"><span class="k">${open.length ? 'المطلوب توريده' : 'إجمالي المسجّل'}</span><span class="amt ${amtClass(totalPi)}">${fmtNum((totalPi / 100).toFixed(2))}</span>${pmSplit(open)}</div>
+      <div class="cg-due"><span class="k">${open.length ? 'المطلوب توريده' : 'إجمالي المسجّل'}</span><span class="amt ${amtClass(totalPi)}">${fmtNum((totalPi / 100).toFixed(2))}</span>${pmSplit(open.length ? open : done)}</div>
       ${box}
       <button type="button" class="cg-arrow" onclick="toggleCourier(${vi},${gi})" aria-expanded="${!closed}" aria-label="${esc(courier)}: طيّ أو فتح" title="طيّ / فتح">${CHEV.up}</button>
     </div>
@@ -1423,7 +1424,12 @@ function renderConfReg(preserve) {
   [...selCg].forEach(n => { if (!og.some(([c]) => c === n)) selCg.delete(n); });
   const open = v.sessions.filter(isOpenSess);
   let html = '';
-  if (!open.length) html = '<div class="note-box green">✓ كل جلسات اليوم اتسجّلت — مفيش حاجة متبقية للتوريد.</div>';
+  if (!open.length) {
+    // كل اليوم اتسجّل: الرسالة + إجمالي المسجّل وتقسيمه (نفس مربعات التوريد)
+    const done = v.sessions.filter(s => s.status === 'confirmed'), donePi = done.reduce((t, s) => t + s.expectedPiastres, 0);
+    html = '<div class="note-box green">✓ كل جلسات اليوم اتسجّلت — مفيش حاجة متبقية للتوريد.</div>'
+      + (done.length ? `<div class="reg"><div class="reg-info"><span class="reg-t">إجمالي المسجّل</span><span class="reg-s">${new Set(done.map(s => s.courier)).size} مناديب · ${done.length} جلسة</span></div><div class="reg-amt">${fmtNum((donePi / 100).toFixed(2))}<small>ج.م</small></div>${pmSplit(done)}</div>` : '');
+  }
   else {
     const tot = open.reduce((t, s) => t + s.expectedPiastres, 0);
     html = `<div class="reg"><div class="reg-info"><span class="reg-t">توريد اليوم بالكامل</span><span class="reg-s">${og.length} مناديب · ${open.length} جلسة</span></div><div class="reg-amt">${fmtNum((tot / 100).toFixed(2))}<small>ج.م</small></div>${pmSplit(open)}
