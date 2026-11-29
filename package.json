@@ -1,0 +1,16 @@
+{
+  "name": "management-center",
+  "private": true,
+  "type": "module",
+  "description": "Management-Center — هب مركز الإدارة (واجهة + Worker دخول) — EcomModa",
+  "scripts": {
+    "test": "node docs/worker-check.mjs && node docs/hub-check.mjs && node docs/treasury-check.mjs",
+    "check:worker": "node docs/worker-check.mjs",
+    "check:hub": "node docs/hub-check.mjs",
+    "check:treasury": "node docs/treasury-check.mjs",
+    "check:css": "node docs/css-check.cjs shared/core.css shared/hub.css index.html Products-Cost-Check.html Treasury-Ledger.html",
+    "check:js": "node docs/js-undef-hub.mjs",
+    "check:logs": "node check-log-values.mjs",
+    "check:twins": "bash docs/core-twin-check.sh && bash docs/auth-worker-twin-check.sh"
+  }
+}
