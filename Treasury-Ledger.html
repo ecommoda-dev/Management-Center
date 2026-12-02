@@ -209,6 +209,17 @@
 .cg-body > div { min-height: 0; }
 .cg.closed .cg-body { grid-template-rows: 0fr; visibility: hidden; }
 .cg.closed .cg-body > div { overflow: hidden; }
+/* تمييز الكارت المفتوح (اختيار أحمد E4 · 02-12-2026): رأس أزرق باهت + جدول في «درج» رمادي فاتح بإطار + صف عناوين slate غامق.
+   ⚠️ الكارت المقفول والكارت المسجّل بالكامل (`all-ok` أخضر) ما اتغيّروش. */
+.cg:not(.closed):not(.all-ok) { border-color: #93c5fd; }
+.cg:not(.closed):not(.all-ok) .cg-head { background: #dbeafe; border-bottom-color: #93c5fd; }
+.cg:not(.closed):not(.all-ok) .cg-head:hover { background: #cfe0fc; }
+.cg:not(.closed):not(.all-ok) .cg-name, .cg:not(.closed):not(.all-ok) .cg-due .k, .cg:not(.closed):not(.all-ok) .cg-meta { color: #1e3a8a; }
+.cg-body > div { background: var(--surface-2); padding: 10px 12px 12px; border-radius: 0 0 var(--radius) var(--radius); }
+.cg.closed .cg-body > div { padding: 0; }
+.cg-body .sess-wrap { background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow); }
+.cg-body .sess-wrap + .cg-sec, .cg-body .cg-sec + .sess-wrap { margin-top: 8px; }
+.cg-body .cg-sec { border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); }
 @media (max-width: 900px) {
   .cg-head { grid-template-columns: 1fr auto auto; grid-template-areas: "id due arr" "entry entry entry"; row-gap: 10px; }
   .cg-head .cg-id { grid-area: id; } .cg-head .cg-due { grid-area: due; } .cg-head .cg-arrow { grid-area: arr; }
@@ -221,6 +232,10 @@ table.sess-dt { border-collapse: separate; border-spacing: 0; table-layout: fixe
 table.sess-dt.measuring { table-layout: auto; width: auto; }
 table.sess-dt.measuring th, table.sess-dt.measuring td { white-space: nowrap; }
 table.sess-dt th { position: relative; box-shadow: inset 0 -2px 0 var(--border-strong); border-bottom: 0; padding: 7px 12px; white-space: normal; }
+table.sess-dt thead th { background: #334155; color: #fff; box-shadow: none; }
+table.sess-dt thead th .th-label:hover { background: rgba(255,255,255,.16); color: #fff; }
+table.sess-dt thead th.sorted .th-label { background: rgba(255,255,255,.22); color: #fff; }
+table.sess-dt thead th .sort-icon { color: #93c5fd; }
 table.sess-dt td { padding: 4px 12px; overflow-wrap: anywhere; vertical-align: middle; }
 table.sess-dt tr.alrow td { white-space: normal; }
 table.sess-dt tbody tr:nth-child(even) td:not(.sg) { background: var(--surface-2); }
