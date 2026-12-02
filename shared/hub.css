@@ -9,5 +9,13 @@
   --sc: var(--border-strong); --sc-l: var(--surface-2); --sc-b: var(--border-strong); --i: 0; --ev: var(--sc); --s: 36px;
 }
 
+/* 🎨 صف «دفتر الخزنة» في الرئيسية — هوية خضرا + مربعات طرق الدفع (نفس ألوان `.pm` في صفحة الخزنة) */
+:root{--id-treasury:#15803d;--id-treasury-light:#f0fdf4;--id-treasury-border:#86efac}
+.eco-qrow.id-treasury,.eco-sm.id-treasury{--idc:var(--id-treasury);--idc-light:var(--id-treasury-light);--idc-border:var(--id-treasury-border)}
+.eco-chip.qc-pm-cash{background:var(--green-light);color:var(--green-dark);border-color:var(--green-border)}
+.eco-chip.qc-pm-instapay{background:var(--purple-light);color:var(--purple-dark);border-color:var(--purple-border)}
+.eco-chip.qc-pm-wallet{background:var(--orange-light);color:var(--orange-dark);border-color:var(--orange-border)}
+.eco-chip.qc-pm-un{background:var(--amber-light);color:var(--amber-dark);border-color:var(--amber-border)}
+
 /* سطر ملاحظة السر في الإعدادات فاضي في الهب ده — مايبانش كصندوق فاضي */
 .settings-static:empty{display:none}

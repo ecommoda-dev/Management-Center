@@ -65,6 +65,12 @@ function mock(worker, action, method, body, url) {
   }
   if (worker === 'treasury-ledger-worker') {
     if (action === 'get_employees') return { ok: true, employees: EMPLOYEES };
+    if (action === 'get_day') return { ok: true, date: new URL(url).searchParams.get('date'), tally: {}, sessions: [          // توريد اليوم — صف الرئيسية
+      { status: 'pending',   expectedPiastres: 1000000, methods: { cash: 600000, instapay: 300000, wallet: 100000 } },
+      { status: 'diff',      expectedPiastres: 50050,   methods: { cash: 50050, instapay: 0, wallet: 0 } },
+      { status: 'pending',   expectedPiastres: 25000,    methods: null },                          // بلا تقسيم ← غير مصنّف
+      { status: 'confirmed', expectedPiastres: 999999,   methods: { cash: 999999, instapay: 0, wallet: 0 } },   // مسجّلة — برّه الرقم
+    ] };
     if (action === 'diag') return { ok: true, version: '1.7.0', checks: [{ ok: true, label: 'D1', detail: 'متصل' }] };
   }
   return { ok: true };
@@ -131,7 +137,12 @@ try {
     ok(await page.locator('.eco-home-sec').count() === 2, 'قسمين في الرئيسية (المالية · المنتجات)');
     const hrefs = await page.$$eval('.eco-home-sec a[href$=".html"]', as => [...new Set(as.map(a => a.getAttribute('href')))]);
     ok(hrefs.includes('Treasury-Ledger.html') && hrefs.includes('Products-Cost-Check.html'), 'كارتا الأداتين بيفتحوا صفحتيهم', JSON.stringify(hrefs));
-    ok(await page.locator('.eco-qrow').count() === 0, 'مفيش صفوف طوابير ولا عدّادات');
+    ok(await page.locator('.eco-qrow').count() === 1, 'صف طابور واحد بس: دفتر الخزنة (الباقي كروت أدوات بلا عدّاد)');
+    await page.waitForFunction(() => /\d/.test(document.getElementById('cntTreasury')?.textContent || ''));
+    ok((await page.locator('#cntTreasury').innerText()) === '10,750.5', 'الرقم الكبير = المطلوب توريده (المعلّق فقط · بفواصل)');
+    const chipsTxt = (await page.locator('#chipsTreasury').innerText()).replace(/\s+/g, ' ');
+    ok(/6,500\.5\s*نقدي/.test(chipsTxt) && /3,000\s*انستاباي/.test(chipsTxt) && /1,000\s*محفظة/.test(chipsTxt) && /250\s*غير مصنّف/.test(chipsTxt), 'المربعات: نقدي · انستاباي · محفظة · غير مصنّف', chipsTxt);
+    ok(calls.some(c => c.worker === 'treasury-ledger-worker' && c.action === 'get_day' && c.auth === `Bearer ${SECRET}`), 'الصف نادى get_day على Worker الخزنة بسر الهب');
     ok((await page.locator('#verBtn').innerText()).includes('v1.0.0'), 'زرار النسخة v1.0.0');
     await shot(page, '01-home');
     await page.click('#aboutBtn').catch(() => page.click('button:has-text("عن الأداة")'));
