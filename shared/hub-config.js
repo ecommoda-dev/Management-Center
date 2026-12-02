@@ -73,6 +73,7 @@ const ECO_SESSION_KEY    = 'mgmt_session';
 const ECO_IDLE_KEY       = 'mgmt_last_activity';   // §IDLE — آخر نشاط (sessionStorage، لكل تاب لوحده)
 const ECO_FOLD_KEY       = 'mgmt_home_fold';       // §FOLD — الأقسام المطوية في الرئيسية (sessionStorage)
 const ECO_ORDER_KEY      = 'mgmt_home_order';      // §ORDER — ترتيب الأقسام والأدوات (localStorage · تفضيل شاشة — مفيش «رجّع الترتيب الأصلي»)
+const ECO_CACHE_TREASURY = 'mgmt_queue_treasury';   // كاش رد `get_day` الخام لصف «دفتر الخزنة» في الرئيسية (بيتمسح مع الخروج)
 const ECO_CACHE_DONE     = 'mgmt_done_';           // بادئة كاش «اتنفّذ النهاردة» (home.js) — مالهاش مستهلك لسه (مفيش طوابير)
 // الكاش المشتق في `core.js` لـ«رفع بوسطة» — مالوش أي استخدام في هب الإدارة، والاسم موجود عشان `core.js` يفضل متطابق.
 const ECO_CACHE_BOSTA_UPLOAD = 'mgmt_unused_bosta';
@@ -82,8 +83,7 @@ const ECO_HUB = {
   name: 'مركز الإدارة',          // بيتكتب في عنوان التاب
   icon: '🧭',                    // الأيقونة الافتراضية للهيدر
   // مفاتيح sessionStorage اللي بتتمسح مع الخروج (الجلسة وآخر نشاط بيتمسحوا في الـ core).
-  // مفيش كاش بيانات حساسة في الهب لسه — أدواته (دفتر الخزنة · التكلفة) بتقرا من Workers مباشرة بلا كاش.
-  clearKeys: [],
+  clearKeys: [ECO_CACHE_TREASURY],   // بيانات توريد (فلوس) — بتتمسح مع الخروج
   // علم الدفعة الشغّالة في كل أداة — اسمه معروف فبنقراه بالاسم (`let` على مستوى السكربت بيتشاف من هنا).
   // بيوقف الخروج التلقائي (Standards #52) واليدوي أثناء كتابة حقيقية.
   isBusy() {

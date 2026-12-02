@@ -9,5 +9,30 @@
   --sc: var(--border-strong); --sc-l: var(--surface-2); --sc-b: var(--border-strong); --i: 0; --ev: var(--sc); --s: 36px;
 }
 
+/* 🎨 صف «دفتر الخزنة» في الرئيسية — هوية خضرا + مربعات طرق الدفع (نفس ألوان `.pm` في صفحة الخزنة) */
+:root{--id-treasury:#15803d;--id-treasury-light:#f0fdf4;--id-treasury-border:#86efac}
+.eco-qrow.id-treasury,.eco-sm.id-treasury{--idc:var(--id-treasury);--idc-light:var(--id-treasury-light);--idc-border:var(--id-treasury-border)}
+.eco-chip.qc-pm-cash{background:var(--green-light);color:var(--green-dark);border-color:var(--green-border)}
+.eco-chip.qc-pm-instapay{background:var(--purple-light);color:var(--purple-dark);border-color:var(--purple-border)}
+.eco-chip.qc-pm-wallet{background:var(--orange-light);color:var(--orange-dark);border-color:var(--orange-border)}
+.eco-chip.qc-pm-un{background:var(--amber-light);color:var(--amber-dark);border-color:var(--amber-border)}
+
+.eco-chip.qc-pm-done{background:var(--green-light);color:var(--green-dark);border-color:var(--green-border)}
+/* ج.م بخط صغير جنب الرقم الكبير */
+.eco-count-sfx{font-size:13px;font-weight:800;color:var(--text-secondary);margin-inline-start:6px;align-self:flex-end;padding-bottom:6px}
+.eco-count.pending~.eco-count-sfx,.eco-count.failed~.eco-count-sfx,.eco-qrow.is-loading .eco-count-sfx{display:none}
+/* 🗓️ اختيار اليوم: سابق · التاريخ · تالي — نفس شكل `.stepper` في صفحة الخزنة */
+.eco-ctl{display:flex;align-items:stretch;gap:6px}
+.eco-ctl-btn{width:34px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--accent);cursor:pointer;padding:0}
+.eco-ctl-btn svg{width:16px;height:16px}
+.eco-ctl-btn:hover:not(:disabled){background:var(--accent-light)}
+.eco-ctl-btn:disabled{opacity:.4;cursor:default}
+.eco-ctl-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:128px;padding:3px 10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-2);font-family:var(--font-body);cursor:pointer}
+.eco-ctl-day span{font-family:var(--font-mono);direction:ltr;font-size:13px;font-weight:800;color:var(--text)}
+.eco-ctl-day i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--text-secondary)}
+.eco-ctl-day:not(.is-today){border-color:var(--amber-border);background:var(--amber-light)}
+.eco-ctl-day:not(.is-today) i{color:var(--amber-dark)}
+.eco-ctl-day:disabled{cursor:default}
+
 /* سطر ملاحظة السر في الإعدادات فاضي في الهب ده — مايبانش كصندوق فاضي */
 .settings-static:empty{display:none}
