@@ -108,6 +108,7 @@ async function newPage({ session = true, secret = true } = {}) {
       if (session && !sessionStorage.getItem('__seeded')) {
         sessionStorage.setItem('mgmt_session', JSON.stringify({ v: 1, username: 'Ahmed_Ibraheem', displayName: 'Ahmed Ibraheem', loginAt: new Date().toISOString() }));
         sessionStorage.setItem('mgmt_last_activity', String(Date.now()));
+        sessionStorage.setItem('mgmt_home_fold', '{}');   // الافتراضي الجديد = كله مطوي؛ باقي الفحوصات على «كله مفتوح» (بند ① الأول بيختبر الافتراضي من غير حقن)
         sessionStorage.setItem('__seeded', '1');
       }
     } catch {}
@@ -140,6 +141,9 @@ try {
     ok((await page.evaluate(() => sessionStorage.getItem('dco_session') || sessionStorage.getItem('woc_session'))) === null, 'مفيش تداخل مع جلستَي الهبّين التانيين');
     await page.waitForSelector('.eco-home-sec');
     ok(await page.locator('.eco-home-sec').count() === 2, 'قسمين في الرئيسية (المالية · المنتجات)');
+    ok(await page.locator('.eco-home-sec.is-collapsed').count() === 2 && (await page.evaluate(() => sessionStorage.getItem('mgmt_home_fold'))) === null, '🔴 أول فتح بعد الدخول: الأقسام كلها **مطوية** (الافتراضي الجديد)');
+    await page.click('[data-fold-all="open"]'); await page.waitForTimeout(900);
+    ok(await page.locator('.eco-home-sec.is-collapsed').count() === 0, '«افتح الكل» بيفتح الأقسام'); 
     const hrefs = await page.$$eval('.eco-home-sec a[href$=".html"]', as => [...new Set(as.map(a => a.getAttribute('href')))]);
     ok(hrefs.includes('Treasury-Ledger.html') && hrefs.includes('Products-Cost-Check.html'), 'كارتا الأداتين بيفتحوا صفحتيهم', JSON.stringify(hrefs));
     ok(await page.locator('.eco-qrow').count() === 1, 'صف طابور واحد بس: دفتر الخزنة (الباقي كروت أدوات بلا عدّاد)');
