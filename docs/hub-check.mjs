@@ -168,7 +168,7 @@ try {
     ok(await page.locator('#rowTreasury [data-ctl="next"]').isDisabled(), 'الرجوع لليوم: «التالي» اتعطّل تاني');
     await page.reload(); await page.waitForSelector('#cntTreasury');
     ok((await page.locator('#rowTreasury .eco-ctl-day i').innerText()) === 'اليوم', 'اليوم المختار مابيتحفظش — الفتح بيرجع على النهارده');
-    ok((await page.locator('#verBtn').innerText()).includes('v1.0.0'), 'زرار النسخة v1.0.0');
+    ok((await page.locator('#verBtn').innerText()).includes('v1.1.0'), 'زرار النسخة v1.1.0');
     await shot(page, '01-home');
     await page.click('#aboutBtn').catch(() => page.click('button:has-text("عن الأداة")'));
     await page.waitForFunction(() => document.querySelectorAll('#aboutWorkers table tr').length >= 4);

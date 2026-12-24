@@ -192,7 +192,18 @@
       <!-- 🔴 `#clLatestVerBadge` هو اللي `renderVersionUI()` بتحدّثه — مصدر واحد للنسخة (Standards #24). -->
       <div class="cl-version-block">
         <div class="cl-version-row">
-          <span class="cl-ver-badge" id="clLatestVerBadge">v1.0.0</span>
+          <span class="cl-ver-badge" id="clLatestVerBadge">v1.1.0</span>
+          <span class="cl-ver-date">24-12-2026</span>
+        </div>
+        <ul class="cl-items">
+          <li class="cl-item"><span class="cl-tag new">جديد</span><span>فتح أي صفحة في تاب جديد (Ctrl+ضغطة أو ضغطة العجلة) وأنت داخل بقى من غير تسجيل دخول تاني.</span></li>
+          <li class="cl-item"><span class="cl-tag fix">إصلاح</span><span>زرار «🏠 الرئيسية» بقى رابط عادي، فبيتفتح في تاب جديد زي أي رابط.</span></li>
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span>تسجيل الخروج (بإيدك أو التلقائي) بقى بيقفل كل تابات المركز المفتوحة لنفس الموظف، والخمول بيتحسب على التابات كلها مع بعض.</span></li>
+        </ul>
+      </div>
+      <div class="cl-version-block old">
+        <div class="cl-version-row">
+          <span class="cl-ver-badge">v1.0.0</span>
           <span class="cl-ver-date">29-11-2026</span>
         </div>
         <ul class="cl-items">
@@ -413,7 +424,7 @@ document.addEventListener('keydown', e => {
 // 🔴 `next` بيتفحص بـ regex **قبل** التحويل. من غير الفحص،
 //    `?next=https://evil…` بيحوّل الموظف لبرّه الهب.
 //    الـ regex بيسمح باسم ملف محلي + query بس.
-const NEXT_RE = /^[A-Za-z0-9_-]+\.html(\?[^#]*)?$/;
+const NEXT_RE = /^[A-Za-z0-9_-]+\.html(\?[^#]*)?(#[A-Za-z0-9_-]*)?$/;
 
 async function finishLogin(username, displayName, logged) {
   setSession(username, displayName);
@@ -469,7 +480,7 @@ async function renderAboutWorkers() {
 // ══════════════════════════════════════════════════════════════
 // §INIT
 // ══════════════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   renderVersionUI();
   // الخروج التلقائي لعدم النشاط (Standards #52) — إشعار على شاشة الدخول. الخروج اليدوي: بلا إشعار.
   if (new URLSearchParams(location.search).get('reason') === 'idle' && !getSession()) {
@@ -483,6 +494,18 @@ document.addEventListener('DOMContentLoaded', () => {
     showHome();
     checkWorkerVersion(PAGE_WORKERS);
     return;
+  }
+  // §TABS — تاب جديد من هب فيه تاب داخل (Ctrl+ضغطة على رابط) بياخد الجلسة منه.
+  // شاشة الدخول مخفية وقت السؤال عشان ماتومضش.
+  if (typeof ecoAdoptSession === 'function') {
+    const overlay = document.getElementById('loginOverlay');
+    overlay.style.visibility = 'hidden';
+    if (await ecoAdoptSession()) {
+      const next = new URLSearchParams(location.search).get('next');
+      if (next && NEXT_RE.test(next)) location.replace(next); else location.reload();
+      return;
+    }
+    overlay.style.visibility = '';
   }
   loadEmployeesList();
   checkWorkerVersion(PAGE_WORKERS);
