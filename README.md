@@ -2,7 +2,7 @@
 
 # مركز الإدارة — Management Center
 
-![version](https://img.shields.io/badge/version-v1.1.0-blue)
+![version](https://img.shields.io/badge/version-v1.1.1-blue)
 
 **هب واحد لأدوات الإدارة** — التالت جنب هبّي المخزن والشحن. الموظف بيدخل مرة واحدة (PIN) وبيشتغل على أدوات المركز من نفس المكان.
 
