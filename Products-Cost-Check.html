@@ -390,7 +390,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <tr><th>action</th><th>الوصف</th></tr>
             <tr><td><code>get_variants</code></td><td>يجيب كل الـ variants (ستوك &gt; 0) في مصفوفة واحدة، كل صف عليه <code>costType</code></td></tr>
             <tr><td><code>bulk_update_cost</code></td><td>يحدّث تكلفة مجموعة variants على شوبيفاي (حد أقصى 100 في الطلب، والواجهة بتبعت ٢٠) — نتيجة لكل صف بنفس الترتيب: <code>status</code> = success / error / rejected / already، و<code>logged</code></td></tr>
-            <tr><td><code>get_logs / get_logs_count / get_logs_export / get_log_values</code></td><td>سجل عمليات تحديث التكلفة — فلترة وترتيب وصفحات server-side؛ التصدير سقفه 2000 ويرجّع <code>cap/total/truncated</code>؛ <code>get_log_values</code> قيم التكلفة المميّزة لقوائم الفلتر</td></tr>
+            <tr><td><code>get_logs / get_logs_count / get_logs_export</code></td><td>سجل عمليات تحديث التكلفة — فلترة وترتيب وصفحات server-side؛ التصدير سقفه 2000 ويرجّع <code>cap/total/truncated</code>؛ <code>get_log_values</code> قيم التكلفة المميّزة لقوائم الفلتر</td></tr>
             <tr><td><code>get_config / diag</code></td><td>نسخة الـ Worker (حارس النسخة) / فحص ذاتي بدون أي كتابة (ولا بيعرض أي سر)</td></tr>
           </table>
         </div>
@@ -420,7 +420,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li><code>TOOL_VERSION</code> (الهب كله) · <code>ECO_WORKERS.productsCost.min = '2.6.0'</code> (أقل Worker مقبول — مالهاش علاقة ببعض) · الخروج التلقائي ٦٠ د والمهلة ٩٠ ث من الـ core · <code>CHUNK = 20</code> · <code>isUpdating</code> (حارس الدفعة — <code>ECO_HUB.isBusy</code>)</li>
             <li>قيمة <code>tool</code> في جدول logs = <code>products_cost_check</code> (بتتكتب من الـ Worker). والدخول/الخروج بيتسجّلوا باسم <code>management_center</code></li>
             <li><code>editedCost</code> — Map واحدة (variantId → newCostString) بتمسك كل التعديلات اللي لسه ما اتبعتتش لشوبيفاي</li>
-            <li><code>pccTable</code> و<code>logTable</code> — كل جدول بيحفظ الفلاتر والترتيب بشكل مستقل. في السجل عمود التكلفة للنطاق وعمود القيم للاختيار المتعدد.</li>
+            <li><code>pccTable</code> و<code>logTable</code> — كل جدول بيحفظ الفلاتر والترتيب بشكل مستقل. في السجل فلتر التكلفة قبل/بعد نطاق (من — إلى).</li>
             <li><code>showAllThumbs</code> / <code>loadedThumbs</code> — حالة تحميل الصور (Set بالـ variantIds اللي اتحمّلت صورتها يدويًا)</li>
           </ul>
 
@@ -947,15 +947,10 @@ function clearExportWarn() {
   if (w) { w.style.display = 'none'; w.innerHTML = ''; }
 }
 
-// §LOG-JS::buildLogMsItems — قوائم القيم من السجل كله، والنطاق من عمود الرقم
-function logCostColumns(key, field, label, sort) {
-  return [
-    { key, label: 'التكلفة ' + label, type: 'number', param: [key + 'Min', key + 'Max'], sort,
-      value: e => e[field], html: e => fmtMoney(e[field]) },
-    { key: key + 'List', label: 'قيم ' + label, type: 'list', param: key, items: [],
-      value: e => e[field], html: e => e[field] == null ? '—' :
-        `<button class="act-btn" data-et-act="${key}List">فقط ${esc(e[field])}</button>` },
-  ];
+// فلتر التكلفة نطاق بس — «من X إلى X» بيجيب قيمة واحدة
+function logCostColumn(key, field, label, sort) {
+  return { key, label: 'التكلفة ' + label, type: 'number', param: [key + 'Min', key + 'Max'], sort,
+    value: e => e[field], html: e => fmtMoney(e[field]) };
 }
 
 const logTable = window.EcoTable({
@@ -963,11 +958,6 @@ const logTable = window.EcoTable({
   actionsHtml: `
         <button class="act-btn" onclick="event.stopPropagation(); loadLog();">↺ تحديث</button>
         <button class="act-btn export" id="logExportBtn" onclick="event.stopPropagation(); exportLogXLSX();">⬇ تصدير .xlsx</button>`,
-  onAction: (key, row) => {
-    if (key === 'beforeList' || key === 'afterList') {
-      logTable.setFilter(key, [String(key === 'beforeList' ? row.value_before : row.value_after)]);
-    }
-  },
   columns: [
     { key: 'date', label: 'التاريخ', type: 'date', param: ['dateFrom', 'dateTo'], sort: 'date',
       value: e => e.timestamp, html: e => e.timestamp ? esc(formatDate(e.timestamp)) : '—' },
@@ -976,8 +966,8 @@ const logTable = window.EcoTable({
       html: e => e.employee ? `<span class="log-emp-badge">👤 ${esc(e.employee.replace(/_/g, ' '))}</span>` : '—' },
     { key: 'sku', label: 'SKU', sort: 'sku', html: logSkuLink },
     { key: 'product_title', label: 'المنتج', filterLabel: 'اسم المنتج أو SKU', type: 'text', param: 'search', sort: 'productTitle' },
-    ...logCostColumns('before', 'value_before', 'قبل', 'valueBefore'),
-    ...logCostColumns('after', 'value_after', 'بعد', 'valueAfter'),
+    logCostColumn('before', 'value_before', 'قبل', 'valueBefore'),
+    logCostColumn('after', 'value_after', 'بعد', 'valueAfter'),
     { key: 'updType', label: 'نوع التحديث', type: 'list', param: 'updTypes', items: [
       { value: 'up',   label: '⬆ زيادة التكلفة' },
       { value: 'down', label: '⬇ خفض التكلفة'  },
@@ -1005,12 +995,9 @@ async function loadLog() {
   logLoaded = true;
   logTable.reload({ firstPage: true });
   try {
-    const [emps, vals] = await Promise.all([apiGet('get_employees'), apiGet('get_log_values')]);
-    if (!emps.ok || !vals.ok) throw new Error(emps.error || vals.error || 'تعذّر تحميل قوائم الفلاتر');
+    const emps = await apiGet('get_employees');
+    if (!emps.ok) throw new Error(emps.error || 'تعذّر تحميل قوائم الفلاتر');
     logTable.setItems('employee', emps.employees.map(e => ({ value: e.username, label: e.display_name || e.username })));
-    for (const key of ['before', 'after']) {
-      logTable.setItems(key + 'List', (vals[key] || []).map(v => ({ value: String(v), label: String(v) })));
-    }
     logTable.banner('');
   } catch (err) {
     logTable.banner(`⚠️ ${esc(err.message)}`);
