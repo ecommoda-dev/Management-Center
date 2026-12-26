@@ -651,14 +651,15 @@ function fmtProfitCell(profit, oldProfit, isEdited) {
   if (!hasOld) return newHtml;
   return `${newHtml}<span class="pcc-val-old-strike">${fmtMoney(oldProfit)}</span>`;
 }
+const marginFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 function fmtMarginCell(margin, oldMargin, isEdited) {
   if (margin === null || margin === undefined) return '<span class="pcc-num">—</span>';
   const hasOld = isEdited && oldMargin !== null && oldMargin !== undefined && Math.round(oldMargin * 10) !== Math.round(margin * 10);
   const cls = hasOld ? (margin > oldMargin ? 'pcc-profit-pos' : 'pcc-profit-neg') : (margin >= 0 ? 'pcc-profit-pos' : 'pcc-profit-neg');
-  const marginStr = `${margin.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  const marginStr = `${marginFormat.format(margin)}%`;
   const newHtml = `<span class="pcc-num ${cls}${isEdited ? ' pcc-val-new' : ''}">${marginStr}</span>`;
   if (!hasOld) return newHtml;
-  const oldStr = `${oldMargin.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  const oldStr = `${marginFormat.format(oldMargin)}%`;
   return `${newHtml}<span class="pcc-val-old-strike">${oldStr}</span>`;
 }
 

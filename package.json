@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Management-Center — هب مركز الإدارة (واجهة + Worker دخول) — EcomModa",
+  "devDependencies": { "eslint": "^10.0.0" },
   "scripts": {
     "test": "node docs/worker-check.mjs && node docs/hub-check.mjs && node docs/treasury-check.mjs",
     "check:worker": "node docs/worker-check.mjs",

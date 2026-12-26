@@ -28,7 +28,7 @@
 .eco-ctl-btn:hover:not(:disabled){background:var(--accent-light)}
 .eco-ctl-btn:disabled{opacity:.4;cursor:default}
 .eco-ctl-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:128px;padding:3px 10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-2);font-family:var(--font-body);cursor:pointer}
-.eco-ctl-day span{font-family:var(--font-mono);direction:ltr;font-size:13px;font-weight:800;color:var(--text)}
+.eco-ctl-day span{font-family:var(--font-mono);direction:ltr;font-size:13px;font-weight:800;color:var(--text-primary)}
 .eco-ctl-day i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--text-secondary)}
 .eco-ctl-day:not(.is-today){border-color:var(--amber-border);background:var(--amber-light)}
 .eco-ctl-day:not(.is-today) i{color:var(--amber-dark)}

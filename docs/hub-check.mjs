@@ -240,7 +240,9 @@ try {
       await page.keyboard.press('Tab');
       await page.keyboard.press('Escape');
     }
+    const counted = page.waitForResponse(r => r.url().includes('get_logs_count') && r.url().includes('employees='));
     await page.evaluate(() => logTable.setFilter('employee', ['Ahmed_Ibraheem']));
+    await counted;
     await page.waitForFunction(() => logTable.total() === 1 && !logTable.root.classList.contains('et-loading'));
     // ExcelJS من CDN محجوب في الفحص، بنختبر الطلب والتحذير بملف وهمي
     await page.evaluate(async () => {
