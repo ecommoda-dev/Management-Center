@@ -390,7 +390,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <tr><th>action</th><th>الوصف</th></tr>
             <tr><td><code>get_variants</code></td><td>يجيب كل الـ variants (ستوك &gt; 0) في مصفوفة واحدة، كل صف عليه <code>costType</code></td></tr>
             <tr><td><code>bulk_update_cost</code></td><td>يحدّث تكلفة مجموعة variants على شوبيفاي (حد أقصى 100 في الطلب، والواجهة بتبعت ٢٠) — نتيجة لكل صف بنفس الترتيب: <code>status</code> = success / error / rejected / already، و<code>logged</code></td></tr>
-            <tr><td><code>get_logs / get_logs_count / get_logs_export</code></td><td>سجل عمليات تحديث التكلفة — فلترة وترتيب وصفحات server-side؛ التصدير سقفه 2000 ويرجّع <code>cap/total/truncated</code>؛ <code>get_log_values</code> قيم التكلفة المميّزة لقوائم الفلتر</td></tr>
+            <tr><td><code>get_logs / get_logs_count / get_logs_export</code></td><td>سجل عمليات تحديث التكلفة — فلترة وترتيب وصفحات server-side؛ التصدير سقفه 2000 ويرجّع <code>cap/total/truncated</code></td></tr>
             <tr><td><code>get_config / diag</code></td><td>نسخة الـ Worker (حارس النسخة) / فحص ذاتي بدون أي كتابة (ولا بيعرض أي سر)</td></tr>
           </table>
         </div>
