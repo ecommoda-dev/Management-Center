@@ -55,12 +55,12 @@ function mock(worker, action, method, body, url) {
       { variantId: '12', productId: '1', productTitle: 'قميص قطن', productStatus: 'ACTIVE', imageUrl: null, imageAlt: '', variantTitle: 'L', sku: 'SH-L', available: 2, price: 300, cost: 350, costType: 'below', inventoryItemId: 'gid://shopify/InventoryItem/12' },
       { variantId: '13', productId: '2', productTitle: 'بنطلون', productStatus: 'ACTIVE', imageUrl: null, imageAlt: '', variantTitle: '32', sku: 'PN-32', available: 9, price: 500, cost: 200, costType: 'above', inventoryItemId: 'gid://shopify/InventoryItem/13' },
     ] };
-    if (action === 'get_logs') return { ok: true, entries: [] };
-    if (action === 'get_logs_count') return { ok: true, count: 0, total: 0 };
-    if (action === 'get_log_values') return { ok: true, before: [], after: [], employees: [] };
+    if (action === 'get_logs' || action === 'get_logs_export') return { ok: true, truncated: action === 'get_logs_export', total: 2, entries: [{ timestamp: '2026-12-25T22:30:00Z', employee: 'Ahmed_Ibraheem', sku: 'SH-M', product_title: 'قميص', value_before: 100, value_after: 120, extra: { result: 'success' } }] };
+    if (action === 'get_logs_count') return { ok: true, count: 1, total: 1 };
+    if (action === 'get_log_values') return { ok: true, before: [100], after: [120], employees: [] };
     if (action === 'get_employees') return { ok: true, employees: EMPLOYEES };
     if (action === 'bulk_update_cost') return { ok: true, updatedCount: body.updates.length, failedCount: 0, alreadyCount: 0, loggedFailedCount: 0,
-      results: body.updates.map(u => ({ variantId: u.variantId, status: 'success', cost: u.cost })) };
+      results: body.updates.map(u => ({ variantId: u.variantId, status: 'success', cost: u.newCost })) };
     if (action === 'diag') return { ok: true, version: '2.6.0', apiVersion: '2026-10', checks: [{ ok: true, label: 'D1', detail: 'متصل' }] };
   }
   if (worker === 'treasury-ledger-worker') {
@@ -97,7 +97,7 @@ async function newPage({ session = true, secret = true } = {}) {
     const worker = u.hostname.split('.')[0];
     const action = u.searchParams.get('action') || '';
     let body = {}; try { body = JSON.parse(req.postData() || '{}'); } catch {}
-    calls.push({ worker, action, method: req.method(), body, auth: req.headers()['authorization'] });
+    calls.push({ worker, action, params: Object.fromEntries(u.searchParams), method: req.method(), body, auth: req.headers()['authorization'] });
     let r = mock(worker, action, req.method(), body, u);
     let status = 200; if (Array.isArray(r)) [r, status] = r;
     await route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(r) });
@@ -168,7 +168,7 @@ try {
     ok(await page.locator('#rowTreasury [data-ctl="next"]').isDisabled(), 'الرجوع لليوم: «التالي» اتعطّل تاني');
     await page.reload(); await page.waitForSelector('#cntTreasury');
     ok((await page.locator('#rowTreasury .eco-ctl-day i').innerText()) === 'اليوم', 'اليوم المختار مابيتحفظش — الفتح بيرجع على النهارده');
-    ok((await page.locator('#verBtn').innerText()).includes('v1.1.2'), 'زرار النسخة v1.1.2');
+    ok(await page.evaluate(() => document.getElementById('verBtn').innerText.includes(TOOL_VERSION)), 'زرار النسخة مطابق لإصدار الهب');
     await shot(page, '01-home');
     await page.click('#aboutBtn').catch(() => page.click('button:has-text("عن الأداة")'));
     await page.waitForFunction(() => document.querySelectorAll('#aboutWorkers table tr').length >= 4);
@@ -191,8 +191,8 @@ try {
     calls.length = 0;
     const { page, errors, ctx } = await newPage();
     await page.goto(`${BASE}/Products-Cost-Check.html`);
-    await page.waitForSelector('#pccBody tr .pcc-cost-input', { timeout: 8000 });
-    ok(await page.locator('#pccBody tr').count() === 3, 'الجدول فيه ٣ صفوف');
+    await page.waitForSelector('#pccMount tbody tr .pcc-cost-input', { timeout: 8000 });
+    ok(await page.locator('#pccMount tbody tr').count() === 3, 'الجدول فيه ٣ صفوف');
     ok(calls.some(c => c.worker === 'products-cost-check-worker' && c.action === 'get_variants' && c.auth === `Bearer ${SECRET}`), 'get_variants بسر الهب على Worker الأداة');
     ok((await page.locator('#statScanned').innerText()).trim() === '3', 'عدّاد الممسوح');
     ok((await page.locator('#statEmptyCost').innerText()).trim() === '1' && (await page.locator('#statPriceLtCost').innerText()).trim() === '1', 'عدّادات التصنيف');
@@ -200,20 +200,63 @@ try {
     ok(await page.locator('#refreshBtn').count() === 1 && await page.locator('#activeUserBtn').count() === 1, 'زرار التحديث وزرار الخروج');
     ok(await page.locator('#loginOverlay, #cfgSecret + #cfgSecret').count() === 0, 'مفيش شاشة دخول مكررة');
     // تعديل تكلفة وإرسال
-    await page.fill('#pccBody tr:first-child .pcc-cost-input', '120');
+    await page.fill('#pccMount tbody tr:first-child .pcc-cost-input', '120');
     ok(!(await page.locator('#pccBulkBtn').isDisabled()), 'زرار التحديث اتفتح بعد تعديل');
+    ok(await page.evaluate(() => {
+      pccTable.setFilter('costType', ['below']);
+      const hidden = !document.getElementById('cost-11') && pccTable.rows().length === 1;
+      pccTable.clear();
+      return hidden && document.getElementById('cost-11').value === '120';
+    }), 'التكلفة المكتوبة بتفضل بعد إخفاء الصف وإظهاره');
+    ok(await page.evaluate(() => diagRows([{}, { ok: false }, { ok: true }]).map((x, i) => x.includes(['ℹ️', '❌', '✅'][i])).every(Boolean)), 'فحص النظام بيفرق بين المعلومة والفشل والنجاح');
+    ok(await page.evaluate(() => {
+      setUpdateLock(true);
+      pccTable.setFilter('costType', ['below']);
+      pccTable.clear();
+      const locked = document.getElementById('cost-11').readOnly && document.getElementById('refreshBtn').disabled;
+      setUpdateLock(false);
+      return locked;
+    }), 'قفل الحقول حتى لو الصف اترسم من جديد');
     await shot(page, '02-products');
     await page.click('#pccBulkBtn');
     await page.waitForSelector('#bulkSummaryOverlay.open', { timeout: 8000 });
     const upd = calls.find(c => c.action === 'bulk_update_cost');
-    ok(!!upd && upd.body.employee === 'Ahmed_Ibraheem' && upd.body.updates.length === 1, 'bulk_update_cost اتبعت باسم الموظف', JSON.stringify(upd?.body));
+    ok(!!upd && upd.body.employee === 'Ahmed_Ibraheem' && upd.body.updates.length === 1 && upd.body.updates[0].newCost === 120, 'bulk_update_cost اتبعت باسم الموظف', JSON.stringify(upd?.body));
     await page.click('#bulkSummaryOverlay .modal-close-x');
+    await page.waitForFunction(() => !document.getElementById('refreshBtn').disabled);
+    ok(await page.evaluate(() => !editedCost.size && !document.getElementById('cost-11').value && document.getElementById('pccBulkBtn').disabled), 'الناجح مابيتبعتش تاني');
     // سجل العمليات
     await page.click('#mainTabLog');
     await page.waitForSelector('#logTabContent', { state: 'visible' });
-    await page.waitForFunction(() => document.getElementById('logBody'));
-    await page.waitForTimeout(400);
-    ok(calls.some(c => c.action === 'get_logs'), 'تاب السجل بينادي get_logs');
+    await page.waitForSelector('#logMount .log-sku-link');
+    ok(await page.locator('#logMount .res-success').count() === 1, 'نتيجة السجل من extra.result');
+    ok(calls.some(c => c.action === 'get_logs' && c.params.limit === '100' && c.params.offset === '0'), 'السجل بيطلب أول صفحة');
+    for (const [key, input, value] of [
+      ['before', 'data-r="from"', '90'], ['after', 'data-r="to"', '130'],
+      ['date', 'data-d="from"', '2026-12-26'], ['date', 'data-d="to"', '2026-12-26'],
+    ]) {
+      await page.click(`#logMount [data-flt="${key}"]`);
+      await page.fill(`.et-pop [${input}]`, value);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+    }
+    await page.evaluate(() => logTable.setFilter('employee', ['Ahmed_Ibraheem']));
+    await page.waitForFunction(() => logTable.total() === 1 && !logTable.root.classList.contains('et-loading'));
+    // ExcelJS من CDN محجوب في الفحص، بنختبر الطلب والتحذير بملف وهمي
+    await page.evaluate(async () => {
+      window.ExcelJS = { Workbook: class {
+        xlsx = { writeBuffer: async () => new ArrayBuffer(0) };
+        addWorksheet() { return { addRow() {}, eachRow() {} }; }
+      } };
+      await exportLogXLSX();
+    });
+    const expected = { beforeMin: '90', afterMax: '130', employees: 'Ahmed_Ibraheem',
+      tsFrom: '2026-12-25T22:00:00.000Z', tsTo: '2026-12-26T21:59:59.999Z' };
+    for (const action of ['get_logs', 'get_logs_count', 'get_logs_export']) {
+      const params = calls.findLast(c => c.action === action)?.params;
+      ok(Object.entries(expected).every(([k, v]) => params?.[k] === v), action + ' بنفس الفلاتر وحدود القاهرة', JSON.stringify(params));
+    }
+    ok(await page.isVisible('#logExportWarn'), 'تحذير ثابت للتصدير المقصوص');
     ok(errors.length === 0, 'صفر أخطاء كونسول', errors.join(' | '));
     await ctx.close();
   }
@@ -257,7 +300,7 @@ try {
     // دفعة شغّالة (isUpdating) توقف الخروج اليدوي
     const { page, ctx } = await newPage();
     await page.goto(`${BASE}/Products-Cost-Check.html`);
-    await page.waitForSelector('#pccBody tr .pcc-cost-input');
+    await page.waitForSelector('#pccMount tbody tr .pcc-cost-input');
     await page.evaluate(() => { isUpdating = true; });
     await page.click('#activeUserBtn');
     await page.waitForTimeout(300);

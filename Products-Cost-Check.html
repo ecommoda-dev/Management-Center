@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- skills: html-builder v9.1.1 · worker-builder v4.2.0 · constants v6.0.1 — 29-11-2026 -->
+<!-- skills: html-builder v10.6.0 · worker-builder v4.2.0 · constants v6.0.1 — 26-12-2026 -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>فحص تكلفة المنتجات — مركز الإدارة</title>
@@ -40,62 +40,6 @@
 .pcc-stat.price-lt-cost .val { color: var(--red); }
 .pcc-stat.price-gt-cost .val { color: var(--green); }
 
-/* ── Filter groups — عام لجدول الأداة وجدول السجل، جوّه .flt-body/.unified-section ── */
-.pcc-fg { display: flex; flex-direction: column; gap: 3px; }
-.pcc-flabel { font-size: 10px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
-.pcc-search-wrap { position: relative; }
-.pcc-search { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px 6px 32px;
-  font-family: inherit; font-size: 12px; outline: none; height: 32px; width: 240px; box-sizing: border-box;
-  transition: border-color .15s, background .15s; }
-.pcc-search:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.08); }
-.pcc-search.has-value { border-color: var(--accent); background: var(--accent-light); }
-/* الأيقونة ع الشمال (physical left) — كانت بتعمل overlap مع الكتابة وهي واقفة على اليمين */
-.pcc-search-icon { position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
-  font-size: 13px; color: var(--text-muted); pointer-events: none; }
-
-/* ── Multi-select filters (checkbox dropdown) — replaces old sort selects (v2.1.0) ─── */
-.ms-wrap { position: relative; }
-.ms-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  min-width: 168px; height: 32px; padding: 6px 10px;
-  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  background: var(--surface); font-family: inherit; font-size: 12px; font-weight: 600;
-  color: var(--text-primary); cursor: pointer; transition: all .15s; white-space: nowrap; }
-.ms-btn:hover { border-color: var(--accent); }
-.ms-btn.has-selection { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-light); }
-.ms-btn.open { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.08); }
-.ms-btn .ms-count { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--on-accent);
-  background: var(--accent); border-radius: 20px; padding: 1px 7px; min-width: 18px; text-align: center; }
-.ms-btn .ms-arrow { font-size: 9px; color: var(--text-muted); transition: transform .2s; flex-shrink: 0; }
-.ms-btn.open .ms-arrow { transform: rotate(180deg); }
-.ms-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 200;
-  width: 240px; max-width: 80vw;
-  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  box-shadow: 0 8px 28px rgba(0,0,0,.14); display: none; flex-direction: column; overflow: hidden; }
-.ms-menu.open { display: flex; }
-.ms-search-wrap { padding: 8px; border-bottom: 1px solid var(--border); }
-.ms-search { width: 100%; height: 32px; border: 1px solid var(--border-strong); border-radius: 6px;
-  padding: 0 10px; font-family: inherit; font-size: 12px; outline: none; background: var(--surface-2); }
-.ms-search:focus { border-color: var(--accent); background: var(--surface); }
-.ms-selectall-row { display: flex; align-items: center; gap: 8px; padding: 7px 12px;
-  border-bottom: 1px solid var(--border); background: var(--surface-2); font-size: 12px; font-weight: 700;
-  cursor: pointer; user-select: none; }
-.ms-selectall-row:hover { background: var(--surface-hover); }
-.ms-list { max-height: 220px; overflow-y: auto; padding: 4px; }
-.ms-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px;
-  font-size: 12.5px; cursor: pointer; user-select: none; transition: background .1s; }
-.ms-item:hover { background: var(--surface-2); }
-.ms-item.checked { background: var(--accent-light); }
-.ms-item input[type=checkbox], .ms-selectall-row input[type=checkbox] {
-  width: 15px; height: 15px; cursor: pointer; accent-color: var(--accent); flex-shrink: 0; }
-.ms-item .ms-item-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ms-item .ms-item-mono { font-family: var(--font-mono); direction: ltr; }
-.ms-empty { padding: 18px; text-align: center; font-size: 12px; color: var(--text-muted); }
-.ms-ftr { display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 7px 10px; border-top: 1px solid var(--border); background: var(--surface-2); }
-.ms-ftr-clear { font-size: 11.5px; font-weight: 700; color: var(--red); background: none; border: none;
-  cursor: pointer; padding: 4px 6px; border-radius: 5px; }
-.ms-ftr-clear:hover { background: var(--red-light); }
-.ms-ftr-count { font-size: 11px; color: var(--text-muted); }
 
 /* ── Product image column + Full-screen lightbox (v2.1.0) ─────────────── */
 .pcc-thumb-btn { display: block; width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border-strong);
@@ -120,16 +64,7 @@
 .pcc-bulk-btn:hover:not(:disabled) { background: var(--green); color: var(--on-accent); }
 .pcc-bulk-btn:disabled { opacity: .45; cursor: not-allowed; }
 
-/* ── Table — bounded height + sticky header ───────────────────────────── */
-.pcc-table-wrap { overflow-x: auto; overflow-y: auto; max-height: 65vh; }
-table.pcc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-table.pcc-table th { text-align: center; padding: 8px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border);
-  font-size: 11px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; position: sticky; top: 0; z-index: 2; }
-table.pcc-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: center; }
-table.pcc-table th, table.pcc-table td { border-inline-start: 1px solid var(--border); }
-table.pcc-table th:first-child, table.pcc-table td:first-child { border-inline-start: none; }
-table.pcc-table tr:hover td { background: var(--surface-2); }
-table.pcc-table tr.pcc-row-edited td { background: var(--accent-light); }
+#pccMount tr.pcc-row-edited td { background: var(--accent-light); }
 .pcc-sku-link { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); text-decoration: none;
   border-bottom: 1px dashed var(--accent); }
 .pcc-sku-link:hover { color: var(--accent-dark); border-color: var(--accent-dark); }
@@ -148,91 +83,9 @@ table.pcc-table tr.pcc-row-edited td { background: var(--accent-light); }
   font-family: var(--font-mono); font-size: 12px; direction: ltr; text-align: left; outline: none; margin: 0 auto; }
 .pcc-cost-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.08); }
 .pcc-cost-input.edited { border-color: var(--green); background: var(--green-light); }
-.pcc-empty { padding: 34px; text-align: center; color: var(--text-muted); font-size: 13px; }
-.loading-spinner { width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--accent);
-  border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── Log Tab — جدول حقيقي بدل flex-cards (مثل Order Status Updater) ──── */
-.log-date-wrap input[type=date] { width: 150px; height: 34px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  padding: 6px 10px; font-family: inherit; font-size: 12px; color: var(--text-primary); background: var(--surface); outline: none; box-sizing: border-box; cursor: pointer; }
-.log-date-wrap input[type=date]:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.08); }
-.log-stat-chip { font-size: 11px; font-weight: 600; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; }
-.log-stat-chip strong { color: var(--text-primary); }
-.log-table-wrap { overflow-x: auto; overflow-y: auto; max-height: 600px; }
-table.log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-table.log-table th { text-align: center; padding: 8px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border);
-  font-size: 11px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; position: sticky; top: 0; z-index: 2; }
-table.log-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: center; }
-table.log-table th, table.log-table td { border-inline-start: 1px solid var(--border); }
-table.log-table th:first-child, table.log-table td:first-child { border-inline-start: none; }
-table.log-table tr:hover td { background: var(--surface-2); }
 .log-emp-badge { font-size: 11px; font-weight: 600; color: var(--accent-dark); background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: 4px; padding: 1px 7px; }
-.log-empty { padding: 40px; text-align: center; color: var(--text-muted); font-size: 13px; }
-
-/* ══════════════════════════════════════════════════════════════
-   §STYLES — Unified Data-Table Standard (v2.1.2)
-   references/data-table-standard.md — قسم واحد (فلاتر + جدول)، فلاتر رقمية
-   بتبويب قائمة/نطاق، صف نتائج قابل للطي، وترتيب أعمدة 3 حالات.
-   مُطبّق على جدول الأداة الرئيسي + جدول سجل العمليات (بدل النموذج القديم).
-   ══════════════════════════════════════════════════════════════ */
-.unified-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); margin-bottom: 16px; }
-.section-divider { border-top: 1px solid var(--border); }
-
-.flt-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px;
-  background: var(--surface-2); cursor: pointer; user-select: none; transition: background .12s;
-  border-radius: var(--radius) var(--radius) 0 0; }
-.flt-header:hover { background: var(--surface-hover); }
-.flt-header-right { display: flex; align-items: center; gap: 10px; }
-.flt-icon { width: 34px; height: 22.5px; color: var(--text-muted); transition: color .2s; flex-shrink: 0; }
-.flt-icon.active { color: var(--accent); }
-.flt-toggle { font-size: 13px; color: var(--text-muted); transition: transform .25s; }
-.flt-toggle.open { transform: rotate(180deg); }
-.flt-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
-.flt-body.collapsed { display: none; }
-.flt-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
-
-.clear-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: var(--radius-sm);
-  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s;
-  white-space: nowrap; height: 34px; border: 1px solid var(--red-border); color: var(--red); background: var(--red-light); }
-.clear-btn:hover { background: var(--red); color: var(--on-accent); border-color: var(--red); }
-.clear-btn.inactive { border-color: var(--border); color: var(--text-muted); background: var(--surface-2); cursor: not-allowed; opacity: .6; }
-.clear-btn.inactive:hover { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
-
-/* ── فلاتر الأرقام — تبويب قائمة/نطاق (متبادلان) ── */
-.ms-ftr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 7px 10px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
-.ms-modes { display: flex; border-bottom: 1px solid var(--border); }
-.ms-mode-btn { flex: 1; padding: 7px 4px; font-family: inherit; font-size: 11px; font-weight: 700;
-  color: var(--text-secondary); background: var(--surface-2); border: none;
-  border-bottom: 2px solid transparent; cursor: pointer; transition: all .15s; }
-.ms-mode-btn.active { color: var(--accent-dark); background: var(--surface); border-bottom-color: var(--accent); }
-.ms-mode-panel { display: none; }
-.ms-mode-panel.active { display: block; }
-.ms-range-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.ms-range-row { display: flex; gap: 8px; align-items: center; }
-.ms-range-g { display: flex; flex-direction: column; gap: 3px; flex: 1; }
-.ms-range-lbl { font-size: 10px; font-weight: 600; color: var(--text-secondary); }
-.ms-range-input { width: 100%; height: 32px; border: 1px solid var(--border-strong); border-radius: 6px;
-  padding: 0 8px; font-family: var(--font-mono); direction: ltr; text-align: center; font-size: 12.5px; outline: none; }
-.ms-range-input:focus { border-color: var(--accent); }
-.ms-range-clear { align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--red);
-  background: none; border: none; cursor: pointer; padding: 2px 4px; }
-
-/* ── صف النتائج (قابل للطي) ── */
-.tbl-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px;
-  background: var(--surface-2); cursor: pointer; user-select: none; transition: background .12s; flex-wrap: wrap; }
-.tbl-bar:hover { background: var(--surface-hover); }
-.tbl-bar-right, .tbl-bar-left { display: flex; align-items: center; gap: 8px; }
-.tbl-toggle { font-size: 13px; color: var(--text-muted); transition: transform .25s; }
-.tbl-toggle.open { transform: rotate(180deg); }
-.tbl-body-wrap.collapsed { display: none; }
-.results-wrap { display: flex; align-items: center; gap: 8px; }
-.results-label { font-size: 14px; font-weight: 800; color: var(--text-primary); white-space: nowrap; }
-.results-count { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 34px;
-  padding: 0 10px; font-family: var(--font-mono); font-size: 17px; font-weight: 800;
-  color: var(--purple); background: var(--purple-light); border: 1.5px solid var(--purple-border); border-radius: var(--radius-sm); }
+/* §STYLES — أزرار EcoTable */
 .act-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: var(--radius-sm);
   font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; transition: all .15s; white-space: nowrap; height: 34px;
   border: 1px solid var(--green-border); color: var(--green); background: var(--green-light); }
@@ -240,12 +93,7 @@ table.log-table tr:hover td { background: var(--surface-2); }
 .act-btn.export { opacity: .5; pointer-events: none; }
 .act-btn.export.enabled { opacity: 1; pointer-events: all; }
 
-/* ── ترتيب رؤوس الأعمدة (3 حالات) ── */
-.sortable-th { cursor: pointer; user-select: none; transition: background .12s, color .12s; }
-.sortable-th:hover { background: var(--accent-light); color: var(--accent-dark); }
-.sortable-th.sorted { background: var(--accent-light); color: var(--accent-dark); }
-.sort-icon { display: inline-block; font-size: 10px; color: var(--accent); font-weight: 900; }
-.sort-icon.active { margin-inline-start: 4px; }
+
 
 /* ── التكلفة القديمة تحت مربع الإدخال — بلون أزرق واضح، رقم فقط ── */
 .pcc-old-cost { font-size: 13px; font-weight: 700; color: var(--accent-dark); margin-top: 3px;
@@ -256,16 +104,6 @@ table.log-table tr:hover td { background: var(--surface-2); }
 .pcc-val-old-strike { display: block; margin-top: 3px; font-size: 13px; font-weight: 800; color: var(--text-secondary);
   text-decoration: line-through; font-family: var(--font-mono); direction: ltr; }
 
-/* ── Chips الفلاتر المختارة — سطر منفصل لكل فلتر (references/multi-select-filter.md §4) ── */
-.chips-wrap { display: flex; flex-direction: column; gap: 6px; }
-.ms-chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.ms-chips-row:empty { display: none; }
-.chips-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
-.ms-chip { display: flex; align-items: center; gap: 5px; background: var(--accent-light); color: var(--accent-dark);
-  border: 1px solid var(--accent-border); border-radius: 20px; padding: 3px 6px 3px 10px; font-size: 11.5px; font-weight: 600; }
-.ms-chip button { border: none; background: rgba(37,99,235,.15); color: var(--accent-dark);
-  width: 16px; height: 16px; border-radius: 50%; font-size: 11px; cursor: pointer; line-height: 1; }
-.ms-chip button:hover { background: var(--accent); color: var(--on-accent); }
 
 /* ── عمود الصورة — تحميل عند الطلب (بند 5) ── */
 .pcc-thumb-placeholder { width: 40px; height: 40px; border-radius: 8px; border: 1.5px dashed var(--border-strong);
@@ -290,12 +128,7 @@ table.log-table tr:hover td { background: var(--surface-2); }
 /* ── تصدير مقصوص / صفحات السجل / نتيجة العملية ──────────────────── */
 .export-warn { margin: 0 0 12px; padding: 10px 14px; border-radius: 9px; background: var(--amber-light); border: 1px solid var(--amber);
   color: var(--amber-dark); font-size: 13px; font-weight: 600; line-height: 1.7; display: none; }
-.pagination-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-.page-info { font-size: 13px; color: var(--text-secondary); font-family: var(--font-mono); padding: 0 8px; }
-.page-btn { padding: 6px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 600;
-  cursor: pointer; font-family: var(--font-body); color: var(--text-primary); transition: background .15s, border-color .15s; }
-.page-btn:hover:not(:disabled) { background: var(--accent-light); border-color: var(--accent-border); color: var(--accent); }
-.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+
 .res-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; border: 1px solid transparent; }
 .res-success { background: var(--green-light); color: var(--green-dark); border-color: var(--green-border); }
 .res-warning { background: var(--amber-light); color: var(--amber-dark); border-color: var(--amber-border); }
@@ -309,6 +142,8 @@ table.log-table tr:hover td { background: var(--surface-2); }
 .bulk-progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
 body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
 </style>
+  <link rel="stylesheet" href="shared/table.css?v=1.0.0">
+  <script src="shared/table.js?v=1.0.0"></script>
 </head>
 <body>
 
@@ -338,250 +173,8 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
   </div>
 
   <!-- §TOOL::section — جدول واحد لكل المنتجات (معيار references/data-table-standard.md كامل) -->
-  <div class="unified-section">
-
-    <div class="flt-header" onclick="toggleToolFilters()">
-      <div class="flt-header-right">
-        <span class="flt-toggle open" id="toolFltToggleIcon">▲</span>
-        <svg class="flt-icon" id="toolFltIcon" viewBox="0 0 36 24" fill="none"
-             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="2 3 13 3 8.3 10.2 8.3 19 6.7 19 6.7 10.2 2 3"></polygon>
-          <line x1="18" y1="5"  x2="33" y2="5"></line>
-          <line x1="18" y1="11" x2="29" y2="11"></line>
-          <line x1="18" y1="17" x2="25" y2="17"></line>
-        </svg>
-      </div>
-      <button class="clear-btn inactive" id="toolClearBtn"
-        onclick="event.stopPropagation(); clearPccFilters();">✕ مسح كل الفلاتر</button>
-    </div>
-
-    <div class="flt-body" id="toolFltBody">
-      <div class="flt-row">
-        <div class="pcc-fg">
-          <span class="pcc-flabel">نوع التكلفة</span>
-          <div class="ms-wrap" id="msWrap-costType">
-            <button class="ms-btn" id="msBtn-costType" onclick="msToggle('costType')">
-              <span id="msBtnLabel-costType">كل المنتجات</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-costType">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('costType')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-costType"></span></div>
-              <div class="ms-selectall-row" onclick="msToggleSelectAll('costType')">
-                <input type="checkbox" id="msSelectAll-costType" onclick="event.stopPropagation()" onchange="msToggleSelectAll('costType', this.checked)">
-                <span id="msSelectAllLabel-costType">تحديد الكل</span>
-              </div>
-              <div class="ms-list" id="msList-costType"></div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">الحالة</span>
-          <div class="ms-wrap" id="msWrap-status">
-            <button class="ms-btn" id="msBtn-status" onclick="msToggle('status')">
-              <span id="msBtnLabel-status">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-status">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('status')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-status"></span></div>
-              <div class="ms-selectall-row" onclick="msToggleSelectAll('status')">
-                <input type="checkbox" id="msSelectAll-status" onclick="event.stopPropagation()" onchange="msToggleSelectAll('status', this.checked)">
-                <span id="msSelectAllLabel-status">تحديد الكل</span>
-              </div>
-              <div class="ms-list" id="msList-status"></div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">الكمية المتاحة</span>
-          <div class="ms-wrap" id="msWrap-qty">
-            <button class="ms-btn" id="msBtn-qty" onclick="msToggle('qty')">
-              <span id="msBtnLabel-qty">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-qty">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('qty')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-qty"></span></div>
-              <div class="ms-modes">
-                <button class="ms-mode-btn active" id="msModeBtn-qty-list"  onclick="msSwitchMode('qty','list')">☰ قائمة قيم</button>
-                <button class="ms-mode-btn"        id="msModeBtn-qty-range" onclick="msSwitchMode('qty','range')">↔ نطاق من-إلى</button>
-              </div>
-              <div class="ms-mode-panel active" id="msPanel-qty-list">
-                <div class="ms-search-wrap"><input type="text" class="ms-search" id="msSearch-qty" oninput="msFilterList('qty', this.value)"></div>
-                <div class="ms-selectall-row" onclick="msToggleSelectAll('qty')">
-                  <input type="checkbox" id="msSelectAll-qty" onclick="event.stopPropagation()" onchange="msToggleSelectAll('qty', this.checked)">
-                  <span id="msSelectAllLabel-qty">تحديد الكل</span>
-                </div>
-                <div class="ms-list" id="msList-qty"></div>
-              </div>
-              <div class="ms-mode-panel" id="msPanel-qty-range">
-                <div class="ms-range-body">
-                  <div class="ms-range-row">
-                    <div class="ms-range-g"><span class="ms-range-lbl">من</span><input type="number" class="ms-range-input" id="msRangeFrom-qty" oninput="msRangeInput('qty')"></div>
-                    <div class="ms-range-g"><span class="ms-range-lbl">إلى</span><input type="number" class="ms-range-input" id="msRangeTo-qty" oninput="msRangeInput('qty')"></div>
-                  </div>
-                  <button class="ms-range-clear" onclick="msRangeClear('qty')">مسح النطاق</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">السعر</span>
-          <div class="ms-wrap" id="msWrap-price">
-            <button class="ms-btn" id="msBtn-price" onclick="msToggle('price')">
-              <span id="msBtnLabel-price">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-price">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('price')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-price"></span></div>
-              <div class="ms-modes">
-                <button class="ms-mode-btn active" id="msModeBtn-price-list"  onclick="msSwitchMode('price','list')">☰ قائمة قيم</button>
-                <button class="ms-mode-btn"        id="msModeBtn-price-range" onclick="msSwitchMode('price','range')">↔ نطاق من-إلى</button>
-              </div>
-              <div class="ms-mode-panel active" id="msPanel-price-list">
-                <div class="ms-search-wrap"><input type="text" class="ms-search" id="msSearch-price" oninput="msFilterList('price', this.value)"></div>
-                <div class="ms-selectall-row" onclick="msToggleSelectAll('price')">
-                  <input type="checkbox" id="msSelectAll-price" onclick="event.stopPropagation()" onchange="msToggleSelectAll('price', this.checked)">
-                  <span id="msSelectAllLabel-price">تحديد الكل</span>
-                </div>
-                <div class="ms-list" id="msList-price"></div>
-              </div>
-              <div class="ms-mode-panel" id="msPanel-price-range">
-                <div class="ms-range-body">
-                  <div class="ms-range-row">
-                    <div class="ms-range-g"><span class="ms-range-lbl">من</span><input type="number" class="ms-range-input" id="msRangeFrom-price" oninput="msRangeInput('price')"></div>
-                    <div class="ms-range-g"><span class="ms-range-lbl">إلى</span><input type="number" class="ms-range-input" id="msRangeTo-price" oninput="msRangeInput('price')"></div>
-                  </div>
-                  <button class="ms-range-clear" onclick="msRangeClear('price')">مسح النطاق</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">Profit</span>
-          <div class="ms-wrap" id="msWrap-profit">
-            <button class="ms-btn" id="msBtn-profit" onclick="msToggle('profit')">
-              <span id="msBtnLabel-profit">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-profit">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('profit')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-profit"></span></div>
-              <div class="ms-modes">
-                <button class="ms-mode-btn active" id="msModeBtn-profit-list"  onclick="msSwitchMode('profit','list')">☰ قائمة قيم</button>
-                <button class="ms-mode-btn"        id="msModeBtn-profit-range" onclick="msSwitchMode('profit','range')">↔ نطاق من-إلى</button>
-              </div>
-              <div class="ms-mode-panel active" id="msPanel-profit-list">
-                <div class="ms-search-wrap"><input type="text" class="ms-search" id="msSearch-profit" oninput="msFilterList('profit', this.value)"></div>
-                <div class="ms-selectall-row" onclick="msToggleSelectAll('profit')">
-                  <input type="checkbox" id="msSelectAll-profit" onclick="event.stopPropagation()" onchange="msToggleSelectAll('profit', this.checked)">
-                  <span id="msSelectAllLabel-profit">تحديد الكل</span>
-                </div>
-                <div class="ms-list" id="msList-profit"></div>
-              </div>
-              <div class="ms-mode-panel" id="msPanel-profit-range">
-                <div class="ms-range-body">
-                  <div class="ms-range-row">
-                    <div class="ms-range-g"><span class="ms-range-lbl">من</span><input type="number" class="ms-range-input" id="msRangeFrom-profit" oninput="msRangeInput('profit')"></div>
-                    <div class="ms-range-g"><span class="ms-range-lbl">إلى</span><input type="number" class="ms-range-input" id="msRangeTo-profit" oninput="msRangeInput('profit')"></div>
-                  </div>
-                  <button class="ms-range-clear" onclick="msRangeClear('profit')">مسح النطاق</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">Margin</span>
-          <div class="ms-wrap" id="msWrap-margin">
-            <button class="ms-btn" id="msBtn-margin" onclick="msToggle('margin')">
-              <span id="msBtnLabel-margin">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-margin">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('margin')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-margin"></span></div>
-              <div class="ms-modes">
-                <button class="ms-mode-btn active" id="msModeBtn-margin-list"  onclick="msSwitchMode('margin','list')">☰ قائمة قيم</button>
-                <button class="ms-mode-btn"        id="msModeBtn-margin-range" onclick="msSwitchMode('margin','range')">↔ نطاق من-إلى</button>
-              </div>
-              <div class="ms-mode-panel active" id="msPanel-margin-list">
-                <div class="ms-search-wrap"><input type="text" class="ms-search" id="msSearch-margin" oninput="msFilterList('margin', this.value)"></div>
-                <div class="ms-selectall-row" onclick="msToggleSelectAll('margin')">
-                  <input type="checkbox" id="msSelectAll-margin" onclick="event.stopPropagation()" onchange="msToggleSelectAll('margin', this.checked)">
-                  <span id="msSelectAllLabel-margin">تحديد الكل</span>
-                </div>
-                <div class="ms-list" id="msList-margin"></div>
-              </div>
-              <div class="ms-mode-panel" id="msPanel-margin-range">
-                <div class="ms-range-body">
-                  <div class="ms-range-row">
-                    <div class="ms-range-g"><span class="ms-range-lbl">من</span><input type="number" class="ms-range-input" id="msRangeFrom-margin" oninput="msRangeInput('margin')"></div>
-                    <div class="ms-range-g"><span class="ms-range-lbl">إلى</span><input type="number" class="ms-range-input" id="msRangeTo-margin" oninput="msRangeInput('margin')"></div>
-                  </div>
-                  <button class="ms-range-clear" onclick="msRangeClear('margin')">مسح النطاق</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flt-row">
-        <div class="pcc-fg" style="flex:1; min-width:220px;">
-          <span class="pcc-flabel">بحث</span>
-          <div class="pcc-search-wrap">
-            <input type="text" class="pcc-search" id="pccSearch" oninput="onPccSearchInput(this)" />
-            <span class="pcc-search-icon">🔍</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="chips-wrap">
-        <div class="ms-chips-row" id="chipsRow-costType"></div>
-        <div class="ms-chips-row" id="chipsRow-status"></div>
-        <div class="ms-chips-row" id="chipsRow-qty"></div>
-        <div class="ms-chips-row" id="chipsRow-price"></div>
-        <div class="ms-chips-row" id="chipsRow-profit"></div>
-        <div class="ms-chips-row" id="chipsRow-margin"></div>
-      </div>
-    </div>
-
-    <div class="section-divider"></div>
-
-    <div class="tbl-bar" onclick="toggleToolTable()">
-      <div class="tbl-bar-right">
-        <span class="tbl-toggle open" id="toolTblToggleIcon">▲</span>
-        <div class="results-wrap">
-          <span class="results-label">النتائج:</span>
-          <span class="results-count" id="pccFilteredCount">—</span>
-        </div>
-      </div>
-      <div class="tbl-bar-left">
-        <button class="thumbs-toggle-btn" id="pccThumbsToggleBtn" onclick="event.stopPropagation(); toggleAllThumbs();">🖼️ تحميل كل الصور</button>
-        <button class="pcc-bulk-btn" id="pccBulkBtn" onclick="event.stopPropagation(); bulkUpdate();" disabled>⬆ تحديث Bulk (0)</button>
-      </div>
-    </div>
-
-    <div class="bulk-progress" id="bulkProgress"><div></div></div>
-    <div class="tbl-body-wrap" id="toolTblBodyWrap">
-      <div class="pcc-table-wrap">
-        <table class="pcc-table">
-          <thead><tr>
-            <th>صورة</th>
-            <th class="sortable-th" data-sort-key="title" onclick="toggleSort('pcc','title')">Product Name<span class="sort-icon" data-sort-key="title"></span></th>
-            <th class="sortable-th" data-sort-key="sku" onclick="toggleSort('pcc','sku')">SKU<span class="sort-icon" data-sort-key="sku"></span></th>
-            <th>Status</th>
-            <th class="sortable-th" data-sort-key="available" onclick="toggleSort('pcc','available')">Available stock qty<span class="sort-icon" data-sort-key="available"></span></th>
-            <th class="sortable-th" data-sort-key="price" onclick="toggleSort('pcc','price')">Price<span class="sort-icon" data-sort-key="price"></span></th>
-            <th class="sortable-th" data-sort-key="cost" onclick="toggleSort('pcc','cost')">Cost<span class="sort-icon" data-sort-key="cost"></span></th>
-            <th class="sortable-th" data-sort-key="profit" onclick="toggleSort('pcc','profit')">Profit<span class="sort-icon" data-sort-key="profit"></span></th>
-            <th class="sortable-th" data-sort-key="margin" onclick="toggleSort('pcc','margin')">Margin %<span class="sort-icon" data-sort-key="margin"></span></th>
-          </tr></thead>
-          <tbody id="pccBody"><tr><td colspan="9"><div class="pcc-empty">اضغط تحديث لتحميل البيانات</div></td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
+  <div class="bulk-progress" id="bulkProgress"><div></div></div>
+  <div id="pccMount"></div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════════
@@ -598,194 +191,8 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
      §LOG — Log Tab
      ══════════════════════════════════════════════════════════════ -->
 <div id="logTabContent" style="display:none;">
-  <div class="unified-section">
-
-    <div class="flt-header" onclick="toggleLogFilters()">
-      <div class="flt-header-right">
-        <span class="flt-toggle open" id="logFltToggleIcon">▲</span>
-        <svg class="flt-icon" id="logFltIcon" viewBox="0 0 36 24" fill="none"
-             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="2 3 13 3 8.3 10.2 8.3 19 6.7 19 6.7 10.2 2 3"></polygon>
-          <line x1="18" y1="5"  x2="33" y2="5"></line>
-          <line x1="18" y1="11" x2="29" y2="11"></line>
-          <line x1="18" y1="17" x2="25" y2="17"></line>
-        </svg>
-      </div>
-      <button class="clear-btn inactive" id="logClearBtn"
-        onclick="event.stopPropagation(); clearLogFilters();">✕ مسح كل الفلاتر</button>
-    </div>
-
-    <div class="flt-body" id="logFltBody">
-      <div class="flt-row">
-        <div class="pcc-fg" style="flex:1; min-width:220px;">
-          <span class="pcc-flabel">بحث بالـ SKU أو اسم المنتج</span>
-          <div class="pcc-search-wrap">
-            <input type="text" class="pcc-search" id="logSearch" oninput="onLogSearchInput()" />
-            <span class="pcc-search-icon">🔍</span>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">الموظف</span>
-          <div class="ms-wrap" id="msWrap-logEmp">
-            <button class="ms-btn" id="msBtn-logEmp" onclick="msToggle('logEmp')">
-              <span id="msBtnLabel-logEmp">كل الموظفين</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-logEmp">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('logEmp')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-logEmp"></span></div>
-              <div class="ms-selectall-row" onclick="msToggleSelectAll('logEmp')">
-                <input type="checkbox" id="msSelectAll-logEmp" onclick="event.stopPropagation()" onchange="msToggleSelectAll('logEmp', this.checked)">
-                <span id="msSelectAllLabel-logEmp">تحديد الكل</span>
-              </div>
-              <div class="ms-list" id="msList-logEmp"></div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">نوع التحديث</span>
-          <div class="ms-wrap" id="msWrap-logUpdType">
-            <button class="ms-btn" id="msBtn-logUpdType" onclick="msToggle('logUpdType')">
-              <span id="msBtnLabel-logUpdType">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-logUpdType">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('logUpdType')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-logUpdType"></span></div>
-              <div class="ms-selectall-row" onclick="msToggleSelectAll('logUpdType')">
-                <input type="checkbox" id="msSelectAll-logUpdType" onclick="event.stopPropagation()" onchange="msToggleSelectAll('logUpdType', this.checked)">
-                <span id="msSelectAllLabel-logUpdType">تحديد الكل</span>
-              </div>
-              <div class="ms-list" id="msList-logUpdType"></div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">من تاريخ</span>
-          <div class="log-date-wrap"><input type="date" id="logDateFrom" oninput="onLogDateChange()"></div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">إلى تاريخ</span>
-          <div class="log-date-wrap"><input type="date" id="logDateTo" oninput="onLogDateChange()"></div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">التكلفة قبل</span>
-          <div class="ms-wrap" id="msWrap-logCostBefore">
-            <button class="ms-btn" id="msBtn-logCostBefore" onclick="msToggle('logCostBefore')">
-              <span id="msBtnLabel-logCostBefore">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-logCostBefore">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('logCostBefore')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-logCostBefore"></span></div>
-              <div class="ms-modes">
-                <button class="ms-mode-btn active" id="msModeBtn-logCostBefore-list"  onclick="msSwitchMode('logCostBefore','list')">☰ قائمة قيم</button>
-                <button class="ms-mode-btn"        id="msModeBtn-logCostBefore-range" onclick="msSwitchMode('logCostBefore','range')">↔ نطاق من-إلى</button>
-              </div>
-              <div class="ms-mode-panel active" id="msPanel-logCostBefore-list">
-                <div class="ms-search-wrap"><input type="text" class="ms-search" id="msSearch-logCostBefore" oninput="msFilterList('logCostBefore', this.value)"></div>
-                <div class="ms-selectall-row" onclick="msToggleSelectAll('logCostBefore')">
-                  <input type="checkbox" id="msSelectAll-logCostBefore" onclick="event.stopPropagation()" onchange="msToggleSelectAll('logCostBefore', this.checked)">
-                  <span id="msSelectAllLabel-logCostBefore">تحديد الكل</span>
-                </div>
-                <div class="ms-list" id="msList-logCostBefore"></div>
-              </div>
-              <div class="ms-mode-panel" id="msPanel-logCostBefore-range">
-                <div class="ms-range-body">
-                  <div class="ms-range-row">
-                    <div class="ms-range-g"><span class="ms-range-lbl">من</span><input type="number" class="ms-range-input" id="msRangeFrom-logCostBefore" oninput="msRangeInput('logCostBefore')"></div>
-                    <div class="ms-range-g"><span class="ms-range-lbl">إلى</span><input type="number" class="ms-range-input" id="msRangeTo-logCostBefore" oninput="msRangeInput('logCostBefore')"></div>
-                  </div>
-                  <button class="ms-range-clear" onclick="msRangeClear('logCostBefore')">مسح النطاق</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pcc-fg">
-          <span class="pcc-flabel">التكلفة بعد</span>
-          <div class="ms-wrap" id="msWrap-logCostAfter">
-            <button class="ms-btn" id="msBtn-logCostAfter" onclick="msToggle('logCostAfter')">
-              <span id="msBtnLabel-logCostAfter">الكل</span>
-              <span class="ms-arrow">▾</span>
-            </button>
-            <div class="ms-menu" id="msMenu-logCostAfter">
-              <div class="ms-ftr-top"><button class="ms-ftr-clear" onclick="msClear('logCostAfter')">مسح الاختيار</button><span class="ms-ftr-count" id="msFtrCount-logCostAfter"></span></div>
-              <div class="ms-modes">
-                <button class="ms-mode-btn active" id="msModeBtn-logCostAfter-list"  onclick="msSwitchMode('logCostAfter','list')">☰ قائمة قيم</button>
-                <button class="ms-mode-btn"        id="msModeBtn-logCostAfter-range" onclick="msSwitchMode('logCostAfter','range')">↔ نطاق من-إلى</button>
-              </div>
-              <div class="ms-mode-panel active" id="msPanel-logCostAfter-list">
-                <div class="ms-search-wrap"><input type="text" class="ms-search" id="msSearch-logCostAfter" oninput="msFilterList('logCostAfter', this.value)"></div>
-                <div class="ms-selectall-row" onclick="msToggleSelectAll('logCostAfter')">
-                  <input type="checkbox" id="msSelectAll-logCostAfter" onclick="event.stopPropagation()" onchange="msToggleSelectAll('logCostAfter', this.checked)">
-                  <span id="msSelectAllLabel-logCostAfter">تحديد الكل</span>
-                </div>
-                <div class="ms-list" id="msList-logCostAfter"></div>
-              </div>
-              <div class="ms-mode-panel" id="msPanel-logCostAfter-range">
-                <div class="ms-range-body">
-                  <div class="ms-range-row">
-                    <div class="ms-range-g"><span class="ms-range-lbl">من</span><input type="number" class="ms-range-input" id="msRangeFrom-logCostAfter" oninput="msRangeInput('logCostAfter')"></div>
-                    <div class="ms-range-g"><span class="ms-range-lbl">إلى</span><input type="number" class="ms-range-input" id="msRangeTo-logCostAfter" oninput="msRangeInput('logCostAfter')"></div>
-                  </div>
-                  <button class="ms-range-clear" onclick="msRangeClear('logCostAfter')">مسح النطاق</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="chips-wrap">
-        <div class="ms-chips-row" id="chipsRow-logEmp"></div>
-        <div class="ms-chips-row" id="chipsRow-logUpdType"></div>
-        <div class="ms-chips-row" id="chipsRow-logCostBefore"></div>
-        <div class="ms-chips-row" id="chipsRow-logCostAfter"></div>
-      </div>
-    </div>
-
-    <div class="section-divider"></div>
-
-    <div class="tbl-bar" onclick="toggleLogTable()">
-      <div class="tbl-bar-right">
-        <span class="tbl-toggle open" id="logTblToggleIcon">▲</span>
-        <div class="results-wrap">
-          <span class="results-label">النتائج:</span>
-          <span class="results-count" id="logFilteredCount">—</span>
-        </div>
-        <div class="log-stat-chip">إجمالي السجل: <strong id="logTotalCount">—</strong></div>
-      </div>
-      <div class="tbl-bar-left">
-        <button class="act-btn" onclick="event.stopPropagation(); loadLog();">↺ تحديث</button>
-        <button class="act-btn export" id="logExportBtn" onclick="event.stopPropagation(); exportLogXLSX();">⬇ تصدير .xlsx</button>
-      </div>
-    </div>
-
-    <div class="tbl-body-wrap" id="logTblBodyWrap">
-      <!-- بانر تصدير مقصوص — ثابت، مش توست (Standards #30) -->
-      <div class="export-warn" id="logExportWarn"></div>
-      <div class="log-table-wrap">
-        <!-- الترتيب server-side — مفاتيح data-sort-key = مفاتيح PCC_LOG_SORT في الـ Worker حرفيًا -->
-        <table class="log-table">
-          <thead><tr>
-            <th class="sortable-th" data-sort-key="date" onclick="toggleSort('log','date')">التاريخ<span class="sort-icon" data-sort-key="date"></span></th>
-            <th class="sortable-th" data-sort-key="time" onclick="toggleSort('log','time')">الوقت<span class="sort-icon" data-sort-key="time"></span></th>
-            <th class="sortable-th" data-sort-key="employee" onclick="toggleSort('log','employee')">الموظف<span class="sort-icon" data-sort-key="employee"></span></th>
-            <th class="sortable-th" data-sort-key="sku" onclick="toggleSort('log','sku')">SKU<span class="sort-icon" data-sort-key="sku"></span></th>
-            <th class="sortable-th" data-sort-key="productTitle" onclick="toggleSort('log','productTitle')">المنتج<span class="sort-icon" data-sort-key="productTitle"></span></th>
-            <th class="sortable-th" data-sort-key="valueBefore" onclick="toggleSort('log','valueBefore')">التكلفة قبل<span class="sort-icon" data-sort-key="valueBefore"></span></th>
-            <th class="sortable-th" data-sort-key="valueAfter" onclick="toggleSort('log','valueAfter')">التكلفة بعد<span class="sort-icon" data-sort-key="valueAfter"></span></th>
-            <th>نوع التحديث</th>
-            <th class="sortable-th" data-sort-key="result" onclick="toggleSort('log','result')">النتيجة<span class="sort-icon" data-sort-key="result"></span></th>
-          </tr></thead>
-          <tbody id="logBody"><tr><td colspan="9"><div class="log-empty">اضغط تحديث لتحميل السجل</div></td></tr></tbody>
-        </table>
-      </div>
-      <div class="pagination-row" id="paginationRow" style="display:none;">
-        <button class="page-btn" id="btnPrevPage" onclick="goPage(-1)">→ السابق</button>
-        <span class="page-info" id="pageInfo"></span>
-        <button class="page-btn" id="btnNextPage" onclick="goPage(1)">التالي ←</button>
-      </div>
-    </div>
-  </div>
+  <div class="export-warn" id="logExportWarn"></div>
+  <div id="logMount"></div>
 </div>
 
 </div><!-- /.container -->
@@ -809,6 +216,17 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
       <div class="cl-version-block">
         <div class="cl-version-row">
           <span class="cl-ver-badge" id="clLatestVerBadge"></span>
+          <span class="cl-ver-date">26-12-2026</span>
+        </div>
+        <ul class="cl-items">
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span>فلتر ورتّب من رأس العمود واسحب لتغيير عرضه في المنتجات والسجل. التكاليف المكتوبة بتفضل محفوظة أثناء الفلترة والتحديث.</span></li>
+          <li class="cl-item"><span class="cl-tag fix">إصلاح</span><span>ملخّص الدفعة بيعدّ التحديث الجزئي لوحده وبيمنع إعادة إرساله.</span></li>
+          <li class="cl-item"><span class="cl-tag fix">إصلاح</span><span>فحص النظام بيعرض السطر اللي من غير نتيجة كمعلومة ℹ️.</span></li>
+        </ul>
+      </div>
+      <div class="cl-version-block old">
+        <div class="cl-version-row">
+          <span class="cl-ver-badge old">هب v1.0.0</span>
           <span class="cl-ver-date">29-11-2026</span>
         </div>
         <ul class="cl-items">
@@ -956,15 +374,14 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li>الأداة تجيب كل الـ variants اللي عندها ستوك متاح &gt; 0 (فلتر <code>inventory_quantity:&gt;0</code> على مستوى شوبيفاي — مش full scan) — لايف من شوبيفاي في كل مرة، من غير أي كاش.</li>
             <li>كل صف بيتصنّف تلقائياً حسب التكلفة: 🟡 تكلفة فاضية / 🔴 السعر أقل من التكلفة / 🟢 السعر أكبر من التكلفة — والجدول بيعرض كل الصفوف مع بعض بشكل افتراضي.</li>
             <li>عمود الصورة أول عمود — "تحميل عند الطلب": أيقونة فاضية افتراضيًا (تكلفة شبكة = صفر)، وتحميل الصورة الفعلية بيحصل بس لما تدوس عليها (بتفتح Full screen كمان). زرار "🖼️ تحميل كل الصور" في صف النتائج بيدّي خيار يدوي لتحميل كل الصور المعروضة حالياً مرة واحدة.</li>
-            <li>قسم الفلاتر والجدول بقى كارت واحد قابل للطي (معيار <code>data-table-standard.md</code>): أيقونة فلتر تتلوّن وزرار "مسح كل الفلاتر" يتفعّل بس لما يبقى فيه فلتر شغّال. صف الفلاتر الأساسي: نوع التكلفة → الحالة (Status) → الكمية المتاحة → السعر → Profit → Margin، وتحته في صف منفصل مربع البحث بالاسم/SKU. كل فلتر رقمي (الكمية/السعر/Profit/Margin) بيتبويب "☰ قائمة قيم" أو "↔ نطاق من-إلى" (الاتنين متبادلين، مش شغالين مع بعض).</li>
-            <li>تحت صفوف الفلاتر: Chips — كل فلتر مختار بيظهر بسطر منفصل (اسم الفلتر + قيمه/نطاقه كـ chip قابل للحذف بضغطة ✕) عشان يبان بصريًا إيه اللي شغّال دلوقتي من غير ما تفتح كل قائمة لوحدها.</li>
+            <li>الفلاتر في رأس كل عمود، والبحث بالاسم أو SKU من عمود المنتج. اسحب طرف العمود لتغيير عرضه. الفلاتر بتستخدم التكلفة المسجّلة لحد ما تبعت التعديلات.</li>
             <li>رؤوس الأعمدة (Product Name / SKU / الكمية / Price / Cost / Profit / Margin %) قابلة للترتيب — دوسة أولى تصاعدي، تانية تنازلي، تالتة يرجع لترتيب شوبيفاي الأصلي. الترتيب مستقل تمامًا عن الفلاتر.</li>
             <li>عمود Status بعد SKU بيوضّح حالة المنتج بنفس الاسم الإنجليزي المستخدم على شوبيفاي (Active/Draft/Archived) — وبقى كمان فلتر قابل للاختيار المتعدد.</li>
             <li>عمود Cost بيعرض التكلفة المسجّلة حالياً على شوبيفاي تحت مربع الإدخال (رقم أزرق واضح بخط بولد، بدون كلمة "Cost:"). اكتب التكلفة الجديدة في المربع نفسه (رقم صحيح بدون كسور) — عمودَي Profit وMargin % بيتحدّثوا لحظياً في نفس الصف: القيمة الجديدة في بادج بحدود زرقاء، ولونها بيتحدد حسب <strong>اتجاه التغيير</strong> (تكلفة أعلى من الحالية = أحمر، تكلفة أقل = أخضر) — والقيمة القديمة تحتها بخط أكبر وBold ومشطوب، لحد ما تعمل "تحديث Bulk".</li>
-            <li>صف "النتائج" (قابل للطي بردو) تحت الفلاتر — عدد النتائج في chip كبير + زرار "🖼️ تحميل كل الصور" + زرار "⬆ تحديث Bulk" — بيبعت كل الصفوف المعدَّلة حالياً (بغض النظر عن أي فلتر شغّال) لشوبيفاي دفعة واحدة.</li>
+            <li>صف "النتائج" — عدد النتائج في chip كبير + زرار "🖼️ تحميل كل الصور" + زرار "⬆ تحديث Bulk" — بيبعت كل الصفوف المعدَّلة حالياً (بغض النظر عن أي فلتر شغّال) لشوبيفاي على دفعات.</li>
             <li>بعد التحديث، الجدول بيتحدث تلقائياً (فحص لايف جديد) — أي صف اتصلحت تكلفته بيتغير تصنيفه فوراً، وقوائم الفلاتر بتتبني من جديد من البيانات الطازة.</li>
-            <li>تاب "سجل العمليات": فلاتر (الموظف، نوع التحديث، من/إلى تاريخ، التكلفة قبل، التكلفة بعد، بحث SKU/اسم) + Chips + ترتيب على كل عمود + صفحات (١٠٠ صف) — <strong>كله server-side</strong> على الـ Worker، فـ"النتائج" بتعدّ المطابق للفلاتر كله مش الصفحة الحالية. عمود "النتيجة" (تم / فشل / مرفوض / خلاص متعمل / «—» لصف قديم) وعمود "نوع التحديث" (⬆ ⬇ بدون تغيير — للصفوف اللي اتنفّذت فعلاً بس). التصدير XLSX من <code>get_logs_export</code> وبيحذّر بانر ثابت لو الملف اتقص عند السقف.</li>
-            <li>بعد "⬆ تحديث Bulk": الدفعات (٢٠ صف) بتتبعت بالتتابع مع شريط تقدّم، والتعديل مقفول أثناءها. كل صف بيرجع بنتيجة من الـ Worker بعد ما شوبيفاي تأكد من التكلفة الجديدة؛ الناجح بيتنزع سلاحه فورًا، والفاشل بيفضل لإعادة المحاولة، وبتظهر نافذة ملخّص بالأعداد والأسباب.</li>
+            <li>تاب "سجل العمليات": فلاتر (الموظف، نوع التحديث، من/إلى تاريخ، التكلفة قبل، التكلفة بعد، بحث SKU/اسم) + Chips + ترتيب من رأس العمود + صفحات (١٠٠ صف) — <strong>كله server-side</strong> على الـ Worker، فـ"النتائج" بتعدّ المطابق للفلاتر كله مش الصفحة الحالية. عمود "النتيجة" (تم / تم جزئيًا / فشل / مرفوض / خلاص متعمل / «—» لصف قديم) وعمود "نوع التحديث" (⬆ ⬇ بدون تغيير — للصفوف اللي اتنفّذت فعلاً بس). التصدير XLSX من <code>get_logs_export</code> وبيحذّر بانر ثابت لو الملف اتقص عند السقف.</li>
+            <li>بعد "⬆ تحديث Bulk": الدفعات (٢٠ صف) بتتبعت بالتتابع مع شريط تقدّم، والتعديل مقفول أثناءها. كل صف بيرجع بنتيجة من الـ Worker بعد ما شوبيفاي تأكد من التكلفة الجديدة؛ الناجح والجزئي بيتشالوا من الدفعة فورًا، والفاشل بيفضل لإعادة المحاولة، وبتظهر نافذة ملخّص بالأعداد والأسباب.</li>
             <li>الخروج: اضغط اسمك في الهيدر = خروج فوري. وبعد ٦٠ دقيقة بدون أي نشاط بيطلع تحذير ٦٠ ثانية بعدها خروج تلقائي (والبيانات بتتمسح من الشاشة).</li>
           </ol>
 
@@ -986,15 +403,14 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
           <ul>
             <li><code>§AUTH</code> — Universal D1 Auth (check_employee / register_pin / verify_employee / log_logout)</li>
             <li><code>§TOOL-JS</code> — جلب المنتجات (لايف من شوبيفاي، من غير كاش)، تعديل التكلفة مع تحديث Profit/Margin لحظي واتجاهي (أخضر/أحمر حسب زيادة/نقصان)، تحديث Bulk، هايبرلينك SKU</li>
-            <li><code>§TOOL-JS::filters</code> / <code>§TOOL-JS::multiSelectFilters</code> — بحث نصي + 6 فلاتر اختيار متعدد (نوع التكلفة/الحالة/كمية/سعر/Profit/Margin) بتبويب قائمة/نطاق للأرقام، كله client-side على <code>pccData.products</code></li>
-            <li><code>§TOOL-JS::renderChips</code> — Chips الفلاتر المختارة، سطر منفصل لكل مفتاح، عام لجدول الأداة وجدول السجل مع بعض</li>
+            <li><code>§TOOL-JS::filters</code> — <code>EcoTable</code> بوضع client للمنتجات، و<code>editedCost</code> بيحفظ التعديلات بمفتاح variantId.</li>
             <li><code>§TOOL-JS::thumbnails</code> — عمود الصورة تحميل عند الطلب (<code>thumbCellHtml</code> / <code>loadThumb</code>) + خيار يدوي لتحميل كل الصور المعروضة (<code>toggleAllThumbs</code>)</li>
-            <li><code>§TOOL-JS::sort</code> — ترتيب 3 حالات مستقل عن الفلاتر: جدول الأداة client-side (<code>sortPccRows</code> — كل الصفوف محمّلة)، وجدول السجل server-side (<code>toggleSort('log')</code> ← <code>fetchLog</code> بـ <code>sortBy/sortDir</code>)</li>
+            <li><code>§TOOL-JS::sort</code> — ترتيب المنتجات محلي، وترتيب السجل على الـ Worker.</li>
             <li><code>§SHELL-JS</code> — <code>esc</code> · <code>cairoParts</code>/<code>cairoDateStr</code>/<code>cairoDayBoundsUTC</code> (§13) · <code>apiRequest</code> بمهلة · <code>checkWorkerVersion</code> · <code>runDiag</code></li>
             <li><code>§AUTH-JS</code> / <code>§IDLE-JS</code> — دخول بخطوتين + خروج تلقائي ٦٠ د (<code>idleStart/idleStop/idleTick</code>) + <code>doLogout</code> (بلا تأكيد) ← <code>performLogout(reason)</code></li>
             <li><code>§TOOL-JS::bulkUpdate</code> — تقسيم CHUNK + قفل (<code>setUpdateLock</code>) + نتيجة لكل صف + <code>showBulkSummary</code></li>
             <li><code>§TOOL-JS::lightbox</code> — عرض صورة المنتج Full screen عند الضغط على الصورة (أو زرار تحميل كل الصور)</li>
-            <li><code>§LOG-JS</code> — <code>logParams()</code> (مصدر واحد للفلاتر لـ get_logs/count/export) · <code>fetchLog</code> · <code>renderPagination</code> · <code>exportLogXLSX</code> (بانر <code>logExportWarn</code>)</li>
+            <li><code>§LOG-JS</code> — <code>EcoTable</code> بوضع server، و<code>logParams()</code> بيحوّل حدود يوم القاهرة لـ UTC للعرض والعدّ والتصدير.</li>
           </ul>
 
           <h4>KEY VARIABLES</h4>
@@ -1004,11 +420,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li><code>TOOL_VERSION</code> (الهب كله) · <code>ECO_WORKERS.productsCost.min = '2.6.0'</code> (أقل Worker مقبول — مالهاش علاقة ببعض) · الخروج التلقائي ٦٠ د والمهلة ٩٠ ث من الـ core · <code>CHUNK = 20</code> · <code>isUpdating</code> (حارس الدفعة — <code>ECO_HUB.isBusy</code>)</li>
             <li>قيمة <code>tool</code> في جدول logs = <code>products_cost_check</code> (بتتكتب من الـ Worker). والدخول/الخروج بيتسجّلوا باسم <code>management_center</code></li>
             <li><code>editedCost</code> — Map واحدة (variantId → newCostString) بتمسك كل التعديلات اللي لسه ما اتبعتتش لشوبيفاي</li>
-            <li><code>pccFilters</code> — { search } — البحث النصي بس لجدول الأداة</li>
-            <li><code>logFilters</code> — { search, dateFrom, dateTo } — بحث + نطاق تاريخ لجدول السجل</li>
-            <li><code>msState</code> — حالة كل الفلاتر اختيار متعدد (لجدول الأداة: costType/status/qty/price/profit/margin، ولجدول السجل: logEmp/logUpdType/logCostBefore/logCostAfter) — كل واحد { items, selected: Set, search, mode?, rangeFrom?, rangeTo? } — راجع <code>references/multi-select-filter.md</code> و<code>data-table-standard.md</code></li>
-            <li><code>filterLabels</code> — عناوين عرض كل مفتاح msState لصف الـ chips</li>
-            <li><code>sortState</code> — { pcc: {key,dir}, log: {key,dir} } — حالة الترتيب لكل جدول لوحده</li>
+            <li><code>pccTable</code> و<code>logTable</code> — كل جدول بيحفظ الفلاتر والترتيب بشكل مستقل. في السجل عمود التكلفة للنطاق وعمود القيم للاختيار المتعدد.</li>
             <li><code>showAllThumbs</code> / <code>loadedThumbs</code> — حالة تحميل الصور (Set بالـ variantIds اللي اتحمّلت صورتها يدويًا)</li>
           </ul>
 
@@ -1018,7 +430,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li>الـ Cost بيتحدث على شوبيفاي عن طريق <code>inventoryItemUpdate</code> مش <code>productVariantsBulkUpdate</code> — عشان يسمح بتحديث variants من منتجات مختلفة في نفس الطلب.</li>
             <li>الـ Worker بيقبل 100 تحديث كحد أقصى في الطلب (حارس لصق + حدود الـ subrequests)، والواجهة بتبعت ٢٠ في المرة (حدّها الوقت: ~٠٫٥ ث/صف) — سلسلة السقوف: <code>CHUNK</code> ← <code>MAX_BULK_UPDATE</code> ← صفحات شوبيفاي (٢٥٠/صفحة).</li>
             <li>مفيش أي كاش في جدول الأداة — كل ضغطة "تحديث" أو تحميل أول مرة أو بعد Bulk update بتعمل فحص لايف كامل من شوبيفاي.</li>
-            <li>حالة المنتج (<code>productStatus</code>) بتيجي من <code>product.status</code> في شوبيفاي — قيمها <code>ACTIVE</code> / <code>DRAFT</code> / <code>ARCHIVED</code>، وبتتحول لبادج ملوّن بنفس الاسم الإنجليزي (Active/Draft/Archived) عن طريق <code>statusBadge()</code> — وبقى فلتر اختيار متعدد كمان (<code>msState.status</code>).</li>
+            <li>حالة المنتج (<code>productStatus</code>) بتيجي من <code>product.status</code> في شوبيفاي — قيمها <code>ACTIVE</code> / <code>DRAFT</code> / <code>ARCHIVED</code>، وبتتحول لبادج ملوّن بنفس الاسم الإنجليزي (Active/Draft/Archived) عن طريق <code>statusBadge()</code> — وبقى فلتر اختيار متعدد كمان (<code>productStatus</code>).</li>
             <li>Profit/Margin بيتحدّثوا في الـ DOM مباشرة (بدون إعادة رسم الصف كله) لما تكتب في خانة الـ Cost — عشان الكتابة تفضل سلسة من غير أي وميض، وبدون إعادة تصنيف الصف لقسم تاني إلا بعد Bulk update وفحص لايف جديد. اللون (أخضر/أحمر) بيتحدد من مقارنة القيمة الجديدة بالأصلية مباشرة، مش من إشارة الرقم المطلق.</li>
             <li>صورة المنتج (<code>imageUrl</code>) بتيجي من <code>product.featuredMedia.preview.image.url</code> (<code>featuredImage</code> مُهمَل في 2026-10) في نفس فحص شوبيفاي اللايف — من غير أي طلب Worker إضافي. البطء اللي كان حاصل مع ~1400 صف كان سببه المتصفح بيحمّل كل الصور شبكيًا مرة واحدة عند العرض — اتحل بتأجيل تحميل كل صورة لحد ما المستخدم يدوس عليها (أو يستخدم زرار "تحميل كل الصور" يدويًا).</li>
             <li>قوائم الفلاتر الرقمية (الكمية/السعر/Profit/Margin) بتتبني من القيم الأصلية القادمة من شوبيفاي (مش من <code>editedCost</code>) — عشان القائمة تفضل ثابتة أثناء ما المستخدم بيكتب تكلفة جديدة، وبتتبني من جديد بس بعد فحص لايف جديد.</li>
@@ -1067,6 +479,7 @@ function fmtMoney(n) {
 // JSON.parse على extra محروسة — سجل قديم/تالف ماينفعش يوقّع الجدول كله
 function safeExtra(raw) {
   if (!raw) return {};
+  if (typeof raw === 'object') return raw;
   try { const o = JSON.parse(raw); return (o && typeof o === 'object') ? o : {}; } catch (_) { return {}; }
 }
 // حدود يوم القاهرة كلحظات UTC (للفلتر الزمني server-side) — بتتحسب بـ`Intl` مش إزاحة ثابتة (§13)
@@ -1086,10 +499,6 @@ function cairoDayBoundsUTC(s) {
   };
 }
 
-// نداء واحد لتفعيل/إلغاء تفعيل حالة .has-value على أي مربع بحث/فلتر نصي أو رقمي
-function toggleSearchActiveState(el) {
-  el.classList.toggle('has-value', el.value.trim().length > 0);
-}
 
 // ── شارة «آخر فحص لايف» + زرار التحديث في الهيدر ──
 function updateBadge(isoString) {
@@ -1105,12 +514,12 @@ function setRefreshing(active) {
   const btn = document.getElementById('refreshBtn');
   if (!btn) return;
   btn.disabled = active || isUpdating;
+  updateBulkBtn();
   btn.classList.toggle('refreshing', active);
 }
 async function doRefresh() {
   if (isUpdating) return;   // مفيش فحص جديد وسط دفعة كتابة
-  setRefreshing(true);
-  try { await loadVariants(); } finally { setRefreshing(false); }
+  await loadVariants();
 }
 
 // ── Main Tabs ─────────────────────────────────────────────────
@@ -1135,272 +544,18 @@ let pccData = { products: [], scanned: 0 };
 const editedCost = new Map();
 
 // ─── §TOOL-JS::filters ───
-// pccFilters: بحث نصي فقط — باقي الفلاتر (نوع التكلفة/الكمية/السعر/Profit/Margin)
-// بقت اختيار متعدد للقيم عن طريق msState تحت. مفيش أي فرز في الأداة خالص (قرار 20-08-2026).
-const pccFilters = { search: '' };
-
-function onPccSearchInput(el) {
-  toggleSearchActiveState(el);
-  pccFilters.search = el.value;
-  updateToolFilterIconState();
-  renderPcc();
-}
-
-function clearPccFilters() {
-  const searchEl = document.getElementById('pccSearch');
-  searchEl.value = ''; toggleSearchActiveState(searchEl);
-  pccFilters.search = '';
-  TOOL_MS_KEYS.forEach(k => {
-    msState[k].selected.clear();
-    if ('rangeFrom' in msState[k]) { msState[k].rangeFrom = ''; msState[k].rangeTo = ''; msState[k].mode = 'list'; }
-  });
-  msRenderAll();
-  document.querySelectorAll('#toolFltBody .ms-range-input').forEach(i => i.value = '');
-  document.querySelectorAll('#toolFltBody .ms-mode-btn').forEach(b => b.classList.toggle('active', b.id.endsWith('-list')));
-  document.querySelectorAll('#toolFltBody .ms-mode-panel').forEach(p => p.classList.toggle('active', p.id.endsWith('-list')));
-  updateToolFilterIconState();
-  renderChips();
-  renderPcc();
-}
-
-// ─── §TOOL-JS::filterIconState — أيقونة الفلتر + زرار المسح (قسم 3 في data-table-standard.md) ───
-function anyToolFilterActive() {
-  const msActive = TOOL_MS_KEYS.some(k => msState[k].selected.size > 0 || !!msState[k].rangeFrom || !!msState[k].rangeTo);
-  return msActive || pccFilters.search.trim().length > 0;
-}
-function updateToolFilterIconState() {
-  const active = anyToolFilterActive();
-  document.getElementById('toolFltIcon').classList.toggle('active', active);
-  document.getElementById('toolClearBtn').classList.toggle('inactive', !active);
-}
-
-// ─── §TOOL-JS::collapsibleSections — طي الفلاتر/الجدول (قسمين مستقلين) ───
-function toggleToolFilters() {
-  document.getElementById('toolFltBody').classList.toggle('collapsed');
-  document.getElementById('toolFltToggleIcon').classList.toggle('open');
-}
-function toggleToolTable() {
-  document.getElementById('toolTblBodyWrap').classList.toggle('collapsed');
-  document.getElementById('toolTblToggleIcon').classList.toggle('open');
-}
-
-// ─── §TOOL-JS::multiSelectFilters (ms-*) ───
-// راجع references/multi-select-filter.md + data-table-standard.md — كومبوننت عام بمفتاح key
-// مشترك بين جدول الأداة (pcc) وجدول سجل العمليات (log — مفاتيح تبدأ بـ log).
-// القيم بتتبنى من البيانات المحمّلة فعلاً (مش استعلام إضافي).
-// mode/rangeFrom/rangeTo: للفلاتر الرقمية بس (قائمة/نطاق متبادلين — قسم 4 في data-table-standard.md).
-const msState = {
-  costType:      { items: [], selected: new Set(), search: '' },
-  status:        { items: [], selected: new Set(), search: '' },
-  qty:           { items: [], selected: new Set(), search: '', mode: 'list', rangeFrom: '', rangeTo: '' },
-  price:         { items: [], selected: new Set(), search: '', mode: 'list', rangeFrom: '', rangeTo: '' },
-  profit:        { items: [], selected: new Set(), search: '', mode: 'list', rangeFrom: '', rangeTo: '' },
-  margin:        { items: [], selected: new Set(), search: '', mode: 'list', rangeFrom: '', rangeTo: '' },
-  logEmp:        { items: [], selected: new Set(), search: '' },
-  logUpdType:    { items: [], selected: new Set(), search: '' },
-  logCostBefore: { items: [], selected: new Set(), search: '', mode: 'list', rangeFrom: '', rangeTo: '' },
-  logCostAfter:  { items: [], selected: new Set(), search: '', mode: 'list', rangeFrom: '', rangeTo: '' },
-};
-// الفلاتر بتاعة جدول الأداة (تول) مقابل جدول السجل — مستخدمة في anyFilterActive لكل قسم لوحده
-const TOOL_MS_KEYS = ['costType', 'status', 'qty', 'price', 'profit', 'margin'];
-const LOG_MS_KEYS  = ['logEmp', 'logUpdType', 'logCostBefore', 'logCostAfter'];
-// عناوين الفلاتر لصف الـ chips (references/multi-select-filter.md §4) — لكل مفاتيح msState
-const filterLabels = {
-  costType: 'نوع التكلفة', status: 'الحالة', qty: 'الكمية المتاحة', price: 'السعر', profit: 'Profit', margin: 'Margin',
-  logEmp: 'الموظف', logUpdType: 'نوع التحديث', logCostBefore: 'التكلفة قبل', logCostAfter: 'التكلفة بعد',
-};
+// الأقسام دي بقت مسؤولية EcoTable في تعريف pccTable وlogTable تحت.
+// ─── §TOOL-JS::filterIconState
+// ─── §TOOL-JS::collapsibleSections
+// ─── §TOOL-JS::multiSelectFilters ───
+// ─── §TOOL-JS::buildMsItems ───
+// ─── §TOOL-JS::renderChips
+// ─── §TOOL-JS::msRangeMode
+// ─── §TOOL-JS::applyPccFilters ───
+// ─── §TOOL-JS::applyNumericMsFilter
+// ─── §TOOL-JS::sort
 const MS_STATUS_LABELS = { ACTIVE: 'Active', DRAFT: 'Draft', ARCHIVED: 'Archived' };
 const MS_COST_TYPE_LABELS = { empty: '🟡 تكلفة فاضية', below: '🔴 السعر أقل من التكلفة', above: '🟢 السعر أكبر من التكلفة' };
-
-// ─── §TOOL-JS::buildMsItems ───
-// بيعيد بناء قوائم الاختيار الأربعة الرقمية + نوع التكلفة من pccData.products الحالية.
-// القيم الرقمية بتُبنى من القيم الأصلية القادمة من شوبيفاي (مش من editedCost) — عشان
-// قائمة الفلتر تفضل ثابتة أثناء التعديل، ومتغيّرش تحت إيد المستخدم وهو بيكتب تكلفة جديدة.
-function buildMsItems() {
-  const rows = pccData.products || [];
-
-  const costTypesPresent = [...new Set(rows.map(r => r.costType))];
-  msState.costType.items = costTypesPresent.map(v => ({ value: v, label: MS_COST_TYPE_LABELS[v] || v }));
-
-  const statusesPresent = [...new Set(rows.map(r => r.productStatus).filter(Boolean))];
-  msState.status.items = statusesPresent.map(v => ({ value: v, label: MS_STATUS_LABELS[v] || v }));
-
-  const qtyVals = [...new Set(rows.map(r => r.available ?? 0))].sort((a, b) => a - b);
-  msState.qty.items = qtyVals.map(v => ({ value: String(v), label: v.toLocaleString('en-US'), mono: true }));
-
-  const priceVals = [...new Set(rows.map(r => Math.round(r.price ?? 0)))].sort((a, b) => a - b);
-  msState.price.items = priceVals.map(v => ({ value: String(v), label: v.toLocaleString('en-US'), mono: true }));
-
-  const profitVals = [...new Set(rows.map(r => {
-    const { profit } = computeProfitMargin(r.price, r.cost);
-    return profit === null ? null : Math.round(profit);
-  }).filter(v => v !== null))].sort((a, b) => a - b);
-  msState.profit.items = profitVals.map(v => ({ value: String(v), label: v.toLocaleString('en-US'), mono: true }));
-
-  const marginVals = [...new Set(rows.map(r => {
-    const { margin } = computeProfitMargin(r.price, r.cost);
-    return margin === null ? null : Math.round(margin * 10) / 10;
-  }).filter(v => v !== null))].sort((a, b) => a - b);
-  msState.margin.items = marginVals.map(v => ({ value: String(v), label: `${v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`, mono: true }));
-
-  TOOL_MS_KEYS.forEach(k => {
-    const valid = new Set(msState[k].items.map(it => it.value));
-    [...msState[k].selected].forEach(v => { if (!valid.has(v)) msState[k].selected.delete(v); });
-  });
-
-  msRenderAll();
-  updateToolFilterIconState();
-  renderChips();
-}
-function msRenderAll() { Object.keys(msState).forEach(k => msRenderList(k)); }
-
-function msRenderList(key) {
-  const st = msState[key];
-  const listEl = document.getElementById(`msList-${key}`);
-  if (!listEl) return;
-  const q = st.search.trim().toLowerCase();
-  const visible = q ? st.items.filter(it => it.label.toLowerCase().includes(q)) : st.items;
-
-  listEl.innerHTML = !visible.length
-    ? '<div class="ms-empty">لا توجد قيم متاحة</div>'
-    : visible.map(it => {
-        const checked = st.selected.has(it.value);
-        const labelCls = it.mono ? 'ms-item-label ms-item-mono' : 'ms-item-label';
-        return `<div class="ms-item ${checked ? 'checked' : ''}" onclick="msToggleItem('${key}','${it.value}')">
-          <input type="checkbox" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); msToggleItem('${key}','${it.value}')">
-          <span class="${labelCls}">${it.label}</span>
-        </div>`;
-      }).join('');
-
-  const allVisibleChecked = visible.length > 0 && visible.every(it => st.selected.has(it.value));
-  const selectAllBox = document.getElementById(`msSelectAll-${key}`);
-  if (selectAllBox) selectAllBox.checked = allVisibleChecked;
-  const selectAllLbl = document.getElementById(`msSelectAllLabel-${key}`);
-  if (selectAllLbl) selectAllLbl.textContent = q ? `تحديد كل نتائج البحث (${visible.length})` : 'تحديد الكل';
-
-  msUpdateButtonLabel(key);
-  const ftrCount = document.getElementById(`msFtrCount-${key}`);
-  if (ftrCount) ftrCount.textContent = `${st.selected.size} مختار`;
-}
-
-function msUpdateButtonLabel(key) {
-  const st  = msState[key];
-  const btn = document.getElementById(`msBtn-${key}`);
-  const lbl = document.getElementById(`msBtnLabel-${key}`);
-  if (st.mode === 'range') {
-    const hasRange = !!st.rangeFrom || !!st.rangeTo;
-    btn.classList.toggle('has-selection', hasRange);
-    lbl.textContent = hasRange ? `${st.rangeFrom || '…'} → ${st.rangeTo || '…'}` : 'الكل';
-    return;
-  }
-  const n = st.selected.size;
-  btn.classList.toggle('has-selection', n > 0);
-  if (n === 0)      lbl.textContent = 'الكل';
-  else if (n === 1) lbl.textContent = st.items.find(it => it.value === [...st.selected][0])?.label || [...st.selected][0];
-  else              lbl.innerHTML   = `${n} محددين <span class="ms-count">${n}</span>`;
-}
-
-function msToggle(key) {
-  const menu = document.getElementById(`msMenu-${key}`), btn = document.getElementById(`msBtn-${key}`);
-  const willOpen = !menu.classList.contains('open');
-  Object.keys(msState).forEach(k => {
-    document.getElementById(`msMenu-${k}`)?.classList.remove('open');
-    document.getElementById(`msBtn-${k}`)?.classList.remove('open');
-  });
-  if (willOpen) { menu.classList.add('open'); btn.classList.add('open'); }
-}
-// نداء الفلترة الفعلي حسب مين صاحب الفلتر — جدول الأداة أو جدول سجل العمليات
-function onMsFilterChanged(key) {
-  renderChips();
-  if (LOG_MS_KEYS.includes(key)) { updateLogFilterIconState(); onLogFilterChange(); }
-  else                           { updateToolFilterIconState(); renderPcc(); }
-}
-// ─── §TOOL-JS::renderChips — Chips الفلاتر المختارة، سطر منفصل لكل مفتاح (بند 4) ───
-function renderChips() {
-  Object.keys(msState).forEach(key => {
-    const row = document.getElementById(`chipsRow-${key}`);
-    if (!row) return;
-    const st = msState[key];
-    const label = filterLabels[key] || key;
-    let chips = '';
-    if (st.mode === 'range' && (st.rangeFrom || st.rangeTo)) {
-      chips = `<span class="ms-chip">من ${st.rangeFrom || '…'} إلى ${st.rangeTo || '…'}<button onclick="msRangeClear('${key}')">✕</button></span>`;
-    } else if (st.selected.size) {
-      chips = [...st.selected].map(val => {
-        const item = st.items.find(it => it.value === val);
-        const v = item ? item.label : val;
-        return `<span class="ms-chip">${v}<button onclick="msToggleItem('${key}','${String(val).replace(/'/g, "\\'")}')">✕</button></span>`;
-      }).join('');
-    }
-    row.innerHTML = chips ? `<span class="chips-label">${label}:</span>${chips}` : '';
-  });
-}
-function msToggleItem(key, value) {
-  const st = msState[key];
-  st.selected.has(value) ? st.selected.delete(value) : st.selected.add(value);
-  msRenderList(key); onMsFilterChanged(key);
-}
-function msToggleSelectAll(key, forceState) {
-  const st = msState[key];
-  const q = st.search.trim().toLowerCase();
-  const visible = q ? st.items.filter(it => it.label.toLowerCase().includes(q)) : st.items;
-  const allVisibleChecked = visible.length > 0 && visible.every(it => st.selected.has(it.value));
-  const shouldCheck = forceState !== undefined ? forceState : !allVisibleChecked;
-  visible.forEach(it => shouldCheck ? st.selected.add(it.value) : st.selected.delete(it.value));
-  msRenderList(key); onMsFilterChanged(key);
-}
-function msFilterList(key, value) { msState[key].search = value; msRenderList(key); }
-function msClear(key) { msState[key].selected.clear(); msRenderList(key); onMsFilterChanged(key); }
-
-// ─── §TOOL-JS::msRangeMode — تبويب قائمة/نطاق للفلاتر الرقمية (متبادلان) ───
-function msSwitchMode(key, mode) {
-  const st = msState[key];
-  if (st.mode === mode) return;
-  st.mode = mode;
-  if (mode === 'range') {
-    st.selected.clear();
-    msRenderList(key);
-  } else {
-    st.rangeFrom = ''; st.rangeTo = '';
-    const f = document.getElementById(`msRangeFrom-${key}`), t = document.getElementById(`msRangeTo-${key}`);
-    if (f) f.value = ''; if (t) t.value = '';
-  }
-  document.getElementById(`msModeBtn-${key}-list`).classList.toggle('active', mode === 'list');
-  document.getElementById(`msModeBtn-${key}-range`).classList.toggle('active', mode === 'range');
-  document.getElementById(`msPanel-${key}-list`).classList.toggle('active', mode === 'list');
-  document.getElementById(`msPanel-${key}-range`).classList.toggle('active', mode === 'range');
-  msUpdateButtonLabel(key);
-  onMsFilterChanged(key);
-}
-function msRangeInput(key) {
-  const st = msState[key];
-  st.rangeFrom = document.getElementById(`msRangeFrom-${key}`).value;
-  st.rangeTo   = document.getElementById(`msRangeTo-${key}`).value;
-  msUpdateButtonLabel(key);
-  onMsFilterChanged(key);
-}
-function msRangeClear(key) {
-  const st = msState[key];
-  st.rangeFrom = ''; st.rangeTo = '';
-  document.getElementById(`msRangeFrom-${key}`).value = '';
-  document.getElementById(`msRangeTo-${key}`).value = '';
-  msUpdateButtonLabel(key);
-  onMsFilterChanged(key);
-}
-
-document.addEventListener('click', (e) => {
-  // 🔴 Standards #32: القائمة بتعيد بناء innerHTML فالعنصر المضغوط بيتشال من الـ DOM قبل ما الحدث يوصل هنا —
-  // من غير الحارس ده القائمة بتتقفل بعد أول اختيار وفلتر الـ multi-select بيبقى عمليًا قيمة واحدة.
-  if (!document.contains(e.target)) return;
-  Object.keys(msState).forEach(k => {
-    const wrap = document.getElementById(`msWrap-${k}`);
-    if (wrap && !wrap.contains(e.target)) {
-      document.getElementById(`msMenu-${k}`)?.classList.remove('open');
-      document.getElementById(`msBtn-${k}`)?.classList.remove('open');
-    }
-  });
-});
-
 // ─── §TOOL-JS::computeProfitMargin ───
 // Profit = Price − Cost · Margin % = Profit ÷ Price × 100 — زي شوبيفاي بالظبط
 function computeProfitMargin(price, cost) {
@@ -1411,108 +566,6 @@ function computeProfitMargin(price, cost) {
   return { profit, margin };
 }
 
-// ─── §TOOL-JS::applyPccFilters ───
-// بحث نصي + فلاتر اختيار متعدد (نوع التكلفة/الكمية/السعر/Profit/Margin) — مفيش أي فرز خالص.
-// الترتيب المعروض دايماً هو نفس ترتيب pccData.products زي ما راجع من شوبيفاي.
-function applyPccFilters(rows) {
-  const f = pccFilters;
-  let out = rows;
-
-  const search = (f.search || '').trim().toLowerCase();
-  if (search) {
-    out = out.filter(r => (r.productTitle || '').toLowerCase().includes(search) || (r.sku || '').toLowerCase().includes(search));
-  }
-
-  if (msState.costType.selected.size) {
-    out = out.filter(r => msState.costType.selected.has(r.costType));
-  }
-  if (msState.status.selected.size) {
-    out = out.filter(r => msState.status.selected.has(r.productStatus));
-  }
-
-  out = applyNumericMsFilter(out, 'qty',    r => r.available ?? 0);
-  out = applyNumericMsFilter(out, 'price',  r => Math.round(r.price ?? 0));
-  out = applyNumericMsFilter(out, 'profit', r => { const { profit } = computeProfitMargin(r.price, r.cost); return profit === null ? null : Math.round(profit); });
-  out = applyNumericMsFilter(out, 'margin', r => { const { margin } = computeProfitMargin(r.price, r.cost); return margin === null ? null : Math.round(margin * 10) / 10; });
-
-  return out;
-}
-
-// ─── §TOOL-JS::applyNumericMsFilter — فلتر رقمي عام: قائمة قيم أو نطاق من-إلى (متبادلان) ───
-function applyNumericMsFilter(rows, key, getVal) {
-  const st = msState[key];
-  if (st.mode === 'range') {
-    const from = st.rangeFrom !== '' ? Number(st.rangeFrom) : null;
-    const to   = st.rangeTo   !== '' ? Number(st.rangeTo)   : null;
-    if (from === null && to === null) return rows;
-    return rows.filter(r => {
-      const v = getVal(r);
-      if (v === null || v === undefined) return false;
-      if (from !== null && v < from) return false;
-      if (to   !== null && v > to)   return false;
-      return true;
-    });
-  }
-  if (!st.selected.size) return rows;
-  return rows.filter(r => {
-    const v = getVal(r);
-    return v !== null && v !== undefined && st.selected.has(String(v));
-  });
-}
-
-// ─── §TOOL-JS::sort — ترتيب 3 حالات (تصاعدي/تنازلي/بلا ترتيب)، مستقل عن الفلاتر ───
-// references/data-table-standard.md §8 — عام لجدول الأداة (pcc) وجدول سجل العمليات (log).
-const sortAccessors = {
-  pcc: {
-    title:     r => (r.productTitle || '') + (r.variantTitle ? ' / ' + r.variantTitle : ''),
-    sku:       r => r.sku || '',
-    available: r => r.available ?? 0,
-    price:     r => r.price ?? 0,
-    cost:      r => (r.cost === null || r.cost === undefined) ? -Infinity : r.cost,
-    profit:    r => { const { profit } = computeProfitMargin(r.price, r.cost); return profit === null ? -Infinity : profit; },
-    margin:    r => { const { margin } = computeProfitMargin(r.price, r.cost); return margin === null ? -Infinity : margin; },
-  },
-};
-const sortTypes = {
-  pcc: { title: 'string', sku: 'string', available: 'number', price: 'number', cost: 'number', profit: 'number', margin: 'number' },
-};
-const sortState = { pcc: { key: null, dir: null }, log: { key: null, dir: null } };
-
-function toggleSort(table, key) {
-  const st = sortState[table];
-  if (st.key !== key)      { st.key = key; st.dir = 'asc'; }
-  else if (st.dir === 'asc') { st.dir = 'desc'; }
-  else                     { st.key = null; st.dir = null; } // ضغطة تالتة = بلا ترتيب (يرجع لترتيب البيانات الأصلي)
-  updateSortHeaderUI(table);
-  if (table === 'pcc') renderPcc(); else onLogFilterChange();   // سجل: الترتيب server-side
-}
-function updateSortHeaderUI(table) {
-  const st = sortState[table];
-  const scope = table === 'pcc' ? document.querySelector('.pcc-table') : document.querySelector('.log-table');
-  if (!scope) return;
-  scope.querySelectorAll('.sort-icon').forEach(el => {
-    const isActive = st.key === el.dataset.sortKey;
-    el.textContent = isActive ? (st.dir === 'asc' ? '▲' : '▼') : '';
-    el.classList.toggle('active', isActive);
-  });
-  scope.querySelectorAll('.sortable-th').forEach(th => {
-    th.classList.toggle('sorted', th.dataset.sortKey === st.key);
-  });
-}
-// ترتيب جدول الأداة client-side — مشروع لأن get_variants بيرجّع **كل** الصفوف (مفيش صفحات server-side هنا).
-// سجل العمليات بيترتّب في الـ Worker (get_logs?sortBy=&sortDir=) — مفيش مسار client-side ليه (H5).
-// [...rows].sort() مش rows.sort() — عشان "بلا ترتيب" يرجع فعلياً لترتيب المصدر الأصلي
-function sortPccRows(rows) {
-  const st = sortState.pcc;
-  if (!st.key) return rows;
-  const getVal = sortAccessors.pcc[st.key];
-  const type   = sortTypes.pcc[st.key];
-  const dir    = st.dir === 'asc' ? 1 : -1;
-  return [...rows].sort((a, b) => {
-    const av = getVal(a), bv = getVal(b);
-    return type === 'string' ? String(av).localeCompare(String(bv)) * dir : (av - bv) * dir;
-  });
-}
 
 // ─── §TOOL-JS::statusBadge ───
 // ACTIVE · DRAFT · ARCHIVED من Shopify Product.status — العرض بنفس الاسم الإنجليزي
@@ -1551,7 +604,7 @@ document.addEventListener('keydown', e => {
 // شبكة = صفر) لحد ما المستخدم يدوس عليه بنفسه، فتتحمّل صورة الصف ده بس. زرار
 // "تحميل كل الصور" في صف النتائج بيدي خيار يدوي لتحميل كل الصور المعروضة حالياً مرة واحدة.
 let showAllThumbs = false;
-const loadedThumbs = new Set(); // variantIds اللي المستخدم دوس يشوف صورتها بالفعل — تفضل محمّلة عبر renderPcc
+const loadedThumbs = new Set(); // variantIds اللي المستخدم دوس يشوف صورتها بالفعل — تفضل محمّلة عبر إعادة الرسم
 
 function thumbCellHtml(r) {
   if (!r.imageUrl) return '<span class="pcc-thumb-empty">🖼️</span>';
@@ -1560,9 +613,9 @@ function thumbCellHtml(r) {
     return `<button class="pcc-thumb-btn" data-url="${esc(r.imageUrl)}" data-alt="${esc(r.imageAlt || '')}" onclick="openPccLightbox(this.dataset.url, this.dataset.alt)">
               <img src="${esc(r.imageUrl)}" alt="${esc(r.imageAlt || '')}" loading="lazy" /></button>`;
   }
-  return `<button class="pcc-thumb-placeholder" onclick="loadThumb('${esc(r.variantId)}')" title="اضغط لعرض الصورة">🖼️</button>`;
+  return `<button class="pcc-thumb-placeholder" data-id="${esc(r.variantId)}" onclick="loadThumb(this.dataset.id)" title="اضغط لعرض الصورة">🖼️</button>`;
 }
-// تحميل صورة صف واحد فقط عند الطلب — تحديث الخلية دي بس (من غير renderPcc لكل الجدول)
+// تحميل صورة صف واحد فقط عند الطلب — تحديث الخلية دي بس (من غير إعادة رسم لكل الجدول)
 function loadThumb(variantId) {
   loadedThumbs.add(String(variantId));
   const r = (pccData.products || []).find(x => String(x.variantId) === String(variantId));
@@ -1575,7 +628,7 @@ function toggleAllThumbs() {
   showAllThumbs = !showAllThumbs;
   const btn = document.getElementById('pccThumbsToggleBtn');
   if (btn) btn.textContent = showAllThumbs ? '🖼️ إخفاء كل الصور' : '🖼️ تحميل كل الصور';
-  renderPcc();
+  pccTable.refresh();
 }
 
 // ─── §TOOL-JS::variantUrl ───
@@ -1611,19 +664,15 @@ function fmtMarginCell(margin, oldMargin, isEdited) {
 
 // ─── §TOOL-JS::loadVariants ───
 // No caching — every call scans Shopify live (see Worker §PRODUCTS::get_variants).
-async function loadVariants(opts = {}) {
-  document.getElementById('pccBody').innerHTML =
-    '<tr><td colspan="9"><div class="pcc-empty"><div class="loading-spinner"></div><p style="margin-top:8px;">جاري فحص كل المنتجات لايف من شوبيفاي...</p></div></td></tr>';
+async function loadVariants() {
+  setRefreshing(true);
+  pccTable.banner('جاري فحص المنتجات لايف من شوبيفاي…');
   try {
     const data = await apiGet('get_variants');
     if (!data.ok) throw new Error(data.error || 'خطأ في جلب البيانات');
     pccData = { products: data.products || [], scanned: data.scanned || 0 };
-    // بعد دفعة تحديث: التعديلات اللي فشلت لازم تفضل عشان الموظف يعيد المحاولة (الناجحة اتنزع سلاحها خلاص) — الفحص العادي بيصفّرها
-    if (opts.keepEdits) {
-      const present = new Set(pccData.products.map(r => String(r.variantId)));
-      [...editedCost.keys()].forEach(k => { if (!present.has(k)) editedCost.delete(k); });
-    } else editedCost.clear();
-    buildMsItems();
+    const present = new Set(pccData.products.map(r => String(r.variantId)));
+    for (const id of editedCost.keys()) if (!present.has(id)) editedCost.delete(id);
 
     const emptyCount = pccData.products.filter(r => r.costType === 'empty').length;
     const belowCount = pccData.products.filter(r => r.costType === 'below').length;
@@ -1634,64 +683,62 @@ async function loadVariants(opts = {}) {
     document.getElementById('statPriceLtCost').textContent = belowCount.toLocaleString('en-US');
     document.getElementById('statPriceGtCost').textContent = aboveCount.toLocaleString('en-US');
 
-    renderPcc();
+    pccTable.banner('');
+    pccTable.setRows(pccData.products);
     updateBadge(data.lastUpdated);
   } catch (err) {
-    document.getElementById('pccBody').innerHTML = `<tr><td colspan="9"><div class="pcc-empty">⚠️ ${esc(err.message)}${err.step ? ` <small>(${esc(err.step)})</small>` : ''}</div></td></tr>`;
+    pccTable.banner(`⚠️ ${esc(err.message)}${err.step ? ` (${esc(err.step)})` : ''}`);
     showToast(err.message || 'خطأ في تحميل البيانات', 'error');
-  }
+  } finally { setRefreshing(false); }
 }
 
 // ─── §TOOL-JS::renderPcc ───
-function renderPcc() {
-  const rows     = pccData.products || [];
-  const filtered = sortPccRows(applyPccFilters(rows));
-  const body     = document.getElementById('pccBody');
-
-  document.getElementById('pccFilteredCount').textContent = filtered.length.toLocaleString('en-US');
-
-  if (!filtered.length) {
-    body.innerHTML = `<tr><td colspan="9"><div class="pcc-empty">لا توجد نتائج${anyToolFilterActive() ? ' تطابق الفلاتر' : ''}</div></td></tr>`;
-    updateBulkBtn();
-    return;
-  }
-
-  body.innerHTML = filtered.map(r => {
-    const url       = variantUrl(r.productId, r.variantId);
-    const skuHtml   = url
-      ? `<a class="pcc-sku-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(r.sku || '(بدون SKU)')}</a>`
-      : `<span>${esc(r.sku || '(بدون SKU)')}</span>`;
-    const editedVal = editedCost.get(String(r.variantId));
-    const isEdited  = editedVal !== undefined;
-    const inputVal  = isEdited ? editedVal : '';
-    const effectiveCost = isEdited ? parseFloat(editedVal) : r.cost;
-    const { profit, margin } = computeProfitMargin(r.price, isNaN(effectiveCost) ? null : effectiveCost);
-    const { profit: origProfit, margin: origMargin } = computeProfitMargin(r.price, r.cost);
-    const fullTitle = `${r.productTitle || ''}${r.variantTitle ? ' / ' + r.variantTitle : ''}`;
-
-    const thumbHtml = thumbCellHtml(r);
-
-    return `
-      <tr id="pcc-row-${esc(r.variantId)}" class="${isEdited ? 'pcc-row-edited' : ''}">
-        <td id="thumb-${r.variantId}">${thumbHtml}</td>
-        <td><span class="pcc-product-title">${esc(fullTitle) || '—'}</span></td>
-        <td>${skuHtml}</td>
-        <td>${statusBadge(r.productStatus)}</td>
-        <td><span class="pcc-num">${(r.available ?? 0).toLocaleString('en-US')}</span></td>
-        <td><span class="pcc-num">${fmtMoney(r.price)}</span></td>
-        <td>
-          <input type="number" step="1" min="0" class="pcc-cost-input ${isEdited ? 'edited' : ''}"
-            id="cost-${r.variantId}" value="${inputVal}"
-            oninput="onCostInput('${r.variantId}', this.value)" />
-          <span class="pcc-old-cost">${fmtMoney(r.cost)}</span>
-        </td>
-        <td id="profit-${r.variantId}">${fmtProfitCell(profit, origProfit, isEdited)}</td>
-        <td id="margin-${r.variantId}">${fmtMarginCell(margin, origMargin, isEdited)}</td>
-      </tr>`;
-  }).join('');
-
-  updateBulkBtn();
+function productSku(r) {
+  const url = variantUrl(r.productId, r.variantId);
+  const sku = esc(r.sku || '(بدون SKU)');
+  return url ? `<a class="pcc-sku-link" href="${esc(url)}" target="_blank" rel="noopener">${sku}</a>` : sku;
 }
+
+function metricCell(r, key, format) {
+  const id = String(r.variantId);
+  const original = computeProfitMargin(r.price, r.cost)[key];
+  const edited = editedCost.has(id);
+  const value = edited ? computeProfitMargin(r.price, Number(editedCost.get(id)))[key] : original;
+  return `<div id="${key}-${esc(id)}">${format(value, original, edited)}</div>`;
+}
+
+const pccTable = window.EcoTable({
+  mount: '#pccMount', id: 'pcc', mode: 'client', rowKey: r => String(r.variantId),
+  rowClass: r => editedCost.has(String(r.variantId)) ? 'pcc-row-edited' : '',
+  actionsHtml: `
+        <button class="thumbs-toggle-btn" id="pccThumbsToggleBtn" onclick="event.stopPropagation(); toggleAllThumbs();">🖼️ تحميل كل الصور</button>
+        <button class="pcc-bulk-btn" id="pccBulkBtn" onclick="event.stopPropagation(); bulkUpdate();" disabled>⬆ تحديث Bulk (0)</button>`,
+  columns: [
+    { key: 'image', label: 'الصورة', width: 75, sort: false, html: r => `<div id="thumb-${esc(r.variantId)}">${thumbCellHtml(r)}</div>` },
+    { key: 'title', label: 'Product Name', type: 'text', filterLabel: 'اسم المنتج أو SKU', width: 220,
+      value: r => [r.productTitle, r.sku].join(' '), sortValue: r => [r.productTitle, r.variantTitle].join(' / '),
+      html: r => `<span class="pcc-product-title">${esc([r.productTitle, r.variantTitle].filter(Boolean).join(' / ')) || '—'}</span>` },
+    { key: 'sku', label: 'SKU', type: 'text', html: productSku },
+    { key: 'productStatus', label: 'Status', type: 'list', labels: MS_STATUS_LABELS, html: r => statusBadge(r.productStatus) },
+    { key: 'costType', label: 'نوع التكلفة', type: 'list', labels: MS_COST_TYPE_LABELS, width: 190 },
+    { key: 'available', label: 'Available stock qty', type: 'number', value: r => r.available ?? 0, html: r => fmtMoney(r.available ?? 0) },
+    { key: 'price', label: 'Price', type: 'number', value: r => Math.round(r.price ?? 0), sortValue: r => r.price, html: r => fmtMoney(r.price) },
+    { key: 'cost', label: 'Cost', type: 'number', width: 145, html: r => `
+      <input type="number" step="1" min="0" class="pcc-cost-input ${editedCost.has(String(r.variantId)) ? 'edited' : ''}"
+        id="cost-${esc(r.variantId)}" data-id="${esc(r.variantId)}" aria-label="تكلفة ${esc(r.sku || r.variantId)}"
+        value="${esc(editedCost.get(String(r.variantId)) ?? '')}" ${isUpdating ? 'readonly' : ''}
+        oninput="onCostInput(this.dataset.id, this.value)" />
+      <span class="pcc-old-cost">${fmtMoney(r.cost)}</span>` },
+    ...['profit', 'margin'].map(key => {
+      const factor = key === 'profit' ? 1 : 10;
+      const raw = r => computeProfitMargin(r.price, r.cost)[key];
+      return { key, label: key === 'profit' ? 'Profit' : 'Margin %', type: 'number',
+        value: r => raw(r) == null ? null : Math.round(raw(r) * factor) / factor,
+        sortValue: r => raw(r) ?? -Infinity,
+        html: r => metricCell(r, key, key === 'profit' ? fmtProfitCell : fmtMarginCell) };
+    }),
+  ],
+});
 
 // ─── §TOOL-JS::onCostInput ───
 // بيحدّث الـ Map + يعيد حساب Profit/Margin في نفس الصف لحظياً — من غير إعادة رسم
@@ -1704,7 +751,7 @@ function onCostInput(variantId, value) {
   let val = value.trim().replace(/[^\d]/g, '');
   const inputEl = document.getElementById(`cost-${variantId}`);
   if (inputEl && inputEl.value !== val) inputEl.value = val;
-  const row = document.getElementById(`pcc-row-${variantId}`);
+  const row = inputEl?.closest('tr');
   const isEdited = val !== '';
   if (!isEdited) {
     editedCost.delete(variantId);
@@ -1733,7 +780,7 @@ function updateBulkBtn() {
   const btn   = document.getElementById('pccBulkBtn');
   const count = editedCost.size;
   btn.textContent = `⬆ تحديث Bulk (${count})`;
-  btn.disabled = count === 0;
+  btn.disabled = isUpdating || document.getElementById('refreshBtn').disabled || count === 0;
 }
 
 // ─── §TOOL-JS::bulkUpdate ───
@@ -1753,7 +800,7 @@ function setUpdateLock(on) {
 function closeBulkSummary() { document.getElementById('bulkSummaryOverlay').classList.remove('open'); }
 
 async function bulkUpdate() {
-  if (isUpdating || editedCost.size === 0) return;
+  if (isUpdating || document.getElementById('refreshBtn').disabled || editedCost.size === 0) return;
 
   const rowsById = new Map((pccData.products || []).map(r => [String(r.variantId), r]));
   // لقطة + تنضيف تكرار بالكيان (inventoryItemId) قبل بناء المجموعات — الـ Worker حارس أخير بس (⑫)
@@ -1793,18 +840,19 @@ async function bulkUpdate() {
       // عقد الترتيب: نتيجة لكل عنصر بنفس ترتيب المدخلات — بنطابق بالفهرس
       chunk.forEach((u, idx) => {
         const r = (res.results || [])[idx] || { status: 'error', error: 'مفيش نتيجة راجعة للعنصر ده' };
-        const status = r.status || (r.ok ? 'success' : 'error');
+        const status = Object.hasOwn(RESULT_LABELS, r.status) ? r.status : 'error';
         tally[status] = (tally[status] || 0) + 1;
         if (r.logged === false) notLogged++;
         const row = rowsById.get(u.variantId);
-        if (status === 'success' || status === 'already') {
+        if (status === 'success' || status === 'warning' || status === 'already') {
           // اتنفّذ/متعمل خلاص: نزع السلاح فورًا + تحديث القيمة المحلية — إعادة الاستعلام مابتنزعهاش
           editedCost.delete(u.variantId);
           if (row) row.cost = u.newCost;
           const inp = document.getElementById(`cost-${u.variantId}`);
           if (inp) { inp.value = ''; inp.classList.remove('edited'); }
-          document.getElementById(`pcc-row-${u.variantId}`)?.classList.remove('pcc-row-edited');
-        } else {
+          inp?.closest('tr')?.classList.remove('pcc-row-edited');
+        }
+        if (status !== 'success' && status !== 'already') {
           problems.push({ sku: u.sku || u.variantId, status, error: r.error || '—' });
         }
       });
@@ -1813,17 +861,20 @@ async function bulkUpdate() {
     }
   } finally {
     setUpdateLock(false);
+    pccTable.refresh();
     bar.style.display = 'none';
     updateBulkBtn();
   }
 
   showBulkSummary(tally, problems, notLogged, aborted, updates.length - sent);
-  const ok = tally.success + tally.already;
   if (tally.error + tally.rejected + (aborted ? 1 : 0) > 0) playBeep('error');
-  else if (ok > 0) playBeep('success');
+  else if (tally.warning || notLogged) playBeep('warn');
+  else if (tally.success) playBeep('success');
 
   // إعادة فحص لايف — يعكس التكلفة الجديدة وتصنيف كل صف. لو فشل، التعديلات الناجحة اتنزع سلاحها خلاص.
-  if (tally.success > 0) { try { await loadVariants({ keepEdits: true }); } catch (_) {} }
+  logLoaded = false;
+  if (document.getElementById('mainTabLog').classList.contains('active')) loadLog();
+  if (tally.success || tally.warning) await loadVariants();
 }
 
 function showBulkSummary(t, problems, notLogged, aborted, notSent) {
@@ -1831,22 +882,23 @@ function showBulkSummary(t, problems, notLogged, aborted, notSent) {
   const badge = (cls, label, n) => `<span class="res-badge res-${cls}">${label}: ${n.toLocaleString('en-US')}</span>`;
   let html = `<div class="bulk-sum-grid">
     ${badge('success', 'تم ✓', t.success)}${badge('already', 'متعمل خلاص ℹ️', t.already)}
+    ${badge('warning', 'تم جزئيًا ⚠', t.warning)}
     ${badge('error', 'فشل ✗', t.error)}${badge('rejected', 'مرفوض', t.rejected)}</div>`;
   if (aborted) html += `<div class="export-warn" style="display:block">⚠️ الاتصال انقطع في نص الدفعة: ${esc(aborted)} — <strong>${notSent}</strong> عنصر ما اتبعتوش. راجع تاب السجل قبل ما تعيد المحاولة (آخر مجموعة ممكن تكون اتنفّذت).</div>`;
   if (notLogged) html += `<div class="export-warn" style="display:block">⚠️ ${notLogged} عملية اتنفّذت على شوبيفاي لكن ما اتسجّلتش في السجل (مشكلة مؤقتة في قاعدة البيانات).</div>`;
-  if (problems.length) html += `<h4 style="margin:8px 0 4px;font-size:13px;">اللي ما اتحدّثش:</h4><ul class="bulk-sum-list">${
+  if (problems.length) html += `<h4 style="margin:8px 0 4px;font-size:13px;">تحذيرات وأسباب الفشل:</h4><ul class="bulk-sum-list">${
     problems.map(p => `<li><strong>${esc(p.sku)}</strong> — ${esc(resultLabel(p.status))}: ${esc(p.error)}</li>`).join('')}</ul>`;
-  if (!problems.length && !aborted && !notLogged) html += '<p style="font-size:13px;">كل التعديلات اتكتبت على شوبيفاي واتأكدت (التكلفة اللي شوبيفاي رجّعتها = المطلوبة).</p>';
+  if (t.success && !t.already && !problems.length && !aborted && !notLogged) html += '<p style="font-size:13px;">كل التعديلات اتكتبت على شوبيفاي واتأكدت (التكلفة اللي شوبيفاي رجّعتها = المطلوبة).</p>';
   body.innerHTML = html;
   document.getElementById('bulkSummaryOverlay').classList.add('open');
-  const total = t.success + t.already + t.error + t.rejected;
-  showToast(`تم ${t.success} · متعمل خلاص ${t.already} · فشل ${t.error + t.rejected} (من ${total})`,
-    (t.error + t.rejected) ? 'warning' : 'success', 5000);
+  const total = t.success + t.warning + t.already + t.error + t.rejected + notSent;
+  showToast(`تم ${t.success} · تحذير ${t.warning} · متعمل خلاص ${t.already} · فشل ${t.error + t.rejected} (من ${total})`,
+    (t.warning || t.error || t.rejected || aborted || notLogged) ? 'warning' : 'success', 5000);
 }
 </script>
 
 <!-- ══════════════════════════════════════════════════════════════
-     §LOG-JS — fetchLog, renderLog, exportLogXLSX
+     §LOG-JS — EcoTable, exportLogXLSX
      ══════════════════════════════════════════════════════════════ -->
 <script>
 // Log Filter Model v2 (html-builder Step 6): بحث + فلاتر + ترتيب + صفحات كلها **server-side**.
@@ -1854,26 +906,10 @@ function showBulkSummary(t, problems, notLogged, aborted, notSent) {
 // ⛔ مفيش فلترة ولا ترتيب client-side على الصفحة — كانت بتخلي «النتائج» تعدّ الصفحة مش القاعدة.
 const LOG_PAGE_SIZE = 100;
 let logLoaded       = false;
-let logRows         = [];       // الصفحة الحالية بس
-let logCurrentPage  = 1;
-let logTotalCount   = 0;        // المطابق للفلاتر
-let logGrandTotal   = null;     // الإجمالي بلا فلاتر
-let logDebounce     = null;
-let logFetchSeq     = 0;        // رد قديم ماينزلش فوق رد أحدث
-const logFilters = { search: '', dateFrom: '', dateTo: '' };
 
-function toggleLogFilters() {
-  document.getElementById('logFltBody').classList.toggle('collapsed');
-  document.getElementById('logFltToggleIcon').classList.toggle('open');
-}
-function toggleLogTable() {
-  document.getElementById('logTblBodyWrap').classList.toggle('collapsed');
-  document.getElementById('logTblToggleIcon').classList.toggle('open');
-}
-
-// ─── §LOG-JS::computeUpdateType — بيتحسب من قبل/بعد، **بس** لصف اتنفّذ فعلاً (success أو صف قديم بلا result) ───
+// ─── §LOG-JS::computeUpdateType — بيتحسب من قبل/بعد، **بس** لصف اتنفّذ فعلاً (success أو warning أو صف قديم بلا result) ───
 function computeUpdateType(before, after, result) {
-  if (result && result !== 'success') return { key: 'same', label: '—' };   // فشل/مرفوض/متعمل خلاص = التكلفة ماتغيّرتش
+  if (result && result !== 'success' && result !== 'warning') return { key: 'same', label: '—' };   // فشل/مرفوض/متعمل خلاص = التكلفة ماتغيّرتش
   if (before === null || before === undefined || after === null || after === undefined) return { key: 'same', label: '—' };
   if (after > before) return { key: 'up',   label: '⬆ زيادة التكلفة' };
   if (after < before) return { key: 'down', label: '⬇ خفض التكلفة'  };
@@ -1900,185 +936,97 @@ function logSkuLink(e) {
 
 // ─── §LOG-JS::logParams — مصدر واحد لباراميترات الفلاتر: بيستخدمه get_logs و get_logs_count و get_logs_export ───
 // القوايم CSV، والفلتر الفاضي = مش مبعوت أصلاً (يعني «الكل»). الفلتر الزمني بحدود يوم القاهرة الحقيقية (UTC ISO).
-function logParams() {
-  const p = {};
-  const emps = [...msState.logEmp.selected];
-  const upd  = [...msState.logUpdType.selected];
-  if (emps.length)             p.employees = emps.join(',');
-  if (upd.length)              p.updTypes  = upd.join(',');
-  if (logFilters.search.trim()) p.search   = logFilters.search.trim();
-  if (logFilters.dateFrom)     p.tsFrom    = cairoDayBoundsUTC(logFilters.dateFrom).start;
-  if (logFilters.dateTo)       p.tsTo      = cairoDayBoundsUTC(logFilters.dateTo).end;
-  for (const [key, listK, minK, maxK] of [['logCostBefore', 'before', 'beforeMin', 'beforeMax'], ['logCostAfter', 'after', 'afterMin', 'afterMax']]) {
-    const st = msState[key];
-    if (st.mode === 'range') {
-      if (st.rangeFrom !== '') p[minK] = st.rangeFrom;
-      if (st.rangeTo   !== '') p[maxK] = st.rangeTo;
-    } else if (st.selected.size) p[listK] = [...st.selected].join(',');
-  }
-  return p;
+function logParams({ dateFrom, dateTo, ...params } = logTable.params()) {
+  if (dateFrom) params.tsFrom = cairoDayBoundsUTC(dateFrom).start;
+  if (dateTo) params.tsTo = cairoDayBoundsUTC(dateTo).end;
+  return params;
 }
 
-function logSortParams() {
-  const st = sortState.log;
-  return st.key ? { sortBy: st.key, sortDir: st.dir } : {};
-}
-
-// أي تغيير في أي فلتر/ترتيب → صفحة ١ + بانر التصدير يتمسح
-function onLogFilterChange() { logCurrentPage = 1; clearExportWarn(); fetchLog(); }
 function clearExportWarn() {
   const w = document.getElementById('logExportWarn');
   if (w) { w.style.display = 'none'; w.innerHTML = ''; }
 }
 
-async function loadLog() {
-  const body = document.getElementById('logBody');
-  body.innerHTML = '<tr><td colspan="9"><div class="log-empty"><div class="loading-spinner"></div><p style="margin-top:8px;font-size:12px;">جاري التحميل...</p></div></td></tr>';
-  try {
-    // قوايم الفلاتر — الموظفين + قيم التكلفة المميّزة من السجل كله (مش من الصفحة الحالية بس)
-    const [emps, vals, grand] = await Promise.all([
-      apiGet('get_employees'), apiGet('get_log_values'), apiGet('get_logs_count'),
-    ]);
-    msState.logEmp.items = (emps.employees || []).map(e => ({ value: e.username, label: e.display_name }));
-    logGrandTotal = grand.total || 0;
-    buildLogMsItems(vals);
-    logLoaded = true;
-    logCurrentPage = 1;
-    await fetchLog();
-  } catch (e) {
-    body.innerHTML = `<tr><td colspan="9"><div class="log-empty">⚠️ ${esc(e.message)}</div></td></tr>`;
-    document.getElementById('logTotalCount').textContent = '—';
-  }
-}
-
-async function fetchLog() {
-  const seq = ++logFetchSeq;
-  const base = logParams();
-  try {
-    // الصفحة والعدّ بالتوازي بنفس الفلاتر بالظبط
-    const [pageData, countData] = await Promise.all([
-      apiGet('get_logs', { ...base, ...logSortParams(), limit: LOG_PAGE_SIZE, offset: (logCurrentPage - 1) * LOG_PAGE_SIZE }),
-      apiGet('get_logs_count', base),
-    ]);
-    if (seq !== logFetchSeq) return;   // رد أقدم من آخر طلب
-    if (!pageData.ok) throw new Error(pageData.error || 'خطأ في جلب السجل');
-    logRows = pageData.entries || [];
-    logTotalCount = countData.total || 0;
-    document.getElementById('logTotalCount').textContent = (logGrandTotal ?? logTotalCount).toLocaleString('en-US');
-    updateLogFilterIconState();
-    renderLog(logRows);
-    renderPagination();
-  } catch (e) {
-    if (seq !== logFetchSeq) return;
-    document.getElementById('logBody').innerHTML = `<tr><td colspan="9"><div class="log-empty">⚠️ ${esc(e.message)}</div></td></tr>`;
-  }
-}
-
-function renderPagination() {
-  const totalPages = Math.max(1, Math.ceil(logTotalCount / LOG_PAGE_SIZE));
-  document.getElementById('paginationRow').style.display = logTotalCount > LOG_PAGE_SIZE ? 'flex' : 'none';
-  document.getElementById('pageInfo').textContent = `صفحة ${logCurrentPage.toLocaleString('en-US')} من ${totalPages.toLocaleString('en-US')}`;
-  document.getElementById('btnPrevPage').disabled = logCurrentPage <= 1;
-  document.getElementById('btnNextPage').disabled = logCurrentPage >= totalPages;
-}
-function goPage(dir) {
-  const totalPages = Math.max(1, Math.ceil(logTotalCount / LOG_PAGE_SIZE));
-  const next = logCurrentPage + dir;
-  if (next < 1 || next > totalPages) return;
-  logCurrentPage = next;
-  fetchLog();
-}
-
-// ─── §LOG-JS::buildLogMsItems — قوائم فلاتر السجل ───
-function buildLogMsItems(vals) {
-  msState.logUpdType.items = [
-    { value: 'up',   label: '⬆ زيادة التكلفة' },
-    { value: 'down', label: '⬇ خفض التكلفة'  },
-    { value: 'same', label: 'بدون تغيير' },
+// §LOG-JS::buildLogMsItems — قوائم القيم من السجل كله، والنطاق من عمود الرقم
+function logCostColumns(key, field, label, sort) {
+  return [
+    { key, label: 'التكلفة ' + label, type: 'number', param: [key + 'Min', key + 'Max'], sort,
+      value: e => e[field], html: e => fmtMoney(e[field]) },
+    { key: key + 'List', label: 'قيم ' + label, type: 'list', param: key, items: [],
+      value: e => e[field], html: e => e[field] == null ? '—' :
+        `<button class="act-btn" data-et-act="${key}List">فقط ${esc(e[field])}</button>` },
   ];
-  const toItems = (arr) => (arr || []).map(v => ({ value: String(v), label: Number(v).toLocaleString('en-US'), mono: true }));
-  msState.logCostBefore.items = toItems(vals && vals.before);
-  msState.logCostAfter.items  = toItems(vals && vals.after);
-  LOG_MS_KEYS.forEach(k => {
-    const valid = new Set(msState[k].items.map(it => it.value));
-    [...msState[k].selected].forEach(v => { if (!valid.has(v)) msState[k].selected.delete(v); });
-    msRenderList(k);
-  });
-  renderChips();
 }
 
-function onLogSearchInput() {
-  toggleSearchActiveState(document.getElementById('logSearch'));
-  logFilters.search = document.getElementById('logSearch').value;
-  clearTimeout(logDebounce);
-  logDebounce = setTimeout(() => { updateLogFilterIconState(); onLogFilterChange(); }, 400);   // debounce 400ms
-}
-function onLogDateChange() {
-  logFilters.dateFrom = document.getElementById('logDateFrom').value;
-  logFilters.dateTo   = document.getElementById('logDateTo').value;
-  updateLogFilterIconState();
-  onLogFilterChange();
-}
-function clearLogFilters() {
-  const searchEl = document.getElementById('logSearch');
-  searchEl.value = ''; toggleSearchActiveState(searchEl);
-  logFilters.search = ''; logFilters.dateFrom = ''; logFilters.dateTo = '';
-  document.getElementById('logDateFrom').value = '';
-  document.getElementById('logDateTo').value = '';
-  LOG_MS_KEYS.forEach(k => {
-    msState[k].selected.clear();
-    if ('rangeFrom' in msState[k]) { msState[k].rangeFrom = ''; msState[k].rangeTo = ''; msState[k].mode = 'list'; }
-  });
-  LOG_MS_KEYS.forEach(k => msRenderList(k));
-  document.querySelectorAll('#logFltBody .ms-range-input').forEach(i => i.value = '');
-  document.querySelectorAll('#logFltBody .ms-mode-btn').forEach(b => b.classList.toggle('active', b.id.endsWith('-list')));
-  document.querySelectorAll('#logFltBody .ms-mode-panel').forEach(p => p.classList.toggle('active', p.id.endsWith('-list')));
-  updateLogFilterIconState();
-  renderChips();
-  onLogFilterChange();   // الترتيب بيفضل بعد «مسح كل الفلاتر» (مستقل عن الفلاتر)
+const logTable = window.EcoTable({
+  mount: '#logMount', id: 'pccLog', mode: 'server', pageSize: LOG_PAGE_SIZE,
+  actionsHtml: `
+        <button class="act-btn" onclick="event.stopPropagation(); loadLog();">↺ تحديث</button>
+        <button class="act-btn export" id="logExportBtn" onclick="event.stopPropagation(); exportLogXLSX();">⬇ تصدير .xlsx</button>`,
+  onAction: (key, row) => {
+    if (key === 'beforeList' || key === 'afterList') {
+      logTable.setFilter(key, [String(key === 'beforeList' ? row.value_before : row.value_after)]);
+    }
+  },
+  columns: [
+    { key: 'date', label: 'التاريخ', type: 'date', param: ['dateFrom', 'dateTo'], sort: 'date',
+      value: e => e.timestamp, html: e => e.timestamp ? esc(formatDate(e.timestamp)) : '—' },
+    { key: 'time', label: 'الوقت', sort: 'time', html: e => e.timestamp ? esc(formatTimeOnly(e.timestamp)) : '—' },
+    { key: 'employee', label: 'الموظف', type: 'list', param: 'employees', items: [], sort: 'employee',
+      html: e => e.employee ? `<span class="log-emp-badge">👤 ${esc(e.employee.replace(/_/g, ' '))}</span>` : '—' },
+    { key: 'sku', label: 'SKU', sort: 'sku', html: logSkuLink },
+    { key: 'product_title', label: 'المنتج', filterLabel: 'اسم المنتج أو SKU', type: 'text', param: 'search', sort: 'productTitle' },
+    ...logCostColumns('before', 'value_before', 'قبل', 'valueBefore'),
+    ...logCostColumns('after', 'value_after', 'بعد', 'valueAfter'),
+    { key: 'updType', label: 'نوع التحديث', type: 'list', param: 'updTypes', items: [
+      { value: 'up',   label: '⬆ زيادة التكلفة' },
+      { value: 'down', label: '⬇ خفض التكلفة'  },
+      { value: 'same', label: 'بدون تغيير' },
+    ], html: e => updateTypeBadge(e.value_before, e.value_after, safeExtra(e.extra).result) },
+    { key: 'result', label: 'النتيجة', sort: 'result', html: e => resultBadge(safeExtra(e.extra).result) },
+  ],
+  // §LOG-JS::filterIconState
+  onFilterChange: clearExportWarn,
+  onRender: () => {
+    document.getElementById('logExportBtn').classList.toggle('enabled', logTable.total() > 0);
+  },
+  async fetch({ params, sort, limit, offset, signal }) {
+    const base = logParams(params);
+    const [page, count] = await Promise.all([
+      apiGet('get_logs', { ...base, ...sort, limit, offset }, signal),
+      apiGet('get_logs_count', base, signal),
+    ]);
+    if (!page.ok || !count.ok || !Array.isArray(page.entries) || count.total == null) throw new Error(page.error || count.error || 'خطأ في جلب السجل');
+    return { rows: page.entries, total: count.total };
+  },
+});
+
+async function loadLog() {
+  logLoaded = true;
+  logTable.reload({ firstPage: true });
+  try {
+    const [emps, vals] = await Promise.all([apiGet('get_employees'), apiGet('get_log_values')]);
+    if (!emps.ok || !vals.ok) throw new Error(emps.error || vals.error || 'تعذّر تحميل قوائم الفلاتر');
+    logTable.setItems('employee', emps.employees.map(e => ({ value: e.username, label: e.display_name || e.username })));
+    for (const key of ['before', 'after']) {
+      logTable.setItems(key + 'List', (vals[key] || []).map(v => ({ value: String(v), label: String(v) })));
+    }
+    logTable.banner('');
+  } catch (err) {
+    logTable.banner(`⚠️ ${esc(err.message)}`);
+  }
 }
 
-// ─── §LOG-JS::filterIconState ───
-function anyLogFilterActive() {
-  const msActive = LOG_MS_KEYS.some(k => msState[k].selected.size > 0 || !!msState[k].rangeFrom || !!msState[k].rangeTo);
-  return msActive || logFilters.search.trim().length > 0 || !!logFilters.dateFrom || !!logFilters.dateTo;
-}
-function updateLogFilterIconState() {
-  const active = anyLogFilterActive();
-  document.getElementById('logFltIcon').classList.toggle('active', active);
-  document.getElementById('logClearBtn').classList.toggle('inactive', !active);
-}
+window.addEventListener('pagehide', () => {
+  if (getSession()) return;
+  editedCost.clear();
+  pccTable.reset();
+  logTable.reset();
+});
 
-// عرض الصفحة الحالية فقط — مفيش فلترة هنا (السيرفر فلتر ورتّب)
-function renderLog(entries) {
-  const body = document.getElementById('logBody');
-  document.getElementById('logFilteredCount').textContent = logTotalCount.toLocaleString('en-US');   // من get_logs_count مش من طول الصفحة
-  document.getElementById('logExportBtn').classList.toggle('enabled', logTotalCount > 0);
-  if (!entries.length) { body.innerHTML = `<tr><td colspan="9"><div class="log-empty">لا توجد نتائج${anyLogFilterActive() ? ' تطابق الفلاتر' : ''}</div></td></tr>`; return; }
-
-  body.innerHTML = entries.map(e => {
-    const employee = e.employee || null, productTitle = e.product_title || null;
-    const before = e.value_before ?? null, after = e.value_after ?? null, timestamp = e.timestamp || null;
-    const result = safeExtra(e.extra).result || null;
-    const empHtml    = employee ? `<span class="log-emp-badge">👤 ${esc(employee.replace(/_/g, ' '))}</span>` : '—';
-    const dateCell   = timestamp ? formatDate(timestamp) : '—';
-    const timeCell   = timestamp ? formatTimeOnly(timestamp) : '—';
-    return `<tr>
-      <td><span class="pcc-num">${esc(dateCell)}</span></td>
-      <td><span class="pcc-num">${esc(timeCell)}</span></td>
-      <td>${empHtml}</td>
-      <td>${logSkuLink(e)}</td>
-      <td>${esc(productTitle) || '—'}</td>
-      <td><span class="pcc-num">${before !== null ? fmtMoney(before) : '—'}</span></td>
-      <td><span class="pcc-num">${after  !== null ? fmtMoney(after)  : '—'}</span></td>
-      <td>${updateTypeBadge(before, after, result)}</td>
-      <td>${resultBadge(result)}</td>
-    </tr>`;
-  }).join('');
-}
 
 async function exportLogXLSX() {
-  if (!logTotalCount) return;
+  if (!logTable.total()) return;
   clearExportWarn();
   try {
     // التصدير مش بيعتمد على الصفحة الحالية — بياخد نفس الفلاتر بس (get_logs_export، سقفه من الـ Worker)

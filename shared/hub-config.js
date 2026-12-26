@@ -45,7 +45,7 @@ const ECO_WORKERS = {
   treasury: { url: 'https://treasury-ledger-worker.ecommoda-dev.workers.dev', min: '1.4.3', label: 'دفتر الخزنة' },
 };
 
-const TOOL_VERSION = 'v1.1.2';                      // الهب كله — مصدر واحد (#24)
+const TOOL_VERSION = 'v1.1.3';                      // الهب كله — مصدر واحد (#24)
 
 // 🔴 **مفتاح سر مجموعة `management_ops` — مجموعة مستقلة عن محطتَي الشحن والمخزن.**
 //    ✅ المكسب: تسريب من جهاز (لقطة شاشة · جهاز مسروق) بيمسّ محطة واحدة بس.
