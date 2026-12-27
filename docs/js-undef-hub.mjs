@@ -3,31 +3,51 @@
 // (`js-undef-check.cjs` بيشتغل على ملف واحد، فأسماء الـ core كانت هتظهر «مش معرّفة» غلط).
 // الاستخدام:  node docs/js-undef-hub.mjs [صفحات…]   (الافتراضي: كل صفحات الهب)
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pages = process.argv.slice(2).length ? process.argv.slice(2) : ['index.html', 'Products-Cost-Check.html', 'Treasury-Ledger.html'];
-// إنذارات كاذبة معروفة من الفاحص: دوال محلية جوّه `core.js` (`pad` · `kk`) · طرق جوّه كائنات (`isBusy` · `fromCache` · `valid`) · hook اختياري بيتنادى بـ`typeof` (`onSettingsSaved`)
-const ALLOW = new Set(['isBusy', 'pad', 'kk', 'onSettingsSaved', 'fromCache', 'valid']);
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hubjs-'));
-let rc = 0;
+const { Linter } = createRequire(import.meta.url)('eslint');
+const linter = new Linter();
+const globals = Object.fromEntries(`
+  window document navigator location history localStorage sessionStorage fetch Headers
+  URL URLSearchParams Blob FileReader AbortController BroadcastChannel setTimeout clearTimeout
+  setInterval clearInterval requestAnimationFrame cancelAnimationFrame alert confirm prompt
+  getComputedStyle Event CustomEvent Element Node Image Audio ResizeObserver crypto performance
+  MutationObserver innerWidth innerHeight FormData
+  atob btoa console ExcelJS
+`.trim().split(/\s+/).map(name => [name, 'readonly']));
+
+// الـ hook اختياري جوّه الفرع المحمي بس. أي استدعاء تاني لنفس الاسم يتفحص عادي.
+function guarded(source, error) {
+  if (error.ruleId !== 'no-undef') return false;
+  const id = source.getNodeByRangeIndex(source.getIndexFromLoc({ line: error.line, column: error.column - 1 }));
+  for (let child = id; child.parent; child = child.parent) {
+    const parent = child.parent;
+    const test = parent.consequent === child ? parent.test
+      : parent.operator === '&&' && parent.right === child ? parent.left : null;
+    if (test?.left?.operator !== 'typeof' || test.left.argument.name !== id.name) continue;
+    if (test.operator === '===' && test.right.value === 'function') return true;
+    if (test.operator === '!==' && test.right.value === 'undefined') return true;
+  }
+  return false;
+}
+
 for (const p of pages) {
-  let html = fs.readFileSync(path.join(ROOT, p), 'utf8');
-  html = html.replace(/<script src="(shared\/[^"]+\.js)"><\/script>/g, (_, f) => `<script>\n${fs.readFileSync(path.join(ROOT, f), 'utf8')}\n</script>`);
-  // `const { apiGet, apiPost } = ecoApi(…)` — الفاحص مابيفهمش destructuring، فبنبسّطها لتصريحين
-  html = html.replace(/const \{ apiGet, apiPost \} = (ecoApi\([^)]*\));/g, 'const apiGet = $1.apiGet;\nconst apiPost = $1.apiPost;');
-  const out = path.join(tmp, p);
-  fs.writeFileSync(out, html);
-  try { execFileSync('node', [path.join(ROOT, 'docs/js-undef-check.cjs'), out], { stdio: 'pipe' }); console.log(`✅ ${p}`); }
-  catch (e) {
-    const text = String(e.stdout || '') + String(e.stderr || '');
-    const names = [...text.matchAll(/•\s+([A-Za-z_$][\w$]*)\(\)/g)].map(m => m[1]);
-    const real = names.filter(n => !ALLOW.has(n));
-    if (real.length) { rc = 1; console.log(`❌ ${p} — ${[...new Set(real)].join(' · ')}\n${text}`); }
-    else console.log(`✅ ${p} (تجاهل إنذارات الفاحص المعروفة: ${[...new Set(names)].join(' · ')})`);
+  const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].map(([, attrs, body]) => {
+    const src = attrs.match(/\bsrc=["'](shared\/[^"'?]+\.js)(?:\?[^"']*)?["']/);
+    return src ? fs.readFileSync(path.join(ROOT, src[1]), 'utf8') : body;
+  });
+  const code = scripts.join('\n;\n');
+  const errors = linter.verify(code, {
+    languageOptions: { sourceType: 'script', globals },
+    rules: { 'no-undef': 'error' },
+  }, { allowInlineConfig: false }).filter(e => !guarded(linter.getSourceCode(), e));
+  if (!errors.length) console.log(`✅ ${p}`);
+  for (const e of errors) {
+    process.exitCode = 1;
+    console.error(`❌ ${p} (combined JS ${e.line}:${e.column}) ${e.message}`);
   }
 }
-fs.rmSync(tmp, { recursive: true, force: true });
-process.exit(rc);
