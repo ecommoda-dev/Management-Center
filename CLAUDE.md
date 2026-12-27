@@ -2,15 +2,19 @@
 
 # مركز الإدارة — Management Center (`Management-Center`)
 
-![version](https://img.shields.io/badge/version-v1.1.4-blue)
+![version](https://img.shields.io/badge/version-v1.1.5-blue)
 
 **بيعمل إيه:** هب واحد لأدوات الإدارة. الموظف بيدخل **مرة واحدة** وبيشتغل على أدواته: **دفتر الخزنة** (`Treasury-Ledger.html`) و**فحص تكلفة المنتجات** (`Products-Cost-Check.html`).
-**الإصدار:** `v1.1.4` — **واحد للهب كله** (`TOOL_VERSION` في `shared/hub-config.js`)
+**الإصدار:** `v1.1.5` — **واحد للهب كله** (`TOOL_VERSION` في `shared/hub-config.js`)
 **التالت** جنب هبّي المخزن (`Warehouse-Operations-Center`) والشحن (`Delivery-COD-Operations-Center`) — **نفس البنية بالحرف**.
 
 > 🔴 **الريبو فيه النُصّين: الواجهة + Worker الدخول** (`index.js` · `wrangler.toml`) — الشكل القياسي (قرار ٨ في `ecommoda-tool-migration-playbook`: أداة = Worker + HTML + ريبو).
 > ⛔ **وWorker الدخول مالوش أي endpoint تشغيلي** — لا تكلفة ولا خزنة. أي أداة جديدة تاخد **Worker بتاعها في ريبوها**.
 > ⚠️ **الأداتين Workers مستقلة في ريبوهاتها** (`Treasury-Ledger` · `Products-Cost-Check`) — **مفيش Promote ليهم من هنا**، وأي تعديل على منطقهم بيتعمل في ريبوهم.
+
+## تمريرة v1.1.5 — «بدون تغيير» (طلب أحمد 27-12-2026)
+
+- ملخص تحديث التكلفة والسجل والتصدير: نتيجة `already` اسمها «بدون تغيير» بدل «متعمل خلاص». صفحة الخزنة ما اتغيّرتش. صفر تعديل Worker.
 
 ## صيانة الهب (26-12-2026)
 
