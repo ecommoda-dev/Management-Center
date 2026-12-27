@@ -380,7 +380,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li>عمود Cost بيعرض التكلفة المسجّلة حالياً على شوبيفاي تحت مربع الإدخال (رقم أزرق واضح بخط بولد، بدون كلمة "Cost:"). اكتب التكلفة الجديدة في المربع نفسه (رقم صحيح بدون كسور) — عمودَي Profit وMargin % بيتحدّثوا لحظياً في نفس الصف: القيمة الجديدة في بادج بحدود زرقاء، ولونها بيتحدد حسب <strong>اتجاه التغيير</strong> (تكلفة أعلى من الحالية = أحمر، تكلفة أقل = أخضر) — والقيمة القديمة تحتها بخط أكبر وBold ومشطوب، لحد ما تعمل "تحديث Bulk".</li>
             <li>صف "النتائج" — عدد النتائج في chip كبير + زرار "🖼️ تحميل كل الصور" + زرار "⬆ تحديث Bulk" — بيبعت كل الصفوف المعدَّلة حالياً (بغض النظر عن أي فلتر شغّال) لشوبيفاي على دفعات.</li>
             <li>بعد التحديث، الجدول بيتحدث تلقائياً (فحص لايف جديد) — أي صف اتصلحت تكلفته بيتغير تصنيفه فوراً، وقوائم الفلاتر بتتبني من جديد من البيانات الطازة.</li>
-            <li>تاب "سجل العمليات": فلاتر (الموظف، نوع التحديث، من/إلى تاريخ، التكلفة قبل، التكلفة بعد، بحث SKU/اسم) + Chips + ترتيب من رأس العمود + صفحات (١٠٠ صف) — <strong>كله server-side</strong> على الـ Worker، فـ"النتائج" بتعدّ المطابق للفلاتر كله مش الصفحة الحالية. عمود "النتيجة" (تم / تم جزئيًا / فشل / مرفوض / خلاص متعمل / «—» لصف قديم) وعمود "نوع التحديث" (⬆ ⬇ بدون تغيير — للصفوف اللي اتنفّذت فعلاً بس). التصدير XLSX من <code>get_logs_export</code> وبيحذّر بانر ثابت لو الملف اتقص عند السقف.</li>
+            <li>تاب "سجل العمليات": فلاتر (الموظف، نوع التحديث، من/إلى تاريخ، التكلفة قبل، التكلفة بعد، بحث SKU/اسم) + Chips + ترتيب من رأس العمود + صفحات (١٠٠ صف) — <strong>كله server-side</strong> على الـ Worker، فـ"النتائج" بتعدّ المطابق للفلاتر كله مش الصفحة الحالية. عمود "النتيجة" (تم / تم جزئيًا / فشل / مرفوض / بدون تغيير / «—» لصف قديم) وعمود "نوع التحديث" (⬆ ⬇ بدون تغيير — للصفوف اللي اتنفّذت فعلاً بس). التصدير XLSX من <code>get_logs_export</code> وبيحذّر بانر ثابت لو الملف اتقص عند السقف.</li>
             <li>بعد "⬆ تحديث Bulk": الدفعات (٢٠ صف) بتتبعت بالتتابع مع شريط تقدّم، والتعديل مقفول أثناءها. كل صف بيرجع بنتيجة من الـ Worker بعد ما شوبيفاي تأكد من التكلفة الجديدة؛ الناجح والجزئي بيتشالوا من الدفعة فورًا، والفاشل بيفضل لإعادة المحاولة، وبتظهر نافذة ملخّص بالأعداد والأسباب.</li>
             <li>الخروج: اضغط اسمك في الهيدر = خروج فوري. وبعد ٦٠ دقيقة بدون أي نشاط بيطلع تحذير ٦٠ ثانية بعدها خروج تلقائي (والبيانات بتتمسح من الشاشة).</li>
           </ol>
@@ -434,7 +434,7 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li>Profit/Margin بيتحدّثوا في الـ DOM مباشرة (بدون إعادة رسم الصف كله) لما تكتب في خانة الـ Cost — عشان الكتابة تفضل سلسة من غير أي وميض، وبدون إعادة تصنيف الصف لقسم تاني إلا بعد Bulk update وفحص لايف جديد. اللون (أخضر/أحمر) بيتحدد من مقارنة القيمة الجديدة بالأصلية مباشرة، مش من إشارة الرقم المطلق.</li>
             <li>صورة المنتج (<code>imageUrl</code>) بتيجي من <code>product.featuredMedia.preview.image.url</code> (<code>featuredImage</code> مُهمَل في 2026-10) في نفس فحص شوبيفاي اللايف — من غير أي طلب Worker إضافي. البطء اللي كان حاصل مع ~1400 صف كان سببه المتصفح بيحمّل كل الصور شبكيًا مرة واحدة عند العرض — اتحل بتأجيل تحميل كل صورة لحد ما المستخدم يدوس عليها (أو يستخدم زرار "تحميل كل الصور" يدويًا).</li>
             <li>قوائم الفلاتر الرقمية (الكمية/السعر/Profit/Margin) بتتبني من القيم الأصلية القادمة من شوبيفاي (مش من <code>editedCost</code>) — عشان القائمة تفضل ثابتة أثناء ما المستخدم بيكتب تكلفة جديدة، وبتتبني من جديد بس بعد فحص لايف جديد.</li>
-            <li>عمود "نوع التحديث" بيتحسب من <code>value_before</code>/<code>value_after</code> للصفوف اللي <code>extra.result</code> بتاعها <code>success</code> (أو صف قديم من غير الحقل) — الفاشل/المرفوض/المتعمل خلاص = «—». والفلتر بنفس القاعدة على الـ Worker.</li>
+            <li>عمود "نوع التحديث" بيتحسب من <code>value_before</code>/<code>value_after</code> للصفوف اللي <code>extra.result</code> بتاعها <code>success</code> (أو صف قديم من غير الحقل) — الفاشل/المرفوض/البدون تغيير = «—». والفلتر بنفس القاعدة على الـ Worker.</li>
             <li>هايبرلينك SKU في سجل العمليات بيقرأ <code>productId</code>/<code>variantId</code> من عمود <code>extra</code> (JSON) اللي بيتسجّل بالفعل وقت <code>bulk_update_cost</code> على الـ Worker — يوديك على الـ variant مباشرة زي الجدول الرئيسي بالظبط، من غير أي طلب Shopify إضافي. لو <code>extra</code> فاضي أو مش قابل للـ parsing (سجلات قديمة قبل هذا التتبع)، بيرجع fallback لصفحة بحث بنفس الـ SKU في شوبيفاي أدمن.</li>
             <li><code>toggleSort(table, key)</code> بيخدم الجدولين: 'pcc' بيرتّب في المتصفح، و'log' بيبعت <code>sortBy/sortDir</code> للـ Worker (مفاتيح <code>data-sort-key</code> = مفاتيح <code>PCC_LOG_SORT</code> حرفيًا). الحالات التلات: تصاعدي/تنازلي/بلا ترتيب.</li>
             <li>الـ Worker (v2.6.0): <code>inventoryItemUpdate</code> بالتلات فحوصات (top-level → <code>userErrors</code> → تأكيد الـ payload + مطابقة التكلفة المُرجَعة للمطلوبة). صف السجل واحد لكل عنصر: <code>cost_update</code> (اتبعت لشوبيفاي: success/error) أو <code>cost_update_rejected</code> (اتوقف قبل أي نداء: rejected/already). فشل D1 بيرجع <code>logged:false</code> ومابيغيّرش نتيجة العملية.</li>
@@ -789,7 +789,7 @@ function updateBulkBtn() {
 // 🔴 `ok: true` من الـ Worker معناها «الطلب اتعالج» مش «اتحدّث» — القراءة الصح من results[].status.
 // 🔴 الصف اللي اتنفّذ بيتنزع سلاحه فورًا (مش بيفضل selected) — الشاشة بعد النجاح شكلها زي قبل الضغط وده وقود الضغطة التانية.
 // 🟠 تقسيم CHUNK + لقطة + قفل (التلاتة تسليم واحد): تقدّم حقيقي، وانقطاع الشبكة بيضيّع مجموعة مش دفعة.
-const RESULT_LABELS = { success: 'تم', warning: 'تم جزئيًا', error: 'فشل', rejected: 'مرفوض', already: 'خلاص متعمل' };
+const RESULT_LABELS = { success: 'تم', warning: 'تم جزئيًا', error: 'فشل', rejected: 'مرفوض', already: 'بدون تغيير' };
 const resultLabel = (v) => RESULT_LABELS[v] || '—';   // '—' = ما اتحاولش وبس (صف قديم من غير extra.result)
 
 function setUpdateLock(on) {
@@ -846,7 +846,7 @@ async function bulkUpdate() {
         if (r.logged === false) notLogged++;
         const row = rowsById.get(u.variantId);
         if (status === 'success' || status === 'warning' || status === 'already') {
-          // اتنفّذ/متعمل خلاص: نزع السلاح فورًا + تحديث القيمة المحلية — إعادة الاستعلام مابتنزعهاش
+          // اتنفّذ/بدون تغيير: نزع السلاح فورًا + تحديث القيمة المحلية — إعادة الاستعلام مابتنزعهاش
           editedCost.delete(u.variantId);
           if (row) row.cost = u.newCost;
           const inp = document.getElementById(`cost-${u.variantId}`);
@@ -882,7 +882,7 @@ function showBulkSummary(t, problems, notLogged, aborted, notSent) {
   const body = document.getElementById('bulkSummaryBody');
   const badge = (cls, label, n) => `<span class="res-badge res-${cls}">${label}: ${n.toLocaleString('en-US')}</span>`;
   let html = `<div class="bulk-sum-grid">
-    ${badge('success', 'تم ✓', t.success)}${badge('already', 'متعمل خلاص ℹ️', t.already)}
+    ${badge('success', 'تم ✓', t.success)}${badge('already', 'بدون تغيير ℹ️', t.already)}
     ${badge('warning', 'تم جزئيًا ⚠', t.warning)}
     ${badge('error', 'فشل ✗', t.error)}${badge('rejected', 'مرفوض', t.rejected)}</div>`;
   if (aborted) html += `<div class="export-warn" style="display:block">⚠️ الاتصال انقطع في نص الدفعة: ${esc(aborted)} — <strong>${notSent}</strong> عنصر ما اتبعتوش. راجع تاب السجل قبل ما تعيد المحاولة (آخر مجموعة ممكن تكون اتنفّذت).</div>`;
@@ -893,7 +893,7 @@ function showBulkSummary(t, problems, notLogged, aborted, notSent) {
   body.innerHTML = html;
   document.getElementById('bulkSummaryOverlay').classList.add('open');
   const total = t.success + t.warning + t.already + t.error + t.rejected + notSent;
-  showToast(`تم ${t.success} · تحذير ${t.warning} · متعمل خلاص ${t.already} · فشل ${t.error + t.rejected} (من ${total})`,
+  showToast(`تم ${t.success} · تحذير ${t.warning} · بدون تغيير ${t.already} · فشل ${t.error + t.rejected} (من ${total})`,
     (t.warning || t.error || t.rejected || aborted || notLogged) ? 'warning' : 'success', 5000);
 }
 </script>
@@ -910,7 +910,7 @@ let logLoaded       = false;
 
 // ─── §LOG-JS::computeUpdateType — بيتحسب من قبل/بعد، **بس** لصف اتنفّذ فعلاً (success أو warning أو صف قديم بلا result) ───
 function computeUpdateType(before, after, result) {
-  if (result && result !== 'success' && result !== 'warning') return { key: 'same', label: '—' };   // فشل/مرفوض/متعمل خلاص = التكلفة ماتغيّرتش
+  if (result && result !== 'success' && result !== 'warning') return { key: 'same', label: '—' };   // فشل/مرفوض/بدون تغيير = التكلفة ماتغيّرتش
   if (before === null || before === undefined || after === null || after === undefined) return { key: 'same', label: '—' };
   if (after > before) return { key: 'up',   label: '⬆ زيادة التكلفة' };
   if (after < before) return { key: 'down', label: '⬇ خفض التكلفة'  };
