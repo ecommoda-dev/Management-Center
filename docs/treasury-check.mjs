@@ -34,7 +34,7 @@ for (const [oid, nm, cc, type] of [['1', '#63798', 2800, 'payment'], ['2', '#638
 const errors = []; let failures = 0;
 const check = (name, ok, extra = '') => { console.log(`${ok ? '✅' : '❌'} ${name}${extra ? ' — ' + extra : ''}`); if (!ok) failures++; };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errors.push('console: ' + m.text()); });
@@ -138,15 +138,16 @@ if (shots) await page.screenshot({ path: `${shots}/04-order.png`, fullPage: true
 await page.click('#tabPending'); await page.waitForFunction(() => document.querySelector('#daySessions .empty-box')?.innerText.includes('اتسجّلت'));
 check('كل الأيام المعلّقة: فاضي بعد التأكيد', (await page.locator('#daySessions').innerText()).includes('اتسجّلت'));
 await page.click('#tabAlerts'); await page.waitForSelector('#alertsList .empty-box, #alertsList table');
-await page.click('#tabLog'); await page.waitForSelector('#logBody tr');
-await page.waitForFunction(() => document.querySelector('#logCount').textContent !== '—');
-check('سجل العمليات: فيه صفوف (تأكيد + محاولة بفرق + تصحيح)', Number((await page.locator('#logCount').innerText()).replace(/,/g, '')) >= 3);
-await page.click('#msTypeWrap .ms-btn'); await page.click('#msPanel-type input[value="confirm_mismatch"]');
-check('فلتر النوع: القايمة فضلت مفتوحة بعد الاختيار', await page.locator('#msPanel-type.open').count() === 1);
-await page.click('#msPanel-type input[value="entry_reversed"]');
-check('…وبتقبل اختيار تاني', await page.locator('#msPanel-type input:checked').count() === 2);
-await page.waitForFunction(() => document.querySelector('#logCount').textContent === '2');
-check('فلتر النوع بيتبعت للسيرفر (النتائج = 2)', (await page.locator('#logCount').innerText()) === '2');
+await page.click('#tabLog');
+// v1.2.0 (EcoTable وضع server): العدّ من `logTable.total()`، والفلتر بـ `setFilter` بيتبعت `types` للـ Worker زي القديم
+await page.waitForFunction(() => logTable.total() != null && !logTable.root.classList.contains('et-loading'));
+check('سجل العمليات: فيه صفوف (تأكيد + محاولة بفرق + تصحيح)', await page.evaluate(() => logTable.total()) >= 3);
+check('سجل العمليات: الصفوف مرسومة في الجدول', await page.locator('#logMount tbody tr').count() >= 3);
+const typesSent = page.waitForResponse(r => r.url().includes('get_logs_count') && r.url().includes('types='));
+await page.evaluate(() => logTable.setFilter('type', ['confirm_mismatch', 'entry_reversed']));
+await typesSent;
+await page.waitForFunction(() => logTable.total() === 2 && !logTable.root.classList.contains('et-loading'));
+check('فلتر النوع (اختيارين) بيتبعت للسيرفر (النتائج = 2)', await page.evaluate(() => logTable.total()) === 2);
 if (shots) await page.screenshot({ path: `${shots}/05-log.png`, fullPage: true });
 
 // خروج بلا تأكيد + مسح الشاشة

@@ -14,7 +14,7 @@
 //      switchMainTab · finishLogin · runDiag · renderTable · applySort · sortConfig · msState · msToggle
 //      · anyFilterActive · clearAllFilters
 //
-// skills: html-builder v9.1.1 · worker-builder v4.2.0 · constants v6.0.1
+// skills: html-builder v10.7.0 · worker-builder v4.2.0 · constants v6.0.1
 // ══════════════════════════════════════════════════════════════
 
 // ══════════════════════════════════════════════════════════════
@@ -45,7 +45,7 @@ const ECO_WORKERS = {
   treasury: { url: 'https://treasury-ledger-worker.ecommoda-dev.workers.dev', min: '1.4.3', label: 'دفتر الخزنة' },
 };
 
-const TOOL_VERSION = 'v1.1.5';                      // الهب كله — مصدر واحد (#24)
+const TOOL_VERSION = 'v1.2.0';                      // الهب كله — مصدر واحد (#24)
 
 // 🔴 **مفتاح سر مجموعة `management_ops` — مجموعة مستقلة عن محطتَي الشحن والمخزن.**
 //    ✅ المكسب: تسريب من جهاز (لقطة شاشة · جهاز مسروق) بيمسّ محطة واحدة بس.
