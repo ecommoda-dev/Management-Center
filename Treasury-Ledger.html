@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- skills: html-builder v9.1.1 · worker-builder v4.2.0 · constants v6.0.1 — 29-11-2026 -->
+<!-- skills: html-builder v10.7.0 · worker-builder v4.2.0 · constants v6.0.1 — 28-12-2026 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دفتر الخزنة — مركز الإدارة</title>
@@ -12,6 +12,9 @@
 <!-- 🔴 قاعدة الأسبقية: الـ shell أولاً، وستايل الصفحة بعده وبيغلب -->
 <link rel="stylesheet" href="shared/core.css">
 <link rel="stylesheet" href="shared/hub.css">
+<!-- محرّك الجدول EcoTable — نفس نسخة `shared/` اللي صفحة التكلفة بتحمّلها (sync.mjs) -->
+<link rel="stylesheet" href="shared/table.css?v=1.0.0">
+<script src="shared/table.js?v=1.0.0"></script>
 <style>
 /* ══════════════════════════════════════════════════════════════
    §STYLES — Treasury-Ledger.html بس
@@ -77,8 +80,6 @@
 .btn-red:hover:not(:disabled) { background: var(--red-dark); border-color: var(--red-dark); color: var(--on-accent); }
 .btn-ghost { background: transparent; }
 .btn-sm { padding: 5px 11px; font-size: 12px; }
-.clear-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid var(--red-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 600; color: var(--red); background: var(--red-light); cursor: pointer; transition: all .15s; white-space: nowrap; }
-.clear-btn:hover { background: var(--red); color: var(--on-accent); border-color: var(--red); }
 
 /* لوحات */
 .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 12px; }
@@ -308,38 +309,14 @@ table.dt tr.xs td { background: var(--amber-light); }
 .sum-cell .k { font-size: 11px; color: var(--text-secondary); font-weight: 700; }
 .sum-cell .v { font-size: 16px; font-weight: 800; font-family: var(--font-mono); direction: ltr; text-align: right; }
 
-/* multi-select (checkbox dropdown) */
-.ms-wrap { position: relative; display: inline-block; }
-.ms-btn { display: flex; align-items: center; gap: 6px; padding: 6px 12px; height: 34px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); font-family: inherit; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; min-width: 150px; justify-content: space-between; }
-.ms-btn:hover, .ms-btn.open { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-.ms-btn.has-sel { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-light); }
-.ms-panel { position: absolute; top: calc(100% + 4px); right: 0; z-index: 200; min-width: 220px; max-height: 320px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: 0 4px 20px rgba(0,0,0,.12); padding: 6px; display: none; }
-.ms-panel.open { display: block; }
-.ms-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-.ms-item:hover { background: var(--surface-2); }
-.ms-item input { accent-color: var(--accent); width: 14px; height: 14px; }
-.ms-ftr-top { padding: 2px 2px 6px; }
-.chips-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; }
-.chips-label { font-weight: 700; color: var(--text-secondary); }
-
-/* فلتر الفترة السريعة */
-.pr-wrap { position: relative; }
-.pr-menu { position: absolute; top: calc(100% + 4px); right: 0; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: 0 4px 20px rgba(0,0,0,.12); z-index: 200; min-width: 180px; padding: 4px; display: none; }
-.pr-menu.open { display: block; }
-.pr-item { padding: 7px 12px; font-size: 12.5px; font-weight: 600; border-radius: 6px; cursor: pointer; }
-.pr-item:hover { background: var(--surface-2); }
-.pr-item.active { background: var(--accent-light); color: var(--accent); }
-.pr-sep { height: 1px; background: var(--border); margin: 3px 4px; }
-
-/* سجل العمليات */
-.th-sort { cursor: pointer; user-select: none; }
-.th-sort:hover { color: var(--accent); }
-.th-sort .arr { color: var(--accent); font-size: 10px; margin-inline-start: 4px; }
-.pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-.pager .info { font-size: 13px; color: var(--text-secondary); font-family: var(--font-mono); padding: 0 8px; }
+/* §STYLES — أزرار شريط EcoTable (سجل العمليات) */
+.act-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; transition: all .15s; white-space: nowrap; height: 34px;
+  border: 1px solid var(--green-border); color: var(--green); background: var(--green-light); }
+.act-btn:hover { background: var(--green); color: var(--on-accent); }
+.act-btn.export { opacity: .5; pointer-events: none; }
+.act-btn.export.enabled { opacity: 1; pointer-events: all; }
 .export-warn { margin: 0 0 12px; padding: 10px 14px; border-radius: 9px; background: var(--amber-light); border: 1px solid var(--amber); color: var(--amber-dark); font-size: 13px; font-weight: 600; line-height: 1.7; }
-.results-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.results-count { background: var(--surface); border: 2px solid var(--border-strong); border-radius: var(--radius-sm); padding: 2px 12px; font-family: var(--font-mono); font-size: 16px; font-weight: 800; }
 .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 8px; }
 .log-note { max-width: 420px; white-space: normal; }
 
@@ -442,7 +419,7 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
     <div class="bar-row" style="margin-top:10px;align-items:flex-end">
       <div><span class="field-label">من</span><input type="date" class="inp" id="stFrom" disabled /></div>
       <div><span class="field-label">لحد (شامل)</span><input type="date" class="inp lockable" id="stTo" onclick="openPicker(this)" onchange="resetSettlePreview()" /></div>
-      <div><span class="field-label">PIN بتاعك</span><input type="password" class="inp lockable" id="stPin" inputmode="numeric" maxlength="4" autocomplete="off" style="width:110px" oninput="resetSettlePreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();previewSettle()}" /></div>
+      <div><span class="field-label">الرقم السري بتاعك</span><input type="password" class="inp lockable" id="stPin" inputmode="numeric" maxlength="4" autocomplete="off" style="width:110px" oninput="resetSettlePreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();previewSettle()}" /></div>
       <button class="btn btn-sm lockable" id="stPreviewBtn" onclick="previewSettle()">معاينة</button>
       <button class="btn btn-primary btn-sm lockable" id="stRunBtn" data-dis="1" disabled onclick="runSettle()">تنفيذ التسوية</button>
       <span class="grow"></span>
@@ -500,48 +477,11 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
 </div>
 
 <!-- ───────── §LOG ───────── -->
+<!-- سجل العمليات على محرّك الجدول EcoTable (وضع server — Standards #60 · table-engine.md):
+     فلاتر رأس العمود + ترتيب + صفحات (١٠٠) + العدّ كلهم على الـ Worker بنفس باراميترات get_logs القديمة. -->
 <div class="tab-panel" id="panelLog">
-  <div class="panel-card">
-    <div class="bar-row" style="align-items:flex-end">
-      <div><span class="field-label">الموظف</span><div class="ms-wrap" id="msEmpWrap"></div></div>
-      <div><span class="field-label">نوع العملية</span><div class="ms-wrap" id="msTypeWrap"></div></div>
-      <div><span class="field-label">بحث (رقم الأوردر أو الملاحظات)</span><input type="text" class="inp" id="logSearch" style="width:230px" oninput="onLogSearchInput()" /></div>
-      <div>
-        <span class="field-label">فترة سريعة</span>
-        <div class="pr-wrap" id="prWrap">
-          <button class="btn btn-sm" id="prBtn" onclick="togglePresetMenu(event)" style="height:38px"><span id="prLabel">⚡ اختار فترة</span> ▾</button>
-          <div class="pr-menu" id="prMenu"></div>
-        </div>
-      </div>
-      <div><span class="field-label">من تاريخ</span><input type="date" class="inp" id="logDateFrom" onchange="onLogDateInput()" onclick="openPicker(this)" /></div>
-      <div><span class="field-label">إلى تاريخ</span><input type="date" class="inp" id="logDateTo" onchange="onLogDateInput()" onclick="openPicker(this)" /></div>
-      <button class="clear-btn" style="height:38px" onclick="clearLogFilters()">✕ مسح كل الفلاتر</button>
-    </div>
-    <div id="logChips"></div>
-  </div>
   <div class="export-warn" id="logExportWarn" style="display:none"></div>
-  <div class="results-row">
-    <strong>النتائج</strong><span class="results-count" id="logCount">—</span>
-    <span class="grow" style="flex:1"></span>
-    <button class="btn btn-sm" onclick="fetchLog()">↺ تحديث</button>
-    <button class="btn btn-green btn-sm" id="logExportBtn" onclick="exportLogXLSX()">⬇ تصدير .xlsx</button>
-  </div>
-  <div class="panel-card" style="padding:0">
-    <div class="tbl-wrap"><table class="dt" id="logTable"><thead><tr>
-      <th class="th-sort" data-sort-key="date" onclick="toggleLogSort('date')">التاريخ<span class="arr"></span></th>
-      <th class="th-sort" data-sort-key="time" onclick="toggleLogSort('time')">الوقت<span class="arr"></span></th>
-      <th class="th-sort" data-sort-key="employee" onclick="toggleLogSort('employee')">الموظف<span class="arr"></span></th>
-      <th>النوع</th>
-      <th class="th-sort" data-sort-key="orderName" onclick="toggleLogSort('orderName')">الأوردر<span class="arr"></span></th>
-      <th>التفاصيل</th>
-      <th class="th-sort" data-sort-key="result" onclick="toggleLogSort('result')">النتيجة<span class="arr"></span></th>
-    </tr></thead><tbody id="logBody"><tr><td colspan="7" class="empty-box">اضغط تحديث لتحميل السجل</td></tr></tbody></table></div>
-  </div>
-  <div class="pager" id="logPager" style="display:none">
-    <button class="btn btn-sm" id="pgPrev" onclick="goPage(-1)">→ السابق</button>
-    <span class="info" id="pgInfo"></span>
-    <button class="btn btn-sm" id="pgNext" onclick="goPage(1)">التالي ←</button>
-  </div>
+  <div id="logMount"></div>
 </div>
 
 </div><!-- /.container -->
@@ -554,7 +494,7 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
       <div class="dlg-lead" id="cfLead"></div>
       <div class="dlg-lines" id="cfLines"></div>
       <div id="cfReasonWrap" style="display:none;margin-top:10px"><span class="field-label" id="cfReasonLabel">سبب التصحيح (اختياري)</span><input type="text" class="inp" id="cfReason" style="width:100%" maxlength="120" /></div>
-      <div id="cfPinWrap" style="display:none;margin-top:10px"><span class="field-label">PIN بتاعك</span><input type="password" class="inp" id="cfPin" inputmode="numeric" maxlength="4" autocomplete="off" style="width:110px" /></div>
+      <div id="cfPinWrap" style="display:none;margin-top:10px"><span class="field-label">الرقم السري بتاعك</span><input type="password" class="inp" id="cfPin" inputmode="numeric" maxlength="4" autocomplete="off" style="width:110px" /></div>
     </div>
     <div class="eco-modal-ftr">
       <button class="btn" id="cfCancel">رجوع</button>
@@ -599,7 +539,16 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
     <div class="eco-modal-hdr"><span>📋 سجل التحديثات</span><button class="modal-close-x" onclick="closeChangelog()">✕</button></div>
     <div class="eco-modal-body">
       <div class="cl-version-block">
-        <div class="cl-version-row"><span class="cl-ver-badge" id="clLatestVerBadge"></span><span class="cl-ver-date">29-11-2026</span></div>
+        <div class="cl-version-row"><span class="cl-ver-badge" id="clLatestVerBadge"></span><span class="cl-ver-date">28-12-2026</span></div>
+        <ul class="cl-items">
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span>سجل العمليات: الفلاتر والترتيب بقوا من رأس العمود (▽)، ومعاهم فترات سريعة أكتر وسحب لتغيير عرض العمود.</span></li>
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span>تصدير السجل: التاريخ والوقت في عمودين، والتصدير من غير نتايج بيقول كده بدل ملف فاضي.</span></li>
+          <li class="cl-item"><span class="cl-tag fix">إصلاح</span><span>تاريخ قفل الجلسة الناقصة في التنبيهات بقى بتوقيت القاهرة ومعاه الوقت.</span></li>
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span>خانة التسوية التاريخية والإغلاق اليدوي بقت «الرقم السري بتاعك».</span></li>
+        </ul>
+      </div>
+      <div class="cl-version-block old">
+        <div class="cl-version-row"><span class="cl-ver-badge old">هب v1.0.0</span><span class="cl-ver-date">29-11-2026</span></div>
         <ul class="cl-items">
           <li class="cl-item"><span class="cl-tag new">جديد</span><span>🧭 <b>الأداة بقت صفحة جوّه «مركز الإدارة»</b> (<code>Treasury-Ledger.html</code>) — دخول واحد وسر واحد (مجموعة <code>management_ops</code>) وشِل واحد. منطق الأداة والـ Worker (<code>treasury-ledger-worker</code>) <b>ما اتغيّروش</b>.</span></li>
           <li class="cl-item"><span class="cl-tag change">تغيير</span><span>🔴 <b>سر الـ Worker لازم يتدوّر لقيمة مجموعة <code>management_ops</code></b> (+ Promote) قبل أول استخدام من المركز — قبلها كل نداء <code>401</code>. والمفتاح القديم <code>treasury_ledger_worker_secret</code> بقى مهجور.</span></li>
@@ -766,7 +715,7 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
             <li><code>§CONFIG</code> — بوابة الجلسة (<code>requireSession</code>) + <code>ecoApi(ECO_WORKERS.treasury)</code> (مهلة 90 ث من الـ core) + مساعدات الأداة (<code>MIN_DATE</code> · وقت القاهرة · تنسيق الأرقام)</li>
             <li>الدخول (PIN) والخروج التلقائي (٦٠ دقيقة) والإعدادات وفحص النظام <b>من الـ core المشترك</b> (<code>shared/core.js</code>) وشاشة دخول الهب — مش في الصفحة</li>
             <li><code>§TOOL-JS::confirm</code> — اليوم والجلسات والتأكيد (<code>courierCard</code> · <code>sessionsTable</code> بترتيب وعرض أعمدة · <code>renderConfReg</code> الشريط الجانبي وتحديد المناديب · <code>renderConfBar</code>) · <code>§TOOL-JS::pending</code> · <code>§TOOL-JS::order</code> · <code>§TOOL-JS::alerts</code></li>
-            <li><code>§LOG-JS</code> — سجل العمليات (فلاتر server-side · ترتيب · ترقيم · تصدير بتحذير القص)</li>
+            <li><code>§LOG-JS</code> — سجل العمليات على <code>EcoTable</code> بوضع server (فلاتر رأس العمود · ترتيب · صفحات ١٠٠ · العدّ على الـ Worker) + تصدير بنفس الفلاتر وتحذير القص</li>
           </ul>
           <h4>KEY VARIABLES</h4>
           <ul>
@@ -783,7 +732,7 @@ tr.ord-rev td { color:var(--text-muted); } tr.ord-rev .ord-amt { text-decoration
             <li>عرض أعمدة جدول المندوب محفوظ في <code>localStorage['treasury_ledger_col_widths_v1']</code> (تفضيل واجهة، مش هوية).</li>
             <li>لو المرآة على Shopify فشلت: الدفتر محفوظ، والجلسة تطلع «تم مع تحذير» — استخدم إعادة بناء المرآة.</li>
             <li>فلتر التاريخ في سجل العمليات بيقارن بيوم UTC (العرض بتوقيت القاهرة) — فرق ساعتين/تلات ممكن يظهر على حدود اليوم.</li>
-            <li>سجل العمليات هنا بفلاتر أعلى الجدول (مش أيقونة قمع في رأس كل عمود) — مؤجل للإصدار الجاي.</li>
+            <li>سجل العمليات بفلاتر رأس العمود (▽) — التاريخ (وفترات سريعة) · الموظف · النوع · بحث رقم الأوردر أو الملاحظات. النتيجة والوقت ترتيب بس (الـ Worker مابيفلترهمش)، والنوع من غير ترتيب.</li>
           </ul>
         </div>
       </details>
@@ -819,11 +768,6 @@ let settleAdmins = [];                   // من get_config — مين يقدر 
 // ─── وقت القاهرة — فوق `cairoParts` بتاعة الـ core (اللي بترجّع null على تاريخ باظ) ───
 function cairoDateStr(d = new Date()) { return cairoDayStr(d); }
 function addDays(s, n) { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
-function pad2(n) { return String(n).padStart(2, '0'); }
-function ampm12(p) { let h = +p.hour; const s = h >= 12 ? 'م' : 'ص'; h = h % 12 || 12; return `${pad2(h)}:${p.minute} ${s}`; }
-function safeParts(iso) { return cairoParts(iso); }   // حارس Invalid Date: الـ core بيرجّع null
-// تنسيق التصدير بتاع الأداة (تاريخ + وقت في خانة واحدة) — مختلف عن `formatDateForExport` بتاعة الـ core (تاريخ بس)
-function tlExportDateTime(iso) { const p = safeParts(iso); return p ? `${p.day}/${p.month}/${p.year} ${ampm12(p)}` : ''; }
 // رابط الأوردر بنص «#رقم» — الـ core مابيضيفش `#` ولا بيشيل الحروف من الـ ID
 function tlOrderLink(orderNumber, orderId) {
   const label = esc(String(orderNumber).startsWith('#') ? orderNumber : `#${orderNumber}`);
@@ -888,7 +832,7 @@ function switchMainTab(tab) {
     if (changed || !tabLoaded.confirm) reloadConfirmView();
   }
   if (tab === 'alerts') loadAlerts();
-  if (tab === 'log' && !tabLoaded.log) { initLogControls(); fetchLog(); }
+  if (tab === 'log' && !tabLoaded.log) loadLog();
 }
 
 const stickyWrap = document.getElementById('stickyWrap');
@@ -964,7 +908,7 @@ async function doRefresh() {
   try {
     if (currentTab === 'confirm' || currentTab === 'pending') await reloadConfirmView();
     else if (currentTab === 'alerts') await loadAlerts();
-    else if (currentTab === 'log') await fetchLog();
+    else if (currentTab === 'log') await loadLog();
     else if (currentTab === 'order' && lastOrderQuery) await lookupOrder(lastOrderQuery);
   } finally { setRefreshing(false); }
 }
@@ -1022,7 +966,7 @@ function askConfirm({ header, lead, lines = [], okLabel = 'تأكيد', okClass 
     document.addEventListener('keydown', onKey, true);
     ok.onclick = () => {
       if (withReason && reasonRequired && ri.value.trim().length < 3) { showToast('اكتب السبب (٣ حروف على الأقل)', 'warning'); ri.focus(); return; }
-      if (withPin && !/^\d{4}$/.test(pi.value.trim())) { showToast('اكتب الـ PIN بتاعك (4 أرقام)', 'warning'); pi.focus(); return; }
+      if (withPin && !/^\d{4}$/.test(pi.value.trim())) { showToast('اكتب الرقم السري بتاعك (4 أرقام)', 'warning'); pi.focus(); return; }
       done(true);
     };
     cancel.onclick = () => done(false);
@@ -1606,7 +1550,7 @@ function resetSettlePreview() {
 function settleInputs() {
   const to = document.getElementById('stTo').value, pin = document.getElementById('stPin').value.trim();
   if (!to || to < MIN_DATE || to >= cairoDateStr()) { showToast('اختار «لحد» يوم قبل النهارده', 'warning'); return null; }
-  if (!/^\d{4}$/.test(pin)) { showToast('اكتب الـ PIN بتاعك (4 أرقام)', 'warning'); return null; }
+  if (!/^\d{4}$/.test(pin)) { showToast('اكتب الرقم السري بتاعك (4 أرقام)', 'warning'); return null; }
   return { from: MIN_DATE, to, pin };
 }
 function stProgress(done, total, label) {
@@ -1968,7 +1912,7 @@ function renderClosedAlerts(closed) {
   return `<details class="panel-card" style="margin-top:12px;padding:0"><summary style="padding:12px 16px;cursor:pointer;font-weight:600">اتقفلت يدويًا (${closed.length})</summary>
     <div class="tbl-wrap"><table class="dt"><thead><tr><th>اليوم</th><th>المندوب</th><th class="num">المتوقع</th><th>التفاصيل</th><th>اتقفلت بواسطة</th><th>السبب</th><th></th></tr></thead><tbody>
     ${closed.map(a => `<tr><td>${esc(dmy(a.day))}</td><td>${esc(a.courier || '—')}</td><td class="num">${fmtNum(a.expected)}</td><td class="log-note">${esc(a.detail)}</td>
-      <td>${esc(employeeDisplayName(a.closedBy))}<div class="log-note">${esc(String(a.closedAt || '').slice(0, 10))}</div></td><td class="log-note">${esc(a.reason || '—')}</td>
+      <td>${esc(employeeDisplayName(a.closedBy))}<div class="log-note">${a.closedAt ? esc(formatDateTime(a.closedAt)) : ''}</div></td><td class="log-note">${esc(a.reason || '—')}</td>
       <td><div class="bar-row" style="gap:6px;flex-wrap:nowrap"><button class="btn btn-sm" onclick="openDay('${esc(a.day)}')">فتح اليوم</button>${isSettleAdmin() ? `<button class="btn btn-sm lockable" onclick="ackIncomplete('${esc(a.batchId)}', true)">إعادة فتح</button>` : ''}</div></td></tr>`).join('')}
     </tbody></table></div></details>`;
 }
@@ -2037,8 +1981,13 @@ function renderCompare(bad, counts, stopped) {
 function gotoOrder(name) { if (isUpdating) return; document.getElementById('orderQ').value = name; switchMainTab('order'); lookupOrder(name); }
 
 // ══════════════════════════════════════════════════════
-// §LOG-JS — سجل العمليات (فلاتر server-side · ترتيب · ترقيم · تصدير)
+// §LOG-JS — سجل العمليات على EcoTable (وضع server · Standards #60)
 // ══════════════════════════════════════════════════════
+// ⛔ مفيش فلترة ولا ترتيب على الصفحة في المتصفح — الـ Worker بيفلتر ويرتّب ويعدّ (get_logs · get_logs_count)،
+//    والتصدير بياخد نفس فلاتر الشاشة بالظبط (`logTable.params()` → get_logs_export).
+// ⚠️ الباراميترات هي هي اللي الواجهة القديمة كانت بتبعتها (employees · types · search · dateFrom/dateTo · sortBy/sortDir) —
+//    صفر تغيير Worker. و`sort` = مفتاح `LOG_SORT_COLUMNS` في الـ Worker حرفيًا (النوع مالوش ترتيب هناك، فمن غير ترتيب).
+// ⚠️ `dateFrom/dateTo` الـ Worker بيقارنهم بتاريخ UTC (`substr(timestamp,1,10)`) — نفس السلوك القديم، مكتوب في الـ Worker.
 const LOG_PAGE_SIZE = 100;
 const LOG_TYPES = [
   ['session_confirmed', 'تأكيد جلسة'], ['confirm_mismatch', 'محاولة بفرق'], ['session_already_confirmed', 'متأكدة قبل كده'],
@@ -2047,159 +1996,78 @@ const LOG_TYPES = [
   ['incomplete_acked', 'إغلاق جلسة ناقصة'], ['incomplete_ack_revoked', 'إعادة فتح جلسة ناقصة'],
 ];
 const TYPE_LABEL = Object.fromEntries(LOG_TYPES);
-let logPage = 1, logTotal = 0, logSearchTimer = null, logSort = { key: null, dir: null }, logPreset = '';
-const ms = { emp: { sel: new Set(), opts: [], label: 'كل الموظفين' }, type: { sel: new Set(), opts: [], label: 'كل العمليات' } };
 
-function initLogControls() {
-  ms.emp.opts = Object.keys(EMP_NAMES).map(u => [u, EMP_NAMES[u]]);
-  ms.type.opts = LOG_TYPES;
-  buildMs('emp', 'msEmpWrap'); buildMs('type', 'msTypeWrap');
-  buildPresetMenu();
-  tabLoaded.log = true;
+function logResultBadge(e) {
+  const res = safeExtra(e.extra).result;   // صف قديم من غير result = «—» مش «✓» (Step 3C)
+  return res ? `<span class="badge ${RESULT_BADGE[res] || 'badge-neutral'}">${esc(resultLabel(res))}</span>` : '<span class="badge badge-neutral">—</span>';
 }
-function buildMs(key, wrapId) {
-  const m = ms[key];
-  document.getElementById(wrapId).innerHTML =
-    `<button class="ms-btn" id="msBtn-${key}" onclick="toggleMs('${key}', event)"><span id="msLbl-${key}">${esc(m.label)}</span><span>▾</span></button>
-     <div class="ms-panel" id="msPanel-${key}" onclick="event.stopPropagation()">
-       <div class="ms-ftr-top"><button class="clear-btn" onclick="msClear('${key}')">✕ مسح الاختيار</button></div>
-       ${m.opts.map(([v, l]) => `<label class="ms-item"><input type="checkbox" value="${esc(v)}" onchange="msToggle('${key}', this)" ${m.sel.has(v) ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}
-     </div>`;
-  msSync(key);
+function logNotes(e) {
+  const x = safeExtra(e.extra);
+  const extra = Array.isArray(x.mirrorFailed) && x.mirrorFailed.length ? ` · ⚠️ مرآة فاشلة على ${x.mirrorFailed.length} أوردر` : '';
+  return `<span class="log-note">${esc(e.notes || '')}${esc(extra)}</span>`;
 }
-function toggleMs(key, e) {
-  e.stopPropagation();
-  const p = document.getElementById(`msPanel-${key}`), willOpen = !p.classList.contains('open');
-  closeAllMs(); p.classList.toggle('open', willOpen); document.getElementById(`msBtn-${key}`).classList.toggle('open', willOpen);
-}
-function closeAllMs() { document.querySelectorAll('.ms-panel.open').forEach(p => p.classList.remove('open')); document.querySelectorAll('.ms-btn.open').forEach(b => b.classList.remove('open')); }
-function msToggle(key, cb) { const m = ms[key]; cb.checked ? m.sel.add(cb.value) : m.sel.delete(cb.value); msSync(key); onLogFilterChange(); }   // القايمة مابتتبنيش تاني → بتفضل مفتوحة
-function msClear(key) { ms[key].sel.clear(); document.querySelectorAll(`#msPanel-${key} input`).forEach(c => c.checked = false); msSync(key); onLogFilterChange(); }
-function msSync(key) {
-  const m = ms[key], n = m.sel.size;
-  document.getElementById(`msLbl-${key}`).textContent = n ? `${n} محدد` : m.label;
-  document.getElementById(`msBtn-${key}`).classList.toggle('has-sel', n > 0);
-}
-// حارس: الهدف اللي اتشال من الصفحة وقت الضغط مايقفلش القايمة (Standards #32)
-document.addEventListener('click', (e) => {
-  if (!document.contains(e.target)) return;
-  if (!e.target.closest('.ms-wrap')) closeAllMs();
-  if (!e.target.closest('.pr-wrap')) document.getElementById('prMenu')?.classList.remove('open');
+function clearExportWarn() { const w = document.getElementById('logExportWarn'); if (w) { w.style.display = 'none'; w.innerHTML = ''; } }
+function logEmployeeItems() { return Object.keys(EMP_NAMES).map(u => ({ value: u, label: EMP_NAMES[u] })); }
+
+const logTable = window.EcoTable({
+  mount: '#logMount', id: 'tlLog', mode: 'server', pageSize: LOG_PAGE_SIZE,
+  actionsHtml: `
+        <button class="act-btn" onclick="event.stopPropagation(); loadLog();">↺ تحديث</button>
+        <button class="act-btn export" id="logExportBtn" onclick="event.stopPropagation(); exportLogXLSX();">⬇ تصدير .xlsx</button>`,
+  columns: [
+    { key: 'date', label: 'التاريخ', type: 'date', param: ['dateFrom', 'dateTo'], sort: 'date',
+      value: e => e.timestamp, html: e => esc(formatDate(e.timestamp)) },
+    { key: 'time', label: 'الوقت', sort: 'time', html: e => esc(formatTimeOnly(e.timestamp)) },
+    { key: 'employee', label: 'الموظف', type: 'list', param: 'employees', items: [], sort: 'employee',
+      html: e => esc(employeeDisplayName(e.employee)) },
+    { key: 'type', label: 'النوع', type: 'list', param: 'types', items: LOG_TYPES.map(([value, label]) => ({ value, label })),
+      html: e => `<span class="badge badge-info">${esc(TYPE_LABEL[e.type] || e.type)}</span>` },
+    { key: 'orderName', label: 'الأوردر', filterLabel: 'رقم الأوردر أو الملاحظات', type: 'text', param: 'search', sort: 'orderName',
+      html: e => e.order_name ? tlOrderLink(e.order_name, e.order_id) : '—' },
+    { key: 'notes', label: 'التفاصيل', cls: 'et-start', html: logNotes },
+    { key: 'result', label: 'النتيجة', sort: 'result', html: logResultBadge },
+  ],
+  onFilterChange: clearExportWarn,   // تحذير تصدير قديم مايفضلش على فلاتر جديدة
+  onRender: () => { document.getElementById('logExportBtn')?.classList.toggle('enabled', logTable.total() > 0); },
+  async fetch({ params, sort, limit, offset, signal }) {
+    const [page, count] = await Promise.all([
+      apiGet('get_logs', { ...params, ...sort, limit, offset }, signal),
+      apiGet('get_logs_count', params, signal),
+    ]);
+    if (!Array.isArray(page.entries) || count.total == null) throw new Error(page.error || count.error || 'خطأ في جلب السجل');
+    return { rows: page.entries, total: count.total };
+  },
 });
 
-const PRESETS = [['today', 'اليوم'], ['yesterday', 'أمس'], ['last7', 'آخر 7 أيام'], ['last30', 'آخر 30 يوم'], ['thisMonth', 'الشهر الحالي'], ['lastMonth', 'الشهر السابق']];
-function buildPresetMenu() {
-  document.getElementById('prMenu').innerHTML = PRESETS.map(([k, l]) => `<div class="pr-item" data-p="${k}" onclick="applyPreset('${k}')">${l}</div>`).join('')
-    + '<div class="pr-sep"></div><div class="pr-item" onclick="clearPreset()" style="color:var(--red)">✕ مسح الاختيار</div>';
+// من switchMainTab('log') وزرار «تحديث» — قايمة الموظفين من get_employees اللي اتحمّلت مع الصفحة
+function loadLog() {
+  tabLoaded.log = true;
+  logTable.setItems('employee', logEmployeeItems());
+  return logTable.reload({ firstPage: true });
 }
-function togglePresetMenu(e) { e.stopPropagation(); closeAllMs(); document.getElementById('prMenu').classList.toggle('open'); }
-function applyPreset(k) {
-  const t = cairoDateStr(); let from = t, to = t;
-  if (k === 'yesterday') from = to = addDays(t, -1);
-  else if (k === 'last7') from = addDays(t, -6);
-  else if (k === 'last30') from = addDays(t, -29);
-  else if (k === 'thisMonth') from = t.slice(0, 8) + '01';
-  else if (k === 'lastMonth') { const first = t.slice(0, 8) + '01'; to = addDays(first, -1); from = to.slice(0, 8) + '01'; }
-  document.getElementById('logDateFrom').value = from; document.getElementById('logDateTo').value = to;
-  logPreset = k; document.getElementById('prMenu').classList.remove('open'); onLogFilterChange();
-}
-function clearPreset() { logPreset = ''; document.getElementById('logDateFrom').value = ''; document.getElementById('logDateTo').value = ''; document.getElementById('prMenu').classList.remove('open'); onLogFilterChange(); }
-function onLogDateInput() { logPreset = ''; onLogFilterChange(); }
-function onLogSearchInput() { const i = document.getElementById('logSearch'); i.classList.toggle('has-value', !!i.value.trim()); clearTimeout(logSearchTimer); logSearchTimer = setTimeout(onLogFilterChange, 400); }
-function clearLogFilters() {
-  ms.emp.sel.clear(); ms.type.sel.clear(); buildMs('emp', 'msEmpWrap'); buildMs('type', 'msTypeWrap');
-  const s = document.getElementById('logSearch'); s.value = ''; s.classList.remove('has-value');
-  logPreset = ''; document.getElementById('logDateFrom').value = ''; document.getElementById('logDateTo').value = '';
-  logSort = { key: null, dir: null }; onLogFilterChange();
-}
-function onLogFilterChange() { logPage = 1; clearExportWarn(); renderLogChips(); fetchLog(); }
 
-function logParams() {
-  const p = {};
-  const employees = [...ms.emp.sel], types = [...ms.type.sel];
-  const search = document.getElementById('logSearch').value.trim();
-  const from = document.getElementById('logDateFrom').value, to = document.getElementById('logDateTo').value;
-  if (employees.length) p.employees = employees.join(',');
-  if (types.length) p.types = types.join(',');
-  if (search) p.search = search;
-  if (from) p.dateFrom = from;
-  if (to) p.dateTo = to;
-  return p;
-}
-function renderLogChips() {
-  const rows = [];
-  const chipRow = (label, chips) => `<div class="chips-row"><span class="chips-label">${label}:</span>${chips.join('')}</div>`;
-  if (ms.emp.sel.size) rows.push(chipRow('الموظف', [...ms.emp.sel].map(v => `<span class="badge badge-info">${esc(employeeDisplayName(v))}</span>`)));
-  if (ms.type.sel.size) rows.push(chipRow('النوع', [...ms.type.sel].map(v => `<span class="badge badge-info">${esc(TYPE_LABEL[v] || v)}</span>`)));
-  const f = document.getElementById('logDateFrom').value, t = document.getElementById('logDateTo').value;
-  if (f || t) rows.push(chipRow('التاريخ', [`<span class="badge badge-info">من 📅 ${f ? dmy(f) : '—'} إلى 📅 ${t ? dmy(t) : '—'}</span>`]));
-  document.getElementById('logChips').innerHTML = rows.join('');
-  const pl = PRESETS.find(([k]) => k === logPreset);
-  document.getElementById('prLabel').textContent = pl ? pl[1] : '⚡ اختار فترة';
-  document.querySelectorAll('#prMenu .pr-item[data-p]').forEach(el => el.classList.toggle('active', el.dataset.p === logPreset));
-}
-function toggleLogSort(key) {
-  if (logSort.key !== key) logSort = { key, dir: 'asc' };
-  else if (logSort.dir === 'asc') logSort.dir = 'desc';
-  else logSort = { key: null, dir: null };
-  document.querySelectorAll('#logTable th[data-sort-key] .arr').forEach(a => a.textContent = '');
-  if (logSort.key) document.querySelector(`#logTable th[data-sort-key="${logSort.key}"] .arr`).textContent = logSort.dir === 'asc' ? '▲' : '▼';
-  logPage = 1; fetchLog();
-}
-let logReq = 0;
-async function fetchLog() {
-  const my = ++logReq, base = logParams(), offset = (logPage - 1) * LOG_PAGE_SIZE;
-  const sortP = logSort.key ? { sortBy: logSort.key, sortDir: logSort.dir } : {};
-  const body = document.getElementById('logBody');
-  body.innerHTML = '<tr><td colspan="7" class="empty-box"><span class="spinner"></span></td></tr>';
-  try {
-    const [pageData, countData] = await Promise.all([
-      apiGet('get_logs', { ...base, ...sortP, limit: LOG_PAGE_SIZE, offset }),
-      apiGet('get_logs_count', base),
-    ]);
-    if (my !== logReq) return;
-    logTotal = countData.total || 0;
-    document.getElementById('logCount').textContent = logTotal.toLocaleString('en-US');
-    renderLog(pageData.entries || []); renderPager();
-  } catch (e) { if (my === logReq) body.innerHTML = `<tr><td colspan="7"><div class="note-box red">❌ ${esc(e.message)}</div></td></tr>`; }
-}
-function renderLog(entries) {
-  const body = document.getElementById('logBody');
-  if (!entries.length) { body.innerHTML = '<tr><td colspan="7" class="empty-box">مفيش عمليات مطابقة</td></tr>'; return; }
-  body.innerHTML = entries.map(e => {
-    const x = safeExtra(e.extra);
-    const res = x.result, badge = res ? `<span class="badge ${RESULT_BADGE[res] || 'badge-neutral'}">${esc(resultLabel(res))}</span>` : '<span class="badge badge-neutral">—</span>';
-    const extra = Array.isArray(x.mirrorFailed) && x.mirrorFailed.length ? ` · ⚠️ مرآة فاشلة على ${x.mirrorFailed.length} أوردر` : '';
-    return `<tr><td>${esc(formatDate(e.timestamp))}</td><td>${esc(formatTimeOnly(e.timestamp))}</td><td>${esc(employeeDisplayName(e.employee))}</td>
-      <td><span class="badge badge-info">${esc(TYPE_LABEL[e.type] || e.type)}</span></td>
-      <td>${e.order_name ? tlOrderLink(e.order_name, e.order_id) : '—'}</td><td class="log-note">${esc(e.notes || '')}${esc(extra)}</td><td>${badge}</td></tr>`;
-  }).join('');
-}
-function renderPager() {
-  const pages = Math.max(1, Math.ceil(logTotal / LOG_PAGE_SIZE));
-  document.getElementById('logPager').style.display = logTotal > LOG_PAGE_SIZE ? '' : 'none';
-  document.getElementById('pgInfo').textContent = `صفحة ${logPage} من ${pages}`;
-  document.getElementById('pgPrev').disabled = logPage <= 1; document.getElementById('pgNext').disabled = logPage >= pages;
-}
-function goPage(dir) { const pages = Math.ceil(logTotal / LOG_PAGE_SIZE), n = logPage + dir; if (n < 1 || n > pages) return; logPage = n; fetchLog(); }
+// 🔴 الخروج بيفضّي الجدول وفلاتره المحفوظة (table-engine.md § 4 — `reset()` إلزامي)
+window.addEventListener('pagehide', () => { if (!getSession()) logTable.reset(); });
 
-function clearExportWarn() { const w = document.getElementById('logExportWarn'); w.style.display = 'none'; w.innerHTML = ''; }
 async function exportLogXLSX() {
+  if (!logTable.total()) return;
   clearExportWarn();
   const btn = document.getElementById('logExportBtn'); btn.disabled = true;
   try {
-    const data = await apiGet('get_logs_export', logParams());
+    const data = await apiGet('get_logs_export', logTable.params());   // نفس فلاتر الشاشة بالظبط
     const entries = data.entries || [];
+    if (!entries.length) { showToast('مفيش عمليات مطابقة للفلاتر', 'warning'); return; }
     if (typeof ExcelJS === 'undefined') { showToast('مكتبة التصدير ما اتحمّلتش — راجع الإنترنت', 'error'); return; }
     const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('سجل الخزنة');
     ws.views = [{ rightToLeft: true }];
-    ws.columns = [{ header: 'التاريخ', key: 'd', width: 24 }, { header: 'الموظف', key: 'e', width: 20 }, { header: 'النوع', key: 't', width: 22 },
+    // التاريخ والوقت عمودين من الـ core (`formatDateForExport` · `formatTimeForExport`) — بتوقيت القاهرة
+    ws.columns = [{ header: 'التاريخ', key: 'd', width: 14 }, { header: 'الوقت', key: 'tm', width: 14 }, { header: 'الموظف', key: 'e', width: 20 }, { header: 'النوع', key: 't', width: 22 },
       { header: 'الأوردر', key: 'o', width: 12 }, { header: 'التفاصيل', key: 'n', width: 60 }, { header: 'النتيجة', key: 'r', width: 14 }, { header: 'ملاحظة النتيجة', key: 'rn', width: 40 }];
     ws.getRow(1).font = { bold: true };
     for (const e of entries) {
       const x = safeExtra(e.extra);
-      ws.addRow({ d: tlExportDateTime(e.timestamp), e: employeeDisplayName(e.employee), t: TYPE_LABEL[e.type] || e.type, o: e.order_name || '', n: e.notes || '',
-        r: x.result ? resultLabel(x.result) : '—', rn: Array.isArray(x.mirrorFailed) && x.mirrorFailed.length ? `مرآة فاشلة على ${x.mirrorFailed.length} أوردر` : '' });
+      ws.addRow({ d: formatDateForExport(e.timestamp), tm: formatTimeForExport(e.timestamp), e: employeeDisplayName(e.employee), t: TYPE_LABEL[e.type] || e.type, o: e.order_name || '', n: e.notes || '',
+        r: resultLabel(x.result), rn: Array.isArray(x.mirrorFailed) && x.mirrorFailed.length ? `مرآة فاشلة على ${x.mirrorFailed.length} أوردر` : '' });
     }
     const buf = await wb.xlsx.writeBuffer();
     const a = document.createElement('a');
@@ -2208,11 +2076,11 @@ async function exportLogXLSX() {
     const truncated = data.truncated === true || (data.cap && entries.length >= data.cap && data.total > data.cap);
     if (truncated) {
       const w = document.getElementById('logExportWarn');
-      w.innerHTML = `⚠️ <b>التصدير اتقص</b> — الملف فيه ${entries.length.toLocaleString('en-US')} صف من أصل <b>${(data.total || 0).toLocaleString('en-US')}</b> مطابقين للفلاتر. ضيّق الفترة أو الفلاتر وصدّر على دفعات.`;
+      w.innerHTML = `⚠️ <b>التصدير اتقص</b> — الملف فيه ${entries.length.toLocaleString('en-US')} صف من أصل <b>${Number(data.total || 0).toLocaleString('en-US')}</b> مطابقين للفلاتر. ضيّق الفترة أو الفلاتر وصدّر على دفعات.`;
       w.style.display = '';
       showToast(`⚠️ التصدير اتقص عند ${entries.length.toLocaleString('en-US')} صف — الملف مش كامل`, 'error', 7000);
     } else showToast(`تم تصدير ${entries.length.toLocaleString('en-US')} عملية ✓`, 'success');
-  } catch (e) { showToast(e.message, 'error', 6000); }
+  } catch (e) { showToast(`تعذّر التصدير — ${e.message}`, 'error', 7000); }
   finally { btn.disabled = false; }
 }
 

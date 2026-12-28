@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- skills: html-builder v10.6.0 · worker-builder v4.2.0 · constants v6.0.1 — 26-12-2026 -->
+<!-- skills: html-builder v10.7.0 · worker-builder v4.2.0 · constants v6.0.1 — 28-12-2026 -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>فحص تكلفة المنتجات — مركز الإدارة</title>
@@ -216,6 +216,15 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
       <div class="cl-version-block">
         <div class="cl-version-row">
           <span class="cl-ver-badge" id="clLatestVerBadge"></span>
+          <span class="cl-ver-date">28-12-2026</span>
+        </div>
+        <ul class="cl-items">
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span>لينك الـ SKU (في الجدول والسجل) بيفتح صفحة المنتج في شوبيفاي والمقاس مختار.</span></li>
+        </ul>
+      </div>
+      <div class="cl-version-block old">
+        <div class="cl-version-row">
+          <span class="cl-ver-badge old">هب v1.1.3</span>
           <span class="cl-ver-date">26-12-2026</span>
         </div>
         <ul class="cl-items">
@@ -401,13 +410,13 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
         <div class="about-sec-body">
           <h4>FEATURE MAP</h4>
           <ul>
-            <li><code>§AUTH</code> — Universal D1 Auth (check_employee / register_pin / verify_employee / log_logout)</li>
+            <li><code>§AUTH</code> — الدخول والخروج والخروج التلقائي من الهب (<code>index.html</code> + <code>shared/core.js</code>) — الصفحة مافيهاش شاشة دخول، وبتنادي حارس الجلسة بس</li>
             <li><code>§TOOL-JS</code> — جلب المنتجات (لايف من شوبيفاي، من غير كاش)، تعديل التكلفة مع تحديث Profit/Margin لحظي واتجاهي (أخضر/أحمر حسب زيادة/نقصان)، تحديث Bulk، هايبرلينك SKU</li>
             <li><code>§TOOL-JS::filters</code> — <code>EcoTable</code> بوضع client للمنتجات، و<code>editedCost</code> بيحفظ التعديلات بمفتاح variantId.</li>
             <li><code>§TOOL-JS::thumbnails</code> — عمود الصورة تحميل عند الطلب (<code>thumbCellHtml</code> / <code>loadThumb</code>) + خيار يدوي لتحميل كل الصور المعروضة (<code>toggleAllThumbs</code>)</li>
             <li><code>§TOOL-JS::sort</code> — ترتيب المنتجات محلي، وترتيب السجل على الـ Worker.</li>
-            <li><code>§SHELL-JS</code> — <code>esc</code> · <code>cairoParts</code>/<code>cairoDateStr</code>/<code>cairoDayBoundsUTC</code> (§13) · <code>apiRequest</code> بمهلة · <code>checkWorkerVersion</code> · <code>runDiag</code></li>
-            <li><code>§AUTH-JS</code> / <code>§IDLE-JS</code> — دخول بخطوتين + خروج تلقائي ٦٠ د (<code>idleStart/idleStop/idleTick</code>) + <code>doLogout</code> (بلا تأكيد) ← <code>performLogout(reason)</code></li>
+            <li><code>§SHELL-JS</code> (من <code>shared/core.js</code>) — <code>esc</code> · <code>cairoParts</code>/<code>cairoDateStr</code>/<code>cairoDayBoundsUTC</code> (§13) · <code>ecoApi</code> بمهلة · <code>checkWorkerVersion</code> · <code>ecoRunDiag</code></li>
+            <li><code>§IDLE</code> (من <code>shared/core.js</code>) — خروج تلقائي ٦٠ د + <code>doLogout</code> (بلا تأكيد) ← <code>performLogout(reason)</code>، وموقوف أثناء الدفعة (<code>ECO_HUB.isBusy</code>)</li>
             <li><code>§TOOL-JS::bulkUpdate</code> — تقسيم CHUNK + قفل (<code>setUpdateLock</code>) + نتيجة لكل صف + <code>showBulkSummary</code></li>
             <li><code>§TOOL-JS::lightbox</code> — عرض صورة المنتج Full screen عند الضغط على الصورة (أو زرار تحميل كل الصور)</li>
             <li><code>§LOG-JS</code> — <code>EcoTable</code> بوضع server، و<code>logParams()</code> بيحوّل حدود يوم القاهرة لـ UTC للعرض والعدّ والتصدير.</li>
@@ -435,8 +444,8 @@ body.is-updating .pcc-cost-input { pointer-events: none; opacity: .6; }
             <li>صورة المنتج (<code>imageUrl</code>) بتيجي من <code>product.featuredMedia.preview.image.url</code> (<code>featuredImage</code> مُهمَل في 2026-10) في نفس فحص شوبيفاي اللايف — من غير أي طلب Worker إضافي. البطء اللي كان حاصل مع ~1400 صف كان سببه المتصفح بيحمّل كل الصور شبكيًا مرة واحدة عند العرض — اتحل بتأجيل تحميل كل صورة لحد ما المستخدم يدوس عليها (أو يستخدم زرار "تحميل كل الصور" يدويًا).</li>
             <li>قوائم الفلاتر الرقمية (الكمية/السعر/Profit/Margin) بتتبني من القيم الأصلية القادمة من شوبيفاي (مش من <code>editedCost</code>) — عشان القائمة تفضل ثابتة أثناء ما المستخدم بيكتب تكلفة جديدة، وبتتبني من جديد بس بعد فحص لايف جديد.</li>
             <li>عمود "نوع التحديث" بيتحسب من <code>value_before</code>/<code>value_after</code> للصفوف اللي <code>extra.result</code> بتاعها <code>success</code> (أو صف قديم من غير الحقل) — الفاشل/المرفوض/البدون تغيير = «—». والفلتر بنفس القاعدة على الـ Worker.</li>
-            <li>هايبرلينك SKU في سجل العمليات بيقرأ <code>productId</code>/<code>variantId</code> من عمود <code>extra</code> (JSON) اللي بيتسجّل بالفعل وقت <code>bulk_update_cost</code> على الـ Worker — يوديك على الـ variant مباشرة زي الجدول الرئيسي بالظبط، من غير أي طلب Shopify إضافي. لو <code>extra</code> فاضي أو مش قابل للـ parsing (سجلات قديمة قبل هذا التتبع)، بيرجع fallback لصفحة بحث بنفس الـ SKU في شوبيفاي أدمن.</li>
-            <li><code>toggleSort(table, key)</code> بيخدم الجدولين: 'pcc' بيرتّب في المتصفح، و'log' بيبعت <code>sortBy/sortDir</code> للـ Worker (مفاتيح <code>data-sort-key</code> = مفاتيح <code>PCC_LOG_SORT</code> حرفيًا). الحالات التلات: تصاعدي/تنازلي/بلا ترتيب.</li>
+            <li>هايبرلينك SKU في سجل العمليات بيقرأ <code>productId</code>/<code>variantId</code> من عمود <code>extra</code> (JSON) اللي بيتسجّل بالفعل وقت <code>bulk_update_cost</code> على الـ Worker — يوديك على صفحة المنتج والمقاس مختار (<code>/products/&lt;productId&gt;?variantId=&lt;variantId&gt;</code>) زي الجدول الرئيسي بالظبط، من غير أي طلب Shopify إضافي. لو <code>extra</code> فاضي أو مش قابل للـ parsing (سجلات قديمة قبل هذا التتبع)، بيرجع fallback لصفحة بحث بنفس الـ SKU في شوبيفاي أدمن.</li>
+            <li>الترتيب من رأس العمود (<code>EcoTable</code>): جدول المنتجات بيرتّب في المتصفح، والسجل بيبعت <code>sortBy/sortDir</code> للـ Worker (مفتاح <code>sort</code> في العمود = مفتاح <code>LOG_SORT_COLUMNS</code> حرفيًا). الحالات التلات: تصاعدي/تنازلي/بلا ترتيب.</li>
             <li>الـ Worker (v2.6.0): <code>inventoryItemUpdate</code> بالتلات فحوصات (top-level → <code>userErrors</code> → تأكيد الـ payload + مطابقة التكلفة المُرجَعة للمطلوبة). صف السجل واحد لكل عنصر: <code>cost_update</code> (اتبعت لشوبيفاي: success/error) أو <code>cost_update_rejected</code> (اتوقف قبل أي نداء: rejected/already). فشل D1 بيرجع <code>logged:false</code> ومابيغيّرش نتيجة العملية.</li>
             <li>الخروج التلقائي حماية على العميل بس (الهوية في الذاكرة ومفيش session token) — هدفه إن بيانات التكلفة ماتفضلش على شاشة مهجورة.</li>
           </ul>
@@ -634,7 +643,8 @@ function toggleAllThumbs() {
 // ─── §TOOL-JS::variantUrl ───
 function variantUrl(productId, variantId) {
   if (!productId || !variantId) return null;
-  return `${PCC_ADMIN_BASE}/${productId}/variants/${variantId}`;
+  // Standards #20 (v10.7.0) — صفحة المقاس بقت جوّه صفحة المنتج (`ecommoda-constants` §1). القديم `/variants/` لسه بيحوّل بس مايتكتبش
+  return `${PCC_ADMIN_BASE}/${productId}?variantId=${variantId}`;
 }
 
 // بند 2 (20-08-2026): لما الصف يبقى فيه تكلفة معدَّلة لسه ما اتبعتتش، القيمة الجديدة
