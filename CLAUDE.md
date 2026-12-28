@@ -89,7 +89,7 @@ sessionStorage   : mgmt_session · mgmt_last_activity · mgmt_home_fold   (local
 - ⛔ **أي تعديل في `core.*` / `home.js` / Worker الدخول بيتعمل في كل الريبوهات في نفس التمريرة.** `bash docs/core-twin-check.sh` و`bash docs/auth-worker-twin-check.sh` بيقارنوا (اللي موجود جنب الريبو ده) ويقولوا الفرق **ومابينسخوش** — أحمد هو اللي بيقرر أنهي نسخة الصح.
 - ترتيب التحميل في كل صفحة: `hub-config.js` ← `core.js` ← (`home.js` ← `home-config.js` في الرئيسية بس).
 - 🔴 **كتلة التوكنز في `core.css` بس.** صفحات الأدوات فيها ستايل الأداة بس (فحص `docs/css-check.cjs`).
-- 🔴 **`WORKER_VERSION` في Worker الدخول `1.0.2`** (نفس نسخة هب الشحن — الكود واحد خارج `HUB_CONFIG` فنسخة واحدة؛ أي تعديل كود = ترفيعه في كل الريبوهات).
+- 🔴 **`WORKER_VERSION` في Worker الدخول `1.1.0`** (نفس نسخة هبّي الشحن والمخزن — الكود واحد خارج `HUB_CONFIG` فنسخة واحدة؛ أي تعديل كود = ترفيعه في كل الريبوهات).
 - ⚠️ **تعليقات `index.js`** (رأس الملف) لسه بتقول «ريبوهين» — اتساب متطابق مع هب الشحن عشان فحص التوأم يعدّي. لما يتحدّث في كل الريبوهات، يتضاف الهب ده في التعليق.
 - ⚠️ `core.js` فيه دوال «رفع بوسطة» (`bostaCacheSet`…) مالهاش أي استخدام هنا — موجودة عشان الملف يفضل متطابق. وعشان كده `ECO_CACHE_BOSTA_UPLOAD` معرّف في `hub-config.js` باسم وهمي.
 
@@ -144,10 +144,12 @@ type : login · logout      ← بس. الهب مابيكتبش أي فعل تش
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-html-builder | v9.1.1 |
-| ecommoda-worker-builder | v4.2.0 |
+| ecommoda-worker-builder | v4.6.1 (`index.js` — 28-12-2026) |
 | ecommoda-constants | v6.0.1 |
 
 > ⚠️ البصمة ادعاء عن **الإطار** (الهيدر · الدخول · الرئيسية) اللي اتبنى من هبّي الشحن والمخزن، ومنطق الأداتين بصمته بصمة ريبوهاتهم (`Treasury-Ledger`: html v8.7.0 · worker v3.10.0 · `Products-Cost-Check`: html v9.1.1 · worker v4.2.0). المهارات نفسها ما اتفتحتش في جلسة البناء دي.
+
+آخر تحديث: 28-12-2026 — Worker الدخول v1.1.0 (مراجعة `ecommoda-worker-builder` لحد v4.6.1 + `check-log-values.mjs` → v3.2 · صفر تغيير منطق: حارس `WORKER_SECRET` والطبقة ٥ موجودين، مفيش شوبيفاي ولا `get_logs*` ولا endpoint بياخد مصفوفة · نفس التعديل في هبّي الشحن والمخزن و`auth-worker-twin-check.sh` أخضر · `auth.min` لسه `1.0.0`)
 
 آخر تحديث: 26-12-2026 — 17:12
 
