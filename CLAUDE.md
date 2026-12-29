@@ -2,15 +2,21 @@
 
 # مركز الإدارة — Management Center (`Management-Center`)
 
-![version](https://img.shields.io/badge/version-v1.2.0-blue)
+![version](https://img.shields.io/badge/version-v1.2.1-blue)
 
 **بيعمل إيه:** هب واحد لأدوات الإدارة. الموظف بيدخل **مرة واحدة** وبيشتغل على أدواته: **دفتر الخزنة** (`Treasury-Ledger.html`) و**فحص تكلفة المنتجات** (`Products-Cost-Check.html`).
-**الإصدار:** `v1.2.0` — **واحد للهب كله** (`TOOL_VERSION` في `shared/hub-config.js`)
+**الإصدار:** `v1.2.1` — **واحد للهب كله** (`TOOL_VERSION` في `shared/hub-config.js`)
 **التالت** جنب هبّي المخزن (`Warehouse-Operations-Center`) والشحن (`Delivery-COD-Operations-Center`) — **نفس البنية بالحرف**.
 
 > 🔴 **الريبو فيه النُصّين: الواجهة + Worker الدخول** (`index.js` · `wrangler.toml`) — الشكل القياسي (قرار ٨ في `ecommoda-tool-migration-playbook`: أداة = Worker + HTML + ريبو).
 > ⛔ **وWorker الدخول مالوش أي endpoint تشغيلي** — لا تكلفة ولا خزنة. أي أداة جديدة تاخد **Worker بتاعها في ريبوها**.
 > ⚠️ **الأداتين Workers مستقلة في ريبوهاتها** (`Treasury-Ledger` · `Products-Cost-Check`) — **مفيش Promote ليهم من هنا**، وأي تعديل على منطقهم بيتعمل في ريبوهم.
+
+## ✏️ تمريرة v1.2.1 — «في انتظار التحديث...» (طلب أحمد 29-12-2026)
+
+> ⚠️ `core.js` و`home.js` متطابقين بالبايت في الهبّات التلاتة. صفر تعديل Worker · صفر `min` · صفر قيمة D1.
+
+- نص «لسه ما اتحدّثش» (وحدة §FRESH-UNIT · الرئيسية) بقى **«في انتظار التحديث...»** — الأساس `ecommoda-html-builder` v10.9.0. التمريرات الأقدم اللي بتذكر النص القديم تاريخية.
 
 ## تمريرة v1.2.0 — مطابقة `ecommoda-html-builder` v10.7.0 (28-12-2026)
 
@@ -171,5 +177,7 @@ type : login · logout      ← بس. الهب مابيكتبش أي فعل تش
 آخر تحديث سابق: 24-12-2026 — v1.1.0 (فتح الصفحات في تاب جديد من غير دخول تاني)
 
 آخر تحديث سابق: 29-11-2026 — v1.0.0 (إنشاء الهب)
+
+آخر تحديث: 29-12-2026 — v1.2.1 («في انتظار التحديث...»)
 
 </div>
